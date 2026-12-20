@@ -75,6 +75,12 @@ pytest tests/test_analytics.py
 
 All 34 tests check the closed-form mobility, self-blocking, and parity formulas against brute-force move enumeration.
 
+The same formulas are also proved for all parameter values in Lean 4 ([`lean/`](lean/README.md), no external dependencies, no `sorry`, only Lean's standard axioms):
+
+```bash
+cd lean && nix-shell -p lean4 --run "lake build"
+```
+
 ### 3. Download experiment data from Release `v1.0`
 
 Download the desired `.tar.gz` bundles (or all five) and `SHA256SUMS.txt` from [Release `v1.0`](https://github.com/ilyamiro/5d-chess-research/releases/tag/v1.0), verify checksums, and unpack from the repository root:

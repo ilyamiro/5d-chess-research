@@ -1,0 +1,6 @@
+name = "five_d_chess"
+version = "0.1.0"
+defaultTargets = ["FiveDChess"]
+
+[[lean_lib]]
+name = "FiveDChess"
