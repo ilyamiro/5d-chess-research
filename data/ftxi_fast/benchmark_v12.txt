@@ -1,0 +1,30 @@
+ftxi speed-up, version 12 (ftxi_664277d_fast_v12.patch), measured 17 December 2026 on a quiet
+Ryzen 7 5800H. Same work in every run: go depth 50 (500 playouts) on 30 positions, seed 7.
+All builds: GCC 16.2, -O3 -march=x86-64-v3, LTO; "pgo" = profile-guided build trained on train.txt.
+
+Single core (clean_benchmark.py, engine CPU time, core and its twin otherwise idle, 2 rounds ABBA):
+  orig      median 17.88 s   x1.000
+  v7_pgo    median 11.35 s   x1.576   (previous patch)
+  v12_pgo   median  9.69 s   x1.845   (range x1.821 to x1.870)
+  v12 without PGO: 10.50 s, about x1.71
+
+Runner-like (runner_benchmark.py, 4 games at once on CPUs 2-5 = two cores with SMT twins,
+like a 4-vCPU GitHub runner; wall time until all 4 finish; rest of machine < 0.5 cores busy):
+  orig      median 36.00 s   x1.000
+  v7_pgo    median 22.77 s   x1.581
+  v12_pgo   median 19.03 s   x1.891
+
+Identical play: output byte-identical to the original (moves, scores, iteration counts) on
+  A train.txt 40 positions depth 50 seed 11 (v12_pgo and assert build)
+  B pos.txt 8 positions depth 300 (3000 playouts) seed 5 (both)
+  C start position depth 300 seed 3 (both)
+  D pos.txt 60 positions depth 50 seed 7 (assert build, and v12_pgo)
+No assertion failures.
+
+GitHub runners would build with g++-14, not GCC 16, so the factor there needs its own check.
+
+g++ 14 check (17 December, 23:35): built with g++ 14.4 the way the GitHub workflow builds it (patch,
+profile-guided build), then odds/ftxi_check.py of the fork against the original built with the same
+compiler: SAME in all four sets (101 positions, seeds 11, 7, 5, 3). Two programs at once on an otherwise
+busy machine, so the speed is rough: x1.52 to x1.62, against x1.64 to x1.77 for GCC 16 in the same test.
+Run F3 (GitHub 50174346461) uses this build; its build job repeats the check before any game.

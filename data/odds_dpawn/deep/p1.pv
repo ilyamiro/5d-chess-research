@@ -1,0 +1,4 @@
+present (4, false): hce 4655 net residual 2215 total 6870 (white's view)
+ mob_bishop=11(+1426) ch_mob=82(+1246) tl_slots_threat=2(+1104) ch_threat=87(+1044) mob_rook=-9(-962) low_flight=-1(-746) chm_pawn=-1(+740) zone_mand_opp=1(+733) ch_mat=-84(-731) mob_queen=7(+639) k_shield=-1(-625) travel_stm=1(+608) mat_a_pawn=-1(-484) zone_hot=-1(-460)
+ 5D (white, black): travel_past=(0,1) low_flight=(0,1)
+  search 240000ms: (0T4)f4(0T1)f7  | depth 20 score mate 5 wdl 1000 0 0 nodes 3830010 nps 56415 time 67890 roots 49 pv (0T4)f4(0T1)f7 submit (1T1)e8f7 submit (1T2)d1d5 submit (1T2)f7(0T3)g6 submit (1T3)d5f5 submit (0T4)h6(0T0)h6 submit (-2T1)g1f3 submit (-2T1)h6h2 submit (-2T2)f3(-2T1)f5 submit

@@ -1,0 +1,15 @@
+10000 games, endings {'checkmate': 9920, 'protocol': 68, 'action limit': 3, 'exiled kings': 9}
+
+nothing missing: the weaker side scores 0.066 as White in 994, 0.061 as Black in 992
+
+Cost of the Pawn (positive = the side without it scores worse), against the control
+  Pd, the side with all its Pawns is ten times stronger:  -335.3 Elo [-370, -300]   scores as White 0.445 in 995, as Black 0.216 in 998
+  Pd, the side without the Pawn is ten times stronger:   -82.2 Elo [-131, -33]   scores as White 0.970 in 991, as Black 0.944 in 997
+  Pf, the side with all its Pawns is ten times stronger:   -26.7 Elo [-67, 14]   scores as White 0.072 in 989, as Black 0.075 in 991
+  Pf, the side without the Pawn is ten times stronger:  +235.2 Elo [201, 270]   scores as White 0.809 in 990, as Black 0.772 in 995
+
+Main tests (Holm over the two)
+  d-Pawn, the side with all its Pawns stronger:  -335.3 Elo [-370, -300], p 6.5e-78, Holm 1.3e-77
+  d-Pawn, difference between the two (stronger opponent minus weaker):  -253.1 Elo [-326, -180], p 9.9e-12, Holm 9.9e-12
+
+Exploratory: the same difference for the f-Pawn:  -261.9 Elo [-329, -195]

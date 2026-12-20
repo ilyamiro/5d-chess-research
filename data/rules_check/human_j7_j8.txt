@@ -1,0 +1,11 @@
+games: 3957
+chance j7 open: 27910
+chance j7 open, taken: 764
+chance dissent only: 40813
+chance dissent only, taken: 0
+slider moves to another board: 6889
+  straight back in time (same timeline, same square): 764
+  one step, nothing in between: 1249
+games skipped (other variant): 58
+games skipped (short notation): 119
+games stopped (replay could not apply a move): 47

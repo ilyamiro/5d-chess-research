@@ -1,0 +1,4 @@
+present (5, false): hce 5430 net residual -933 total 4497 (white's view)
+ ch_mat=234(+2036) chm_bishop=1(-1555) mat_a_bishop=1(+1554) mob_bishop=10(+1296) chm_pawn=-1(+740) k_shield=-1(-625) travel_stm=1(+608) ch_psqt=31(+515) ch_mob=32(+486) mat_a_pawn=-1(-484) tl_slots_stm=1(-415) to_move=1(+372) def_hot=-4(+306) mandatory=1(+279)
+ 5D (white, black): travel_past=(1,1)
+  search 240000ms: (0T5)f3(0T1)f7  | depth 12 score mate 5 wdl 1000 0 0 nodes 12257406 nps 95493 time 128358 roots 65 pv (0T5)f3(0T1)f7 submit (1T1)e8f7 submit (1T2)d1d5 submit (1T2)f7(1T1)f7 submit (-1T2)d1d7 submit (-1T2)b8d7 submit (1T3)d5(0T2)e5 submit (0T5)f6(0T1)b2 submit (-2T2)d1(0T2)d3 submit

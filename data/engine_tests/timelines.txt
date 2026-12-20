@@ -1,0 +1,29 @@
+Timelines created per game (replayed); 'ahead' means the mover's own score was at least 100 with the action.
+AV: 3999 games, NEW 1.868 BASE 1.869 per game, NEW minus BASE -0.001 (0.025), p 0.97
+  NEW ahead: 17276 actions, 1156 created a timeline (6.69%)
+  NEW level: 55148 actions, 1292 created a timeline (2.34%)
+  NEW behind: 15760 actions, 2490 created a timeline (15.80%)
+  BASE ahead: 17257 actions, 1112 created a timeline (6.44%)
+  BASE level: 54982 actions, 1285 created a timeline (2.34%)
+  BASE behind: 15868 actions, 2480 created a timeline (15.63%)
+AVh: 3997 games, NEW 1.721 BASE 1.490 per game, NEW minus BASE +0.231 (0.019), p 4.7e-35
+  NEW ahead: 9319 actions, 774 created a timeline (8.31%)
+  NEW level: 40166 actions, 2438 created a timeline (6.07%)
+  NEW behind: 16382 actions, 1708 created a timeline (10.43%)
+  BASE ahead: 19727 actions, 1460 created a timeline (7.40%)
+  BASE level: 38175 actions, 1270 created a timeline (3.33%)
+  BASE behind: 7550 actions, 1067 created a timeline (14.13%)
+T0: 4000 games, NEW 2.120 BASE 1.862 per game, NEW minus BASE +0.258 (0.025), p 1.3e-25
+  NEW ahead: 14453 actions, 1226 created a timeline (8.48%)
+  NEW level: 54923 actions, 2147 created a timeline (3.91%)
+  NEW behind: 15112 actions, 2755 created a timeline (18.23%)
+  BASE ahead: 18355 actions, 1289 created a timeline (7.02%)
+  BASE level: 52651 actions, 1252 created a timeline (2.38%)
+  BASE behind: 13319 actions, 2275 created a timeline (17.08%)
+T0h: 3989 games, NEW 2.441 BASE 1.305 per game, NEW minus BASE +1.136 (0.019), p 0
+  NEW ahead: 3773 actions, 772 created a timeline (20.46%)
+  NEW level: 32352 actions, 5382 created a timeline (16.64%)
+  NEW behind: 14014 actions, 2087 created a timeline (14.89%)
+  BASE ahead: 28075 actions, 2082 created a timeline (7.42%)
+  BASE level: 19069 actions, 526 created a timeline (2.76%)
+  BASE behind: 1625 actions, 494 created a timeline (30.40%)

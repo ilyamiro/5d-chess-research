@@ -1,0 +1,124 @@
+scripts/first_regression.py:32: RuntimeWarning: overflow encountered in exp
+  p = 1 / (1 + np.exp(-X @ b))
+scripts/first_regression.py:32: RuntimeWarning: overflow encountered in exp
+  p = 1 / (1 + np.exp(-X @ b))
+
+== kairos: timeline advantage (TA, log-odds per timeline) at fixed actions
+ positions as they are (no filter)
+  action 20, all                     games 24,426  lead≠0 0.07  median actions left   36  TA -0.204 (0.092)
+  action 20, 2 timelines             games  1,421  lead≠0 1.00  median actions left   18  TA -0.499 (0.117)
+  action 20, 3 or more               games  1,309  lead≠0 0.30  median actions left    8  TA +1.329 (0.263)
+  action 30, all                     games 23,302  lead≠0 0.15  median actions left   27  TA -0.012 (0.047)
+  action 30, 2 timelines             games  2,612  lead≠0 1.00  median actions left   18  TA -0.233 (0.052)
+  action 30, 3 or more               games  2,562  lead≠0 0.38  median actions left    9  TA +0.853 (0.104)
+  action 40, all                     games 21,079  lead≠0 0.31  median actions left   19  TA +0.208 (0.030)
+  action 40, 2 timelines             games  4,726  lead≠0 1.00  median actions left   16  TA -0.008 (0.035)
+  action 40, 3 or more               games  4,903  lead≠0 0.38  median actions left    9  TA +0.985 (0.067)
+  action 50, all                     games 16,067  lead≠0 0.47  median actions left   13  TA +0.453 (0.030)
+  action 50, 2 timelines             games  4,852  lead≠0 1.00  median actions left   13  TA +0.181 (0.035)
+  action 50, 3 or more               games  5,712  lead≠0 0.47  median actions left    7  TA +1.047 (0.065)
+  action 60, all                     games  9,387  lead≠0 0.58  median actions left   10  TA +0.650 (0.033)
+  action 60, 2 timelines             games  3,055  lead≠0 1.00  median actions left   13  TA +0.332 (0.043)
+  action 60, 3 or more               games  4,203  lead≠0 0.57  median actions left    6  TA +1.106 (0.063)
+ positions with the usual filter
+  action 20, all                     games 17,096  lead≠0 0.06  median actions left   37  TA -0.052 (0.115)
+  action 20, 2 timelines             games    750  lead≠0 1.00  median actions left   19  TA -0.280 (0.161)
+  action 20, 3 or more               games    826  lead≠0 0.28  median actions left    8  TA +1.827 (0.463)
+  action 30, all                     games 14,183  lead≠0 0.11  median actions left   29  TA +0.344 (0.068)
+  action 30, 2 timelines             games  1,146  the fit does not converge
+  action 30, 3 or more               games  1,265  lead≠0 0.32  median actions left   12  TA +1.511 (0.177)
+  action 40, all                     games 11,343  lead≠0 0.25  median actions left   22  TA +0.429 (0.042)
+  action 40, 2 timelines             games  2,187  lead≠0 1.00  median actions left   19  TA +0.230 (0.049)
+  action 40, 3 or more               games  2,094  lead≠0 0.34  median actions left   11  TA +1.500 (0.121)
+  action 50, all                     games  7,911  lead≠0 0.41  median actions left   16  TA +0.560 (0.043)
+  action 50, 2 timelines             games  2,317  lead≠0 1.00  median actions left   16  TA +0.265 (0.051)
+  action 50, 3 or more               games  2,204  lead≠0 0.43  median actions left    8  TA +1.631 (0.121)
+  action 60, all                     games  4,421  lead≠0 0.54  median actions left   13  TA +0.795 (0.054)
+  action 60, 2 timelines             games  1,541  lead≠0 1.00  median actions left   15  TA +0.442 (0.064)
+  action 60, 3 or more               games  1,522  lead≠0 0.55  median actions left    7  TA +1.713 (0.117)
+ 3 or more timelines at actions 30 to 60 (human 20 to 40), by actions since the last new timeline
+  last new timeline 1 to 4 actions ago games 11,127  lead≠0 0.53  median actions left    6  TA +1.129 (0.041)
+  5 to 9 actions ago                 games  2,418  lead≠0 0.26  median actions left   11  TA +0.619 (0.104)
+  10 or more actions ago             games  1,224  lead≠0 0.12  median actions left   14  TA +0.640 (0.243)
+ stacked over all landmarks, no filter
+  stacked, all                       games 24,557  lead≠0 0.26  median actions left   23  TA +0.266 (0.025)
+  stacked, 2 timelines               games 12,584  lead≠0 1.00  median actions left   15  TA -0.109 (0.022)
+  stacked, 3 or more                 games 13,298  lead≠0 0.44  median actions left    7  TA +1.098 (0.041)
+ the same stacked positions, but only those more than 10 actions before the end (uses the future, as Table 18)
+  stacked, far from the end, all     games 23,400  lead≠0 0.18  median actions left   28  TA -0.322 (0.032)
+  stacked, far from the end, 2 timelines games  8,894  lead≠0 1.00  median actions left   20  TA -0.230 (0.027)
+  stacked, far from the end, 3 or more games  4,792  lead≠0 0.26  median actions left   17  TA -0.440 (0.076)
+
+-- kairos, Table 13 at fixed actions: 24,557 games, 94,261 positions (log-loss, difference to the active sum ± se by cluster, columns)
+  const          0.6905  +0.0174 ± 0.0012  (1)
+  none           0.6817  +0.0086 ± 0.0009  (5)
+  active         0.6731  +0.0000 ± 0.0000  (10)
+  all            0.6732  +0.0001 ± 0.0001  (10)
+  mean           0.6757  +0.0026 ± 0.0005  (10)
+  split          0.6727  -0.0004 ± 0.0002  (15)
+  mean+worst     0.6753  +0.0022 ± 0.0006  (13)
+  active+worst   0.6714  -0.0017 ± 0.0003  (13)
+  fractal_fixed  0.6758  +0.0027 ± 0.0005  (10)
+  sum_by_group   0.6690  -0.0041 ± 0.0005  (22)
+  mean_by_group  0.6683  -0.0048 ± 0.0006  (22)
+
+-- kairos, Table 13 at fixed actions, more than 10 before the end: 23,400 games, 74,123 positions (log-loss, difference to the active sum ± se by cluster, columns)
+  const          0.6912  +0.0047 ± 0.0007  (1)
+  none           0.6888  +0.0023 ± 0.0005  (5)
+  active         0.6865  +0.0000 ± 0.0000  (10)
+  all            0.6865  +0.0000 ± 0.0001  (10)
+  mean           0.6857  -0.0008 ± 0.0003  (10)
+  split          0.6864  -0.0001 ± 0.0001  (15)
+  mean+worst     0.6858  -0.0007 ± 0.0003  (13)
+  active+worst   0.6851  -0.0014 ± 0.0004  (13)
+  fractal_fixed  0.6856  -0.0009 ± 0.0003  (10)
+  sum_by_group   0.6843  -0.0022 ± 0.0005  (22)
+  mean_by_group  0.6843  -0.0023 ± 0.0005  (22)
+
+== human: timeline advantage (TA, log-odds per timeline) at fixed actions
+ positions as they are (no filter)
+  action 10, all                     games  2,571  lead≠0 0.16  median actions left   22  TA +0.532 (0.162)
+  action 10, 2 timelines             games    399  lead≠0 1.00  median actions left   13  TA +0.956 (0.266)
+  action 10, 3 or more               games     22  too few
+  action 20, all                     games  2,146  lead≠0 0.22  median actions left   15  TA +0.364 (0.114)
+  action 20, 2 timelines             games    403  lead≠0 1.00  median actions left   11  TA +0.218 (0.186)
+  action 20, 3 or more               games    417  lead≠0 0.17  median actions left    6  TA +1.174 (0.343)
+  action 30, all                     games  1,407  lead≠0 0.27  median actions left   12  TA +0.958 (0.126)
+  action 30, 2 timelines             games    231  lead≠0 1.00  median actions left    9  TA +0.083 (0.113)
+  action 30, 3 or more               games    372  lead≠0 0.38  median actions left    5  TA +1.481 (0.258)
+  action 40, all                     games    785  lead≠0 0.30  median actions left   12  TA +0.390 (0.144)
+  action 40, 2 timelines             games    152  lead≠0 1.00  median actions left    8  TA +0.045 (0.149)
+  action 40, 3 or more               games    226  lead≠0 0.36  median actions left    7  TA +1.089 (0.308)
+ positions with the usual filter
+  action 10, all                     games  1,947  lead≠0 0.18  median actions left   23  TA +1.143 (0.299)
+  action 10, 2 timelines             games    345  lead≠0 1.00  median actions left   13  TA +1.441 (0.500)
+  action 10, 3 or more               games     16  too few
+  action 20, all                     games  1,283  lead≠0 0.19  median actions left   18  TA +0.716 (0.167)
+  action 20, 2 timelines             games    214  lead≠0 1.00  median actions left   12  TA +0.016 (0.278)
+  action 20, 3 or more               games    227  too few
+  action 30, all                     games    766  lead≠0 0.21  median actions left   15  TA +0.674 (0.202)
+  action 30, 2 timelines             games     88  too few
+  action 30, 3 or more               games    172  lead≠0 0.44  median actions left    5  TA +1.671 (0.395)
+  action 40, all                     games    410  lead≠0 0.23  median actions left   14  TA +0.412 (0.218)
+  action 40, 2 timelines             games     69  too few
+  action 40, 3 or more               games     96  too few
+ 3 or more timelines at actions 30 to 60 (human 20 to 40), by actions since the last new timeline
+  last new timeline 1 to 4 actions ago games    684  lead≠0 0.33  median actions left    5  TA +1.236 (0.183)
+  5 to 9 actions ago                 games    163  too few
+  10 or more actions ago             games     51  too few
+ stacked over all landmarks, no filter
+  stacked, all                       games  2,571  lead≠0 0.21  median actions left   17  TA +0.382 (0.065)
+  stacked, 2 timelines               games  1,014  lead≠0 1.00  median actions left   11  TA +0.192 (0.095)
+  stacked, 3 or more                 games    822  lead≠0 0.29  median actions left    6  TA +1.284 (0.180)
+ the same stacked positions, but only those more than 10 actions before the end (uses the future, as Table 18)
+  stacked, far from the end, all     games  2,146  the fit does not converge
+  stacked, far from the end, 2 timelines games    546  the fit does not converge
+  stacked, far from the end, 3 or more games    238  too few
+
+-- human, Table 13 at fixed actions: 2,571 games, 6,909 positions (log-loss, difference to the active sum ± se by cluster, columns)
+
+-- human, Table 13 at fixed actions: a fit does not converge
+
+-- human, Table 13 at fixed actions, more than 10 before the end: 2,146 games, 4,754 positions (log-loss, difference to the active sum ± se by cluster, columns)
+
+-- human, Table 13 at fixed actions, more than 10 before the end: a fit does not converge

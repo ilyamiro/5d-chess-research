@@ -1,0 +1,33 @@
+105348 games, endings {'checkmate': 105113, 'exiled kings': 132, 'protocol': 82, 'action limit': 20, 'stalemate': 1}
+
+== Secondary: the pieces in Bishops ('must' boards)
+  1: R 0.65 [0.57, 0.74], N 0.93 [0.83, 1.04], mean of R, N, B  +160.1 Elo [150, 170]
+  2: R 0.46 [0.34, 0.60], N 0.96 [0.78, 1.17], mean of R, N, B   +97.4 Elo [88, 106]
+  3: R 0.82 [0.52, 1.31], N 1.02 [0.63, 1.64], mean of R, N, B   +42.2 Elo [34, 50]
+
+== Exploratory: the main tests 1 and 2 for each group and kind
+  2 R: must   +55.7 Elo [42, 69]; may   +58.3 Elo [39, 77]; wait   +68.6 Elo [53, 84]
+  2 N: must  +115.8 Elo [98, 133]; may   +54.6 Elo [27, 82]; wait   +66.3 Elo [43, 90]
+  2 B: must  +120.8 Elo [106, 136]; may   +69.2 Elo [44, 94]; wait  +104.3 Elo [83, 125]
+  2, must minus wait:   +17.7 Elo [5, 30]
+  2, must minus may:   +36.7 Elo [23, 51]
+  3 R: must   +36.7 Elo [25, 48]; may    +5.1 Elo [-5, 15]; wait    +3.5 Elo [-8, 15]
+  3 N: must   +45.5 Elo [30, 61]; may    +0.4 Elo [-16, 16]; wait   +34.3 Elo [19, 49]
+  3 B: must   +44.5 Elo [31, 58]; may    +5.0 Elo [-9, 19]; wait   +23.6 Elo [9, 38]
+  3, must minus wait:   +21.8 Elo [13, 30]
+  3, must minus may:   +38.8 Elo [30, 47]
+
+== Exploratory: is the side in check once the piece is taken? (all cells)
+  check False:   +68.7 Elo [64, 73] in 15998 positions
+  check True:  +344.4 Elo [275, 414] in 181 positions
+
+== Exploratory: 'must' boards that hold a Rook, a Knight and a Bishop of the side, as in run M, or not
+  1 timelines, all three there: mean  +159.5 Elo [150, 170] in 3684 positions
+  1 timelines, all three not there: mean  +160.1 Elo [117, 203] in 316 positions
+  1 timelines, there minus not:    -0.5 Elo [-45, 43], p 0.98
+  2 timelines, all three there: mean   +88.1 Elo [78, 99] in 4223 positions
+  2 timelines, all three not there: mean  +120.2 Elo [101, 139] in 1773 positions
+  2 timelines, there minus not:   -32.1 Elo [-54, -10], p 0.0042
+  3 timelines, all three there: mean   +35.1 Elo [26, 44] in 4288 positions
+  3 timelines, all three not there: mean   +54.6 Elo [36, 73] in 1707 positions
+  3 timelines, there minus not:   -19.5 Elo [-40, 1], p 0.058

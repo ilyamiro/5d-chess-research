@@ -1,0 +1,3 @@
+Run B minus run A (negative = the Rook's gap is larger in B)
+  Rook minus Bishop: A   -59.7 Elo [-66, -54], B   -17.9 Elo [-23, -13], B - A   +41.8 Elo [34, 50], p 3.4e-25
+  Rook minus Knight: A   -48.9 Elo [-55, -43], B    +5.9 Elo [1, 11], B - A   +54.8 Elo [47, 63], p 1.5e-42

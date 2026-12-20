@@ -1,0 +1,1 @@
+G 1 size 8x8 odd fen [r*nbqk*bnr*/p*p*p*p*p*p*p*p*/8/8/8/8/P*P*P*1P*P*P*P*/R*NBQK*BNR*:0:0:b][r*nbqk*bnr*/p*p*p*p*p*p*p*p*/8/8/8/8/P*P*P*1P*P*P*P*/R*NBQK*BNR*:0:1:w] moves (0T1)e2e4 submit (0T1)e7e6 submit (0T2)g2g3 submit (0T2)f8a3 submit (0T3)b1a3 submit (0T3)d8f6 submit (0T4)d1f3 submit (0T4)b7b6 submit (0T5)f3(0T1)f7 submit

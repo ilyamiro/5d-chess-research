@@ -1,0 +1,112 @@
+101606 games, endings {'checkmate': 101417, 'exiled kings': 119, 'protocol': 49, 'action limit': 19, 'stalemate': 2}
+
+== 1 timeline: nothing missing, side to move scores 0.514 in 4139
+R past cost  +146.5 Elo [130, 163]  in Bishops 0.62 [0.55, 0.68]
+N past cost  +222.2 Elo [205, 239]  in Bishops 0.94 [0.86, 1.02]
+B past cost  +237.2 Elo [220, 254]
+Q past cost  +668.9 Elo [627, 711]  in Bishops 2.82 [2.58, 3.09]
+P past cost   +54.2 Elo [38, 70]  in Bishops 0.23 [0.16, 0.29]
+   R - B past:   -90.7 Elo [-109, -73], p 2.5e-23
+   R - N past:   -75.7 Elo [-94, -57], p 3.5e-16
+   N - B past:   -15.0 Elo [-34, 4], p 0.12
+R now  cost  +130.1 Elo [114, 146]  in Bishops 0.64 [0.57, 0.71]
+N now  cost  +174.7 Elo [158, 191]  in Bishops 0.86 [0.78, 0.94]
+B now  cost  +203.6 Elo [186, 221]
+   R - B now:   -73.5 Elo [-91, -56], p 1.3e-16
+   R - N now:   -44.6 Elo [-62, -27], p 3.4e-07
+   N - B now:   -28.9 Elo [-46, -11], p 0.0012
+
+== 2 timelines: nothing missing, side to move scores 0.470 in 4131
+R past cost   +34.1 Elo [20, 49]  in Bishops 0.40 [0.25, 0.55]
+N past cost   +74.4 Elo [59, 90]  in Bishops 0.87 [0.70, 1.08]
+B past cost   +85.3 Elo [70, 101]
+Q past cost  +273.8 Elo [249, 299]  in Bishops 3.21 [2.71, 3.90]
+P past cost    +4.0 Elo [-10, 18]  in Bishops 0.05 [-0.13, 0.20]
+   R - B past:   -51.2 Elo [-67, -35], p 3e-10
+   R - N past:   -40.2 Elo [-56, -25], p 3.4e-07
+   N - B past:   -10.9 Elo [-28, 6], p 0.2
+R now  cost   +15.0 Elo [1, 29]  in Bishops 0.18 [0.01, 0.33]
+N now  cost   +69.8 Elo [54, 85]  in Bishops 0.83 [0.66, 1.03]
+B now  cost   +84.1 Elo [69, 99]
+   R - B now:   -69.2 Elo [-85, -54], p 1.2e-18
+   R - N now:   -54.8 Elo [-70, -40], p 1.5e-12
+   N - B now:   -14.4 Elo [-31, 2], p 0.085
+
+== 3 or more: nothing missing, side to move scores 0.478 in 4033
+R past cost   +28.6 Elo [16, 41]  in Bishops 0.54 [0.33, 0.76]
+N past cost   +65.3 Elo [51, 79]  in Bishops 1.23 [0.97, 1.61]
+B past cost   +52.9 Elo [39, 67]
+Q past cost  +199.4 Elo [179, 220]  in Bishops 3.77 [3.02, 4.99]
+P past cost   +16.2 Elo [3, 29]  in Bishops 0.31 [0.07, 0.53]
+   R - B past:   -24.3 Elo [-38, -11], p 0.00032
+   R - N past:   -36.7 Elo [-50, -23], p 1.2e-07
+   N - B past:   +12.4 Elo [-2, 27], p 0.088
+R now  cost   +24.4 Elo [12, 37]  in Bishops 0.46 [0.25, 0.67]
+N now  cost   +56.1 Elo [43, 69]  in Bishops 1.05 [0.81, 1.37]
+B now  cost   +53.4 Elo [40, 67]
+   R - B now:   -29.0 Elo [-43, -15], p 2.9e-05
+   R - N now:   -31.7 Elo [-46, -18], p 7.8e-06
+   N - B now:    +2.7 Elo [-11, 17], p 0.7
+
+== 2 and more: nothing missing, side to move scores 0.470 in 4131, 0.478 in 4033
+R past cost   +31.3 Elo [22, 41]  in Bishops 0.45 [0.33, 0.58]
+N past cost   +69.8 Elo [59, 80]  in Bishops 1.01 [0.86, 1.19]
+B past cost   +69.1 Elo [59, 79]
+Q past cost  +236.6 Elo [220, 253]  in Bishops 3.42 [2.99, 4.00]
+P past cost   +10.1 Elo [0, 20]  in Bishops 0.15 [0.01, 0.27]
+   R - B past:   -37.7 Elo [-48, -27], p 9e-13
+   R - N past:   -38.5 Elo [-49, -28], p 2.4e-13
+   N - B past:    +0.7 Elo [-10, 12], p 0.9
+R now  cost   +19.7 Elo [10, 29]  in Bishops 0.29 [0.16, 0.41]
+N now  cost   +62.9 Elo [53, 73]  in Bishops 0.92 [0.77, 1.08]
+B now  cost   +68.8 Elo [59, 79]
+   R - B now:   -49.1 Elo [-59, -39], p 7.2e-21
+   R - N now:   -43.2 Elo [-54, -33], p 1.7e-16
+   N - B now:    -5.8 Elo [-17, 5], p 0.29
+
+Main tests: 2 and more timelines, with its past (Holm over the two)
+  R - B:   -37.7 Elo [-48, -27], p 9e-13, Holm 9e-13
+  R - N:   -38.5 Elo [-49, -28], p 2.4e-13, Holm 4.8e-13
+Does it change with the timelines? (2 and more, minus 1)
+  cost of R:  -115.2 Elo [-134, -96], p 3.3e-33
+  cost of N:  -152.4 Elo [-172, -132], p 3.6e-50
+  cost of B:  -168.1 Elo [-188, -148], p 6.6e-62
+  cost of Q:  -432.3 Elo [-477, -387], p 1.7e-79
+  R - B:   +52.9 Elo [32, 74], p 5.1e-07
+  R - N:   +37.2 Elo [16, 58], p 0.00048
+The earlier boards of the piece ('past' minus 'now')
+  1 timeline, R:   +16.4 Elo [1, 32], p 0.034
+  1 timeline, N:   +47.5 Elo [31, 64], p 3.8e-08
+  1 timeline, B:   +33.6 Elo [16, 51], p 0.00016
+  2 timelines, R:   +19.2 Elo [7, 31], p 0.0015
+  2 timelines, N:    +4.6 Elo [-7, 16], p 0.44
+  2 timelines, B:    +1.2 Elo [-11, 13], p 0.85
+  3 or more, R:    +4.1 Elo [-6, 14], p 0.42
+  3 or more, N:    +9.2 Elo [-2, 20], p 0.092
+  3 or more, B:    -0.5 Elo [-11, 10], p 0.92
+  2 and more, R:   +11.7 Elo [4, 19], p 0.0032
+  2 and more, N:    +6.9 Elo [-1, 15], p 0.087
+  2 and more, B:    +0.3 Elo [-7, 8], p 0.93
+
+What explains the cost? Mean of each ability, then regressions on the points lost per game
+  group 1 R: lost 0.197  moves here 1.82  moves away 0.14  captures 0.04  checks 0.01  forks 0.04  safe checks 0.00  safe forks 0.00
+  group 1 N: lost 0.283  moves here 4.61  moves away 4.57  captures 0.90  checks 0.30  forks 1.39  safe checks 0.02  safe forks 0.12
+  group 1 B: lost 0.298  moves here 3.59  moves away 2.48  captures 0.65  checks 0.14  forks 0.90  safe checks 0.01  safe forks 0.18
+  group 2 R: lost 0.046  moves here 2.95  moves away 0.31  captures 0.15  checks 0.04  forks 0.09  safe checks 0.01  safe forks 0.01
+  group 2 N: lost 0.101  moves here 4.90  moves away 5.77  captures 1.47  checks 0.85  forks 2.48  safe checks 0.12  safe forks 0.43
+  group 2 B: lost 0.117  moves here 3.95  moves away 4.41  captures 0.92  checks 0.36  forks 1.36  safe checks 0.05  safe forks 0.26
+  group 3 R: lost 0.040  moves here 2.31  moves away 0.19  captures 0.11  checks 0.03  forks 0.07  safe checks 0.01  safe forks 0.01
+  group 3 N: lost 0.089  moves here 4.63  moves away 7.16  captures 1.54  checks 0.72  forks 2.54  safe checks 0.10  safe forks 0.44
+  group 3 B: lost 0.073  moves here 3.28  moves away 4.19  captures 0.79  checks 0.27  forks 1.12  safe checks 0.04  safe forks 0.22
+  kind only: Rook - Bishop -0.0684 (0.0058), Knight - Bishop -0.0051 (0.0059)
+  + moves: Rook - Bishop -0.0483 (0.0075), Knight - Bishop -0.0226 (0.0066), moves here +0.0149 (0.0016), moves away +0.0004 (0.0014)
+  + moves, captures, checks, forks: Rook - Bishop -0.0518 (0.0076), Knight - Bishop -0.0236 (0.0066), moves here +0.0141 (0.0017), moves away -0.0013 (0.0016), captures +0.0001 (0.0046), checks +0.0158 (0.0059), forks -0.0002 (0.0032)
+  + all, with safe checks and forks: Rook - Bishop -0.0506 (0.0076), Knight - Bishop -0.0223 (0.0066), moves here +0.0140 (0.0017), moves away -0.0016 (0.0016), captures +0.0011 (0.0046), checks +0.0176 (0.0066), forks -0.0056 (0.0036), safe checks +0.0020 (0.0206), safe forks +0.0318 (0.0092)
+  + moves by timeline group:
+    group 1 : Rook - Bishop -0.0618 (0.0127), Knight - Bishop -0.0402 (0.0115), moves here +0.0175 (0.0032), moves away +0.0034 (0.0035)
+    group 2 : Rook - Bishop -0.0621 (0.0148), Knight - Bishop -0.0289 (0.0116), moves here +0.0154 (0.0027), moves away -0.0016 (0.0026)
+    group 3+: Rook - Bishop -0.0146 (0.0121), Knight - Bishop -0.0045 (0.0116), moves here +0.0108 (0.0026), moves away +0.0021 (0.0021)
+    group 2+: Rook - Bishop -0.0371 (0.0094), Knight - Bishop -0.0164 (0.0082), moves here +0.0132 (0.0019), moves away +0.0005 (0.0016)
+    group 1 Rook moves_away == 0: 97.2%
+    group 2 Rook moves_away == 0: 82.6%
+    group 3 Rook moves_away == 0: 89.1%

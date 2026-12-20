@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code, data, or paper, please cite it as below."
+type: software
+title: "How Much Is a Piece Worth When It Can Travel in Time? Piece Values in 5D Chess with Multiverse Time Travel"
+authors:
+  - family-names: "Miroshnichenko"
+    given-names: "Illia"
+    email: "ilyamiro.work@gmail.com"
+repository-code: "https://github.com/ilyamiro/5d-chess-research"
+license: "MIT"
+date-released: "2026-12-20"
+keywords:
+  - "5D Chess"
+  - "piece values"
+  - "mobility"
+  - "self-play experiments"
+  - "chess variants"

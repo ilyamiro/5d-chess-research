@@ -1,0 +1,238 @@
+\documentclass[runningheads]{llncs}
+% Short (12-page) LNCS version of paper_draft.md, prepared for Advances in Computer Games 2027.
+% The full version stays in paper_draft.md; this file is its own source.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{url}
+\graphicspath{{../figures/}}
+
+\begin{document}
+
+\title{How Much Is a Piece Worth When It Can Travel in Time? Piece Values in 5D Chess with Multiverse Time Travel}
+\titlerunning{Piece Values in 5D Chess}
+\author{Illia Miroshnichenko}
+\authorrunning{I. Miroshnichenko}
+\institute{Independent researcher\\ \email{ilyamiro.work@gmail.com}}
+
+\maketitle
+
+\begin{abstract}
+In 5D Chess with Multiverse Time Travel a piece can also move into the past and across timelines, and neither players nor engines agree on what the pieces are worth. Two open-source engines disagree even on whether a Rook is worth more than a Knight. On empty boards I derive exact mobility formulas for multiverses of any shape, and I show that a Rook that stood still is blocked by its own past copy, so that with 2 to 13 equally long timelines of at least three turns it always has fewer moves than a Knight. On the real boards of human games the Rook keeps 13\% of its empty-board moves and the Knight 60\%, and engine games show the same order. I then estimate values from about 2 million engine games, most of them with one piece removed at the start or in the middle of the game, so that nobody chose to lose it. For the engine Kairos a missing Rook costs 0.56 of a missing Bishop and less than a Knight, and the Rook stays below the Bishop when the engine is given equal piece values or those of normal chess, and for a second engine that uses no piece values. Removing pieces in the middle of real games shows that a piece on one of $n$ boards is worth roughly one $n$-th as much, so material behaves like an average per board. Finally, a side without its d-Pawn scores better, largely because the open lines allow an early attack through time.
+\keywords{5D Chess \and piece values \and mobility \and self-play experiments \and chess variants}
+\end{abstract}
+
+\section{Introduction}
+
+Players of normal chess use piece values constantly. A Knight is worth about 3 Pawns, a Rook 5 and a Queen 9, and these numbers have been studied since at least the nineteenth century~\cite{taylor1876} and refined more recently with engines and large game databases~\cite{kaufman1999,pav2025}. 5D Chess with Multiverse Time Travel~\cite{thunkspace} keeps the familiar pieces and the $8\times 8$ board, but every move creates a new board, the old boards remain, and a piece may move onto them. The community strategy guide states that ``the piece values are different in 5D, although no exact values have been agreed upon''~\cite{tones}. Two open-source engines whose weights were fitted to their own games illustrate the problem. Kairos values a Rook at 1.12 Knights~\cite{kairos}, while ftxi values it at 0.46 Knights~\cite{ftxi}.
+
+This paper asks not only what the pieces are worth but also why they are worth it. Counting moves on empty boards gives clean formulas that ignore everything standing in the way, while fitting values to game results gives numbers without an explanation and confounds a piece's worth with the decision to sacrifice it. For this reason I combine three approaches, counting moves on empty and on real boards, fitting values to game outcomes, and removing pieces in controlled engine games, and compare them. The contributions are as follows.
+\begin{itemize}
+\item Exact mobility formulas for every piece on multiverses of any shape, verified against brute-force enumeration, and a self-blocking result for pieces that move straight back in time (Section~\ref{sec:geometry}).
+\item A measurement of how much of this mobility survives on real boards, in 3,911 human games and 6,250 engine games (Section~\ref{sec:real}).
+\item Piece values estimated from game outcomes, with errors clustered by game or opening and confirmed on games held out in advance (Section~\ref{sec:regression}).
+\item Removal experiments with two engines, each analysed by a plan fixed before its games, in which a piece is taken away at the start or in the middle of real games, which separate a piece's value from the choice to give it up (Section~\ref{sec:experiments}).
+\end{itemize}
+
+\section{The Game and Related Work}
+\label{sec:game}
+
+A square in 5D Chess has four coordinates $(x, y, t, l)$, the file, the rank, the full turn and the timeline~\cite{thunkspace,tones}. Each full turn of a timeline has one board with White to move and one with Black to move, and a player may move only on the last board of a timeline, its \emph{tip}, when that board has the player to move. A move onto an earlier board copies that board, places the piece on the copy and starts a new timeline, numbered positively for White and negatively for Black. Each player may have at most one more \emph{active} timeline than the opponent has created, and the rest are inactive. The \emph{present} is the earliest tip among the active timelines, and a player must keep moving until the present has passed to the opponent, so one \emph{action} may consist of several moves on several boards. Inactive timelines never hold up the present, so nobody has to move on them. The player who has created fewer timelines can therefore branch once more with the new timeline still active, a \emph{timeline advantage} that players regard as worth ``more than a queen''~\cite{tones}. A King that can be captured on any board, including a past one, is in check, and a player in check who cannot end an action out of check is checkmated.
+
+In four dimensions a Rook moves along exactly one axis, a Bishop along exactly two by the same distance, and a Queen along any number by the same distance. The King takes one step in any Queen direction, the variant piece Princess combines Rook and Bishop, and the Knight jumps two steps on one axis and one on another. A piece stands on a tip, so it can move forward in time only onto a timeline that extends further. If all timelines end at the same turn, the turn axis is therefore one-way, and a piece using $m$ axes has $\binom{3}{m}2^m + \binom{3}{m-1}2^{m-1}$ directions, which gives 7 for the Rook, 18 for the Bishop and (summing $m=1$ to $4$) 53 for the Queen, while the Knight has 36 jumps. On a normal board the Rook and the Bishop both have 4 directions, so the two new axes give the Rook 3 more and the Bishop 14 more.
+
+Two rules matter for what follows. A sliding piece cannot pass a square on which there is no board, while a Knight jumps over missing boards. And pieces on past boards block a sliding piece as on any board, including the moving piece's own earlier copy. Kairos implements both, and in 5,651 positions chosen for frequent time travel it agrees with two independently written move generators~\cite{fivedjs,fivedcol} on every move between boards (987,461 moves).
+
+\textbf{Related work.} Taylor~\cite{taylor1876} computed the average number of squares each piece attacks on an empty board, and Feys~\cite{feys2026} recently gave an exact theory of piece strength on $n\times n$ boards. Empty-board mobility is known to overvalue sliding pieces, so variant designers separate an ``ideal'' value from a ``practical'' one~\cite{betza}. Kaufman~\cite{kaufman1999} estimated values from imbalances in human games, and Pav~\cite{pav2025} fitted a logistic model to millions of Lichess games of chess and its variants, a design I follow. Droste and F\"urnkranz~\cite{droste2008} learned piece values for chess variants through self-play, and Toma\v{s}ev et al.~\cite{tomasev2020} used AlphaZero to show that small rule changes reorder piece values. Rinaldi and Chiru~\cite{rinaldi2026} derived mobility on a fixed $8^4$ board. In 5D Chess, by contrast, the turn and timeline axes start at size one and grow unevenly during the game, and the turn axis can be traversed only backward. The values that exist for 5D Chess are hand-set scales and engine weights, collected in the top rows of Table~\ref{tab:summary}. All those made for 5D Chess place the Bishop above the Rook, but I have found no estimate with a margin of error.
+
+\section{Mobility on Empty Multiverses}
+\label{sec:geometry}
+
+I define the mobility $\overline{M}(p)$ of piece $p$ as its number of moves averaged over all squares of the boards it may move from, with all boards empty. On one board this gives the familiar 14 for the Rook, 8.75 for the Bishop and 5.25 for the Knight~\cite{taylor1876}.
+
+\textbf{The box.} Suppose first that there are $L$ timelines, all running from turn 1 to turn $T$. A sliding move along $m$ two-way axes of lengths $n_1,\dots,n_m$, combined with the backward-only turn axis, has on average
+\begin{equation}
+\label{eq:mt}
+M_T(T; n_1,\dots,n_m) = \frac{2^m}{n_1\cdots n_m}\sum_{k=1}^{\min(T, n_1,\dots,n_m)-1}(n_1-k)\cdots(n_m-k)
+\end{equation}
+destinations, because a move of $k$ steps fits from $n_i-k$ of the $n_i$ positions on each axis. Writing $M(n_1,\dots,n_m)$ for the same average without the turn axis, whose sum runs to $\min(n_1,\dots,n_m)-1$, and summing over the axis combinations each piece may use gives, for instance,
+\begin{align}
+\overline{M}(R) &= 14 + (T-1) + (L-1),\\
+\overline{M}(B) &= M(8,8) + 2M(8,L) + 2M_T(T;8) + M_T(T;L),
+\end{align}
+and similar expressions for the Queen, King and Knight (derivations in Appendix~\ref{app:derivations}, the Queen and King in the full version). With only 5 turns and 3 timelines the Rook already falls to the Knight's level (20.00 against 20.08 moves), while the Bishop has 28.42. For $T \ge L \ge 8$ the Bishop's sum closes to $L + 49.75 - 84/L$, and for $T \ge 3$ and $L \ge 2$ the Knight has $28.75 - 26/L$. The Rook, Bishop and Queen have directions that change only the turn and the timeline, so their mobility grows without bound with the multiverse, whereas the Knight's has a ceiling.
+
+\textbf{Any shape.} Real multiverses are irregular, since timelines start late, end at different turns and may be inactive. Because the board part and the multiverse part of a move are independent, the mobility of a sliding piece on an arbitrary set of boards $S$, moving from a set of boards $F$, factorises as
+\begin{equation}
+\overline{M} = \frac{1}{64\,|F|}\sum_{\text{directions}}\;\sum_{k\ge 1} B_a(k)\,W_\mu(k),
+\end{equation}
+where $B_a(k)$ counts the squares from which a $k$-step move using $a$ board axes stays on the board ($64$, $8(8-k)$ or $(8-k)^2$), and $W_\mu(k)$ counts the boards in $F$ from which $k$ steps in multiverse direction $\mu$ meet no missing board. Similar one-line formulas cover the King and the Knight. A brute-force program that tries every move agrees with all formulas to within $10^{-11}$ on boxes, staircases, uneven tips and shapes with holes.
+
+\textbf{A piece that blocks its own past.} A Rook that did not move on its previous turn finds its own copy on the same square one full turn back, so its whole path straight back in time is closed (Fig.~\ref{fig:ownpast}). Only straight backward moves are affected, so the Rook, Queen and Princess lose this direction and the King its one step back, while the Bishop and Knight lose nothing. In the box such a Rook keeps $L + 13$ moves, independent of $T$, and it has fewer moves than the Knight whenever
+\begin{equation}
+L + 13 < 28.75 - \frac{26}{L} \iff L^2 - 15.75L + 26 < 0,
+\end{equation}
+which holds for every integer $L$ from 2 to 13. Since 98\% of the human games of Section~\ref{sec:real} end with at most 6 timelines, this range covers almost every game that branches, although real multiverses are not boxes. With a single timeline the stationary Rook still has 14 moves against the Knight's 11.75, so geometry alone does not place it below the Knight before the first time travel.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_own_past.png}
+\caption{(a) A Rook that stood still is blocked by its own copy one turn back. (b) One that has just arrived may go back.}
+\label{fig:ownpast}
+\end{figure}
+
+One more geometric fact matters later. In normal chess a Bishop is confined to one colour, because $x + y$ keeps its parity. In 5D Chess the invariant is the parity of $x + y + t + l$, and even on one timeline a single move $(+1,0,-1,0)$ from turn 2 or later places a Bishop on the other colour, on a copy of the board one turn earlier in a new timeline.
+
+\section{Mobility on Real Boards}
+\label{sec:real}
+
+\textbf{Data.} Replaying all human records with ftxi's rules engine to drop illegal files left 855 community and tournament games (mostly from 5dc\_database~\cite{suzero}) and 3,142 from mauer01's personal archive. Removing 30 games on $5\times 5$ boards leaves 3,967 games, of which 3,911 use the standard start, Turn Zero, which begins with two boards. The engine games are the 64,225 replayable games sampled from Kairos's published self-play matches~\cite{kairosdata}, giving 126,956 human and 3,985,895 engine positions. About two thirds of positions in both sets have a single timeline, since most games branch late.
+
+\textbf{Results.} For every movable piece in the 3,911 Turn Zero human games and in 6,250 games of the strongest Kairos versions, I counted its moves on empty boards of the real multiverse shape, whether it stood on the same square one turn earlier, and its moves on the real boards (Fig.~\ref{fig:real}). In human games the Rook keeps 2.9 of its 23.0 empty-board moves (13\%), the Bishop 6.4 of 20.6 (31\%) and the Knight 7.1 of 11.9 (60\%), and the Kairos games show the same order. A Rook had stood still in 95\% of human and 93\% of Kairos positions. Its own past copies account for 39\% and 43\% of all the moves it loses, and other pieces for the rest. The order Rook below Bishop below Knight held in all 1,000 bootstrap resamples of whole games.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.84\textwidth]{fig_mobility_reduction.png}
+\caption{Average moves on empty boards of the real shape, after own past copies block, and on the real boards.}
+\label{fig:real}
+\end{figure}
+
+\section{Values from Game Outcomes}
+\label{sec:regression}
+
+\textbf{Model.} Following Pav~\cite{pav2025}, I model the probability that White wins as $1/(1+e^{-z})$ with $z = \beta_0 + \sum_p \beta_p D_p + \dots$, where $D_p$ is White's surplus of piece type $p$ on the tips of the active timelines, and the further terms cover timeline advantage, the difference in Kings (a branch copies the King, so a player may have several to protect) and the side to move. I use only quiet positions, in which the player to move is not in check and the action played captures nothing on any board, a filter I fixed before fitting. Each position of game $g$ receives weight $1/n_g$ so that long games do not dominate~\cite{williamson2003}, standard errors are clustered by game (by opening for Kairos), and intervals for a ratio such as $\beta_R/\beta_B$ come from Fieller's method~\cite{beyene2005}.
+
+\textbf{All positions.} Over all positions material predicts almost nothing. In human games an extra Queen even goes with a lower chance of winning ($-0.23$ log-odds, standard error 0.06). I attribute this to sacrifices, since in 5D Chess a player can give up a Queen in the past to open the enemy King and mates soon afterwards, and the model sees the lost Queen and the win but not the attack.
+
+\textbf{One timeline.} Positions with a single timeline have no timeline advantage and no extra Kings. On 1,072,451 such positions from 47,681 Kairos games, a Rook is worth 0.51 of a Bishop (95\% interval 0.30 to 0.72), a Knight 0.80 (0.67 to 0.94) and a Queen 2.84 (2.25 to 3.55). The Rook lies 4.4 standard errors below the Bishop and 2.5 below the Knight ($p = 0.013$). I chose this subset after the model on all positions had given implausible values, so I repeated the fit, with the tests fixed beforehand, on 46,530 Kairos games from the same matches that had not been used. The Rook was again below the Bishop ($p = 0.0004$ after Holm's correction) and the Knight ($p = 0.003$), at 0.65 of a Bishop (0.48 to 0.82). The order is robust to the filter and to the weighting, but the sizes move considerably. The human games are too few, as all their intervals span the whole plausible range.
+
+\textbf{Timeline advantage.} With three or more timelines the advantage appears to be worth about 17 Pawns, which cannot be a real value. Near the end of games 77\% of new timelines in Kairos games (70\% in human games) were created by the eventual loser, because a player facing mate can escape into the past and thereby leave the opponent with a timeline advantage. In positions taken at fixed move numbers, which use only information available at the time, the advantage still predicts the winner, but mostly in the few actions after a new timeline appears (1.13 log-odds 1 to 4 actions later and 0.62 at 5 to 9, here without the quiet filter). Outcome data therefore cannot separate the value of a timeline from the sign of a successful escape, and both engines fitted their timeline weights to such data~\cite{kairos,ftxi}.
+
+\section{Removal Experiments}
+\label{sec:experiments}
+
+\textbf{Design.} A regression cannot remove the choice to sacrifice. A removal experiment can, because if one side starts without a piece, nobody chose to lose it. In each of 22 cases one side lacks one piece (one of its Rooks, Knights or Bishops, the Queen, or one of four Pawns), removed from both starting boards so that no copy of it stands in the past, and a control has nothing missing. Every game begins with four random moves, two per side, from openings that Kairos scores as close to equal. Each case has 1,000 openings, each played twice, and the search budget varies by up to 15\% per move so that games rarely repeat. Kairos played these 46,000 games at 1,000 (level A) and 10,000 (B, the main level) positions per move and at 10,000 without its neural network (C), and 11,500 of them at 100,000 (D). The \emph{cost} of a piece is $-400/\ln 10$ times the mean of the log-odds of the score of the side without it as White and as Black, in Elo, with errors clustered by opening. A value in Bishops is the ratio of two costs, which assumes that cost grows in proportion to the material lost, as in Kaufman's analysis of odds games~\cite{kaufman2025}. Unless stated otherwise, the two main tests ask whether the Rooks cost less than the Bishops and less than the Knights, with Holm's correction~\cite{holm1979}. For every run the tests and the analysis were written down before any game was played, and a hash of that plan was committed with the first games.
+
+\textbf{The Rook is cheapest.} At level B a missing Rook costs 95 Elo, a Knight 160, a Bishop 170 and the Queen 595. The Rook costs 74 Elo less than the Bishop (95\% interval 62 to 86) and 65 less than the Knight (53 to 77), and the order holds at every level (Table~\ref{tab:summary}). In Bishops the Rook is worth 0.56, close to the 0.51 from the regression although one method uses finished games and the other new ones. The closest experiment in normal chess, Kaufman's analysis of odds games played by the engine Leela Chess Zero~\cite{kaufman2025}, implies the opposite ratio, about 1.14 Bishops per Rook.
+
+\textbf{Is this only the engine's opinion?} Since Kairos plays without the piece, its beliefs could shape the result. I therefore gave Kairos equal values for Rook, Knight and Bishop with all piece-specific terms removed (run E), and the values of normal chess, so that the engine believes a Rook is worth $5/3$ of a Bishop (run X). The Rook remained the cheapest piece, at 0.77 and 0.74 of a Bishop, and both main tests passed. The second engine, ftxi, in the mode used here plays random games to the end and uses no piece values, unlike its trained weights in Table~\ref{tab:summary}. It also places the Rook below the Bishop (0.65 of a Bishop at one second per move, $p = 0.0015$ after correction), but it values the Knight about as low as the Rook. The Rook below the Knight is therefore a result for Kairos, not for the game.
+
+\textbf{Balanced games.} A ratio of two missing pieces compares two large losses. In run S (34,000 games) one side starts with a Bishop or Knight in place of a Rook, or a Rook in place of one of them, so material stays balanced. For Kairos, averaged over both directions, the Rook is worth 60 Elo less than the Bishop and 49 less than the Knight (most of it lost by a Rook shut in on a minor piece's square), and with ten times the search these gaps grow to 91 and 62, so the Rook does not catch up with stronger play. For ftxi the Rook is 18 Elo below the Bishop but 6 above the Knight ($p = 0.03$ for this reversal).
+
+\begin{table}[t]
+\centering
+\caption{Values relative to the Bishop, with 95\% intervals. The top rows are existing scales and engine weights, and the rest are this paper's estimates for Kairos unless marked ftxi.}
+\label{tab:summary}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Source & Knight & Rook & Queen \\
+\midrule
+Normal chess & 1.00 & 1.67 & 3.00 \\
+MageAI-5D (1 timeline)~\cite{mageai} & 1.00 & 0.75 & 3.00 \\
+Fractal, starting~\cite{fractal} & 0.89 & 0.78 & 2.67 \\
+Kairos tuned weights~\cite{kairos} & 0.54 & 0.61 & 1.59 \\
+ftxi trained weights~\cite{ftxi} & 0.45 & 0.20 & 1.68 \\
+\midrule
+Regression, one timeline & 0.80 (0.67--0.94) & 0.51 (0.30--0.72) & 2.84 (2.25--3.55) \\
+Regression, held-out games & 0.92 (0.80--1.05) & 0.65 (0.48--0.82) & 2.69 (2.09--3.39) \\
+Missing at start, A (1,000) & 0.95 (0.84--1.07) & 0.49 (0.40--0.59) & 4.29 (3.88--4.77) \\
+Missing at start, B (10,000) & 0.94 (0.88--1.02) & 0.56 (0.51--0.62) & 3.51 (3.26--3.79) \\
+Missing at start, D (100,000) & 0.96 (0.85--1.09) & 0.63 (0.54--0.73) & 3.85 (3.22--4.54) \\
+Missing at start, no network (C) & 0.77 (0.72--0.83) & 0.59 (0.54--0.64) & 2.27 (2.12--2.43) \\
+Equal piece values (E) & 0.95 (0.88--1.03) & 0.77 (0.70--0.84) & 2.96 (2.75--3.18) \\
+Normal-chess values (X) & 0.94 (0.87--1.02) & 0.74 (0.68--0.81) & 2.84 (2.64--3.06) \\
+ftxi, one second per move & 0.50 (0.35--0.67) & 0.65 (0.49--0.84) & 3.05 (2.61--3.62) \\
+Removed mid-game, one timeline & 0.94 (0.86--1.02) & 0.62 (0.55--0.68) & 2.82 (2.58--3.09) \\
+Removed mid-game, two or more & 1.01 (0.86--1.19) & 0.45 (0.33--0.58) & 3.42 (2.99--4.00) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Removal in the middle of the game.} Starting without a piece says nothing about several timelines. I therefore drew 6,000 positions from 48,133 Kairos games (2,000 each with 1, 2, and 3+ active timelines) and removed a piece of the side to move from a board it must move on, either with its earlier copies in that timeline (Table~\ref{tab:summary} and below) or from the last board only. Kairos played each case twice (run M, 101,606 games). The Rook was cheapest in every group (0.62 of a Bishop with one timeline), and with two or more timelines it costs 38 Elo less than the Bishop and 39 less than the Knight (both main tests pass).
+
+\textbf{Material is averaged, not summed.} This design also tests how material combines across boards. If material adds up, a piece on one of $n$ boards costs as much as a piece on one board, and if it is averaged, it costs about one $n$-th as much. In run Y (410,968 games), which drew all positions by one rule and removed one piece of each kind present, a piece cost 155 Elo with one timeline, 80 with two and 44 with three or more. That is 0.51 (0.48 to 0.55) and 0.28 (0.26 to 0.31) of the single-board cost, where an average per board predicts 0.50 and, for the timeline counts of these positions, 0.29 (Fig.~\ref{fig:dilution}). Positions with more timelines are closer to the end of the game, but at an equal number of actions remaining the fall is the same, so the number of timelines, not the stage of the game, drives it. Runs M and W, which chose positions by other rules, gave a steeper and a shallower first step, which the full version traces to those rules and to chance. The engine Fractal already counts material as an average with a weight per number of timelines~\cite{fractal}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.64\textwidth]{fig_where_timelines.png}
+\caption{Mean cost of a Rook, Knight or Bishop taken from the last board only of a must-move timeline, as a share of its one-timeline cost. M2 uses ten times the search; the dotted line predicts an average per board.}
+\label{fig:dilution}
+\end{figure}
+
+\textbf{The board and the square.} In run W (16,000 held-out positions), with pieces removed from every kind of board, a piece costs 70 Elo on a board its owner must move on, 50 on a board where the opponent moves next and 32 on one its owner may but need not move on (both differences $p < 10^{-6}$ after correction), and 53 Elo more in the centre (c3 to f6) than on the rim, although the square of a piece is observed and not assigned. Counting every board equally, whether by sum or by average, misses these differences.
+
+\section{A Side Without Its d-Pawn Plays Better}
+\label{sec:dpawn}
+
+The Pawns do not share one value. At level B the f-Pawn costs 84 Elo, while a side without its d-Pawn gains 120 Elo and scores 71\% as White, against 48\% with all its pieces. The missing Pawn opens the d-file and the c1--h6 diagonal on every starting board, so the Bishop can go from c1 to f4 and then jump three turns back to capture on f7 of turn 1, or the Queen can go to d5 and capture on f7 of turn 2. On those past boards f7 is defended only by the King, and no defender can be added, since no one moves on a past board. After the King recaptures, the Queen checks from d5 on the new timeline, which works because d2 is empty there too. In the normal start the d-Pawn still stands on the oldest boards, so this route does not exist. Kairos searches of 20 million positions find a forced mate in three of six positions taken just before the capture.
+
+The effect grows with search, as the cost of the d-Pawn goes from $-54$ Elo at 1,000 positions per move to $-120$ at 10,000, $-191$ at 100,000 and $-219$ ($-253$ to $-185$) at 1,000,000, where timeouts ended 17\% of the games, fewer of them without the d-Pawn, and counting all of them as losses for that side still leaves $-145$. At that level the side without the d-Pawn plays the attack within three moves in 43\% of its White games and wins all of them. Counting a time-travel capture on f7 or f2 at any turn, that side makes one in 60\% of its White and 40\% of its Black games, against about a fifth with nothing missing, and wins 96\%--97\% of those games. In the games without one it still scores 58\%--60\%. It persists when Kairos's mobility terms are removed ($-122$ Elo) and against an opponent searching ten times deeper. ftxi never finds the attack in 12,000 games, so for ftxi the missing d-Pawn costs 77 Elo, as one would expect. The anomaly therefore belongs to the starting position, as played by an engine that searches deep enough, and it rules out the Pawn as a unit of value, since its cost ranges from $-120$ to $+84$ Elo by file.
+
+\section{Discussion and Limitations}
+
+The measurements agree on the Rook. Real-board mobility, outcome regression, removal at the start and removal in mid-game all place it between about 0.45 and 0.75 of a Bishop, while in normal chess it is worth five thirds by convention and 1.14 in comparable odds games. Geometry explains only part of the reason. On one timeline a stationary Rook still has more moves than a Knight, and in the middle game its cost follows its moves on its own board, while its moves to other boards add nothing in run M (full version). So on one timeline the Rook is cheap mainly because it is shut in, and past 40 actions it may catch up, though the samples are small. Once timelines branch, self-blocking and the crowded past leave most Rooks with no moves to other boards at all, and with ten times the search such moves may begin to count. The Knight is the piece for which mobility fails most. It has more moves on real boards than the Bishop and, in the full version, gives check and attacks two pieces about twice as often, yet it is worth 0.8 to 1 Bishop for Kairos. One plausible reason is that the 5D Bishop is no longer confined to one colour, but I have not shown this.
+
+The main limitation is that most results come from one engine playing itself. The removal experiments eliminate sacrifices, but they still measure what a piece is worth to the engine that plays without it. Changing Kairos's piece values and using a second engine show that the Rook below the Bishop does not depend on those values, whereas the Rook below the Knight and the d-Pawn effect do. The second engine is weak, and its Knight rises from 0.50 to 0.79 of a Bishop with more playouts. No normal-chess control was played. The values also depend on strength of play, by up to a third, so each one is a value at a given strength rather than a constant of the game. Finally, the published Kairos games were played at about ten seconds per game, and the random openings are not those a strong player would choose.
+
+\section{Conclusion}
+
+Under the strengths tested, a Knight in 5D Chess is worth slightly less than a Bishop or about the same, a Queen about three Bishops, and a Rook between one half and three quarters of a Bishop, which at level B on the normal scale with a Bishop at 3 is roughly 1.7, 2.8 and 10.5 for Rook, Knight and Queen. The Rook below the Bishop is the most certain result, since it holds across methods, strengths, numbers of timelines and both engines. With several timelines every piece is worth less, roughly as if its value were shared among the boards. Game outcomes alone mislead with several timelines, because sacrifices make material look worthless and escapes into the past make a timeline advantage look decisive. What remains open is a direct value for a timeline, which needs starting positions in which one side already holds an extra one, and an engine whose weights are fitted with material averaged.
+
+\subsubsection{Acknowledgements.} I thank Jesse Sissala (FirePlank), mauer01 and fantasie of the 5D Chess Discord for sharing games, Jesse Sissala also for publishing Kairos and its data set (CC BY 4.0~\cite{kairosdata}), and the authors of ftxi, 5d-chess-js, 5dcol, Fractal and 5dc\_database. Code, data, plans and the full paper are at \url{https://github.com/ilyamiro/5d-chess-research}.
+
+\subsubsection{Use of AI tools.} The experiment harness, analysis scripts and text drafts were written with help from an AI assistant (Claude, Anthropic). I designed the study, directed all experiments and checked the results and final text, taking full responsibility for the content.
+
+\subsubsection{\discintname} The author has no competing interests to declare that are relevant to the content of this article.
+
+\appendix
+\section{Derivations}
+\label{app:derivations}
+
+\textbf{Sliding pieces.} Fix a direction that uses $m$ two-way axes of lengths $n_1,\dots,n_m$ and a distance $k$. A move of $k$ steps in a fixed sign along an axis of length $n$ fits from $n-k$ of its $n$ positions, on every axis at once, and the $2^m$ sign choices give the same count, so each distance contributes $2^m(n_1-k)\cdots(n_m-k)$ moves until the shortest axis is exhausted. Dividing by the number of starting positions gives Eq.~\eqref{eq:mt} without the turn axis. A piece always starts at the last turn $T$, so the turn axis adds no averaging and no sign, and only caps $k$ at $T-1$.
+
+\textbf{Closing the sums.} With at least 8 timelines the file is the shorter axis, so
+\begin{align*}
+\sum_{k=1}^{7}(8-k)(L-k) &= 56L - 28(8+L) + 140 = 28L - 84,\\
+M(8,L) &= \frac{4}{8L}(28L-84) = 14 - \frac{42}{L}.
+\end{align*}
+With $T \ge L$, the turn-timeline diagonal gives $M_T(T;L) = \frac{2}{L}\sum_{k=1}^{L-1}(L-k) = L-1$, and the turn-file pair gives $M_T(T;8) = \frac{2}{8}\sum_{k=1}^{7}(8-k) = 7$. Hence $\overline{M}(B) = 8.75 + 2(14 - 42/L) + 2\cdot 7 + (L-1) = L + 49.75 - 84/L$.
+
+\textbf{Knight.} For two two-way axes of lengths $a$ and $b$ there are 4 sign choices for two steps on $a$ and one on $b$, and 4 for the reverse, so $N(a,b) = \frac{4}{ab}[(a-2)(b-1) + (a-1)(b-2)]$, with negative brackets read as 0. If one axis is the turn axis, the Knight goes back one turn with two steps on $a$, or two turns with one step, each with 2 signs, so $N_T(a) = \frac{2}{a}[(a-1)+(a-2)]$ for $T \ge 3$. Summing the six axis pairs for $L \ge 2$,
+\begin{equation*}
+\overline{M}(N) = 5.25 + 2\left(6.5 - \frac{10}{L}\right) + 2\cdot 3.25 + \left(4 - \frac{6}{L}\right) = 28.75 - \frac{26}{L}.
+\end{equation*}
+
+\textbf{Self-blocking.} A stationary Rook has its own copy on the same square one turn back, closing all $T-1$ straight backward moves and leaving $\overline{M}^{(1)}(R) = 14 + (T-1) + (L-1) - (T-1) = L + 13$. Every other backward direction changes file, rank or timeline and misses that square. Comparing with the Knight and multiplying by $L > 0$ gives $L^2 - 15.75L + 26 < 0$, whose roots $(15.75 \pm \sqrt{15.75^2 - 104})/2$ are 1.87 and 13.88, holding for integers 2 to 13.
+
+
+\begin{thebibliography}{99}
+\bibitem{beyene2005} Beyene, J., Moineddin, R.: Methods for confidence interval estimation of a ratio parameter with application to location quotients. BMC Med. Res. Methodol. \textbf{5}, 32 (2005)
+\bibitem{betza} Betza, R.: Ideal and practical values (1996--2000), \url{https://www.chessvariants.com/piececlopedia.dir/ideal-and-practical-values.html}
+\bibitem{droste2008} Droste, S., F\"urnkranz, J.: Learning the piece values for three chess variants. ICGA J. \textbf{31}(4), 209--233 (2008)
+\bibitem{feys2026} Feys, F.M.V.: The arithmetic of chess piece strength on the $n\times n$ board. arXiv:2605.20229 (2026)
+\bibitem{fivedcol} ForkKILLET: 5dcol, commit 58448ba (2026), \url{https://github.com/ForkKILLET/5dcol}
+\bibitem{ftxi} ftxi: 5dchess\_engine, commit 664277d (2026), \url{https://github.com/ftxi/5dchess_engine}
+\bibitem{holm1979} Holm, S.: A simple sequentially rejective multiple test procedure. Scand. J. Stat. \textbf{6}(2), 65--70 (1979)
+\bibitem{kaufman1999} Kaufman, L.: The evaluation of material imbalances. Chess Life (March 1999)
+\bibitem{kaufman2025} Kaufman, L.: Leela odds tournament in Jerusalem. Leela Chess Zero Blog (2025), \url{https://lczero.org/blog/2025/12/leela-odds-tournament-in-jerusalem/}
+\bibitem{mageai} MageOfficial: MageAI-5D, \url{https://github.com/MageOfficial}
+\bibitem{pav2025} Pav, S.E.: Inferring piece value in chess and chess variants. arXiv:2509.04691 (2025)
+\bibitem{rinaldi2026} Rinaldi (Unciuleanu), O., Chiru, C.-G.: A mathematical framework for four-dimensional chess. AppliedMath \textbf{6}(3), 48 (2026)
+\bibitem{fractal} Silicon-Spider: Fractal, commit fa46067 (2026), \url{https://github.com/Silicon-Spider/Fractal}
+\bibitem{kairos} Sissala, J. (FirePlank): Kairos (5d-chess-engine), commit dc02a64 (2026), \url{https://github.com/FirePlank/5d-chess-engine}
+\bibitem{kairosdata} Sissala, J. (FirePlank): Kairos 5D Chess games, data set, CC BY 4.0 (2026), \url{https://huggingface.co/datasets/PlankfullFire/kairos-5d-chess-games}
+\bibitem{suzero} SuZero-5DChess: 5dc\_database, commit 8606f67 (2026), \url{https://github.com/SuZero-5DChess/5dc_database}
+\bibitem{taylor1876} Taylor, H.M.: On the relative values of the pieces in chess. Philos. Mag. Ser. 5 \textbf{1}(3), 221--229 (1876)
+\bibitem{thunkspace} Thunkspace: 5D Chess with Multiverse Time Travel, video game (2020)
+\bibitem{tomasev2020} Toma\v{s}ev, N., Paquet, U., Hassabis, D., Kramnik, V.: Assessing game balance with AlphaZero: exploring alternative rule sets in chess. arXiv:2009.04374 (2020)
+\bibitem{tones} Tones: Finding the fifth dimension: a guide to 5D chess strategy. Community guide, n.d. Copy in~\cite{kairos}
+\bibitem{williamson2003} Williamson, J.M., Datta, S., Satten, G.A.: Marginal analyses of clustered data when cluster size is informative. Biometrics \textbf{59}(1), 36--42 (2003)
+\bibitem{fivedjs} Wu, S., et al.: 5d-chess-js, version 1.2.1 (2021), \url{https://gitlab.com/5d-chess/5d-chess-js}
+\end{thebibliography}
+
+\end{document}

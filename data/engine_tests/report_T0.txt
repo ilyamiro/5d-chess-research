@@ -1,0 +1,3 @@
+NEW is Kairos with the switch, BASE is Kairos as it is; Elo of NEW against BASE, clustered by opening.
+T0: 4000 games, 2000 openings, NEW 1901 wins 3 draws 2096 losses, score 0.4756 (0.0073), Elo -17.0 [-27.0, -6.9], p 0.00089, Holm p 0.00089
+T0h: 3989 games, 2000 openings, NEW 396 wins 1 draws 3592 losses, score 0.0994 (0.0048), Elo -382.9 [-401.8, -365.5], p 0, Holm p 0, left out {'protocol: NEW timed out waiting for bestmove': 9, 'protocol: BASE timed out waiting for bestmove': 2}

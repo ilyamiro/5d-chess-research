@@ -1,0 +1,18 @@
+   12256  J7 k: ... and it is the same kind of piece (its copy)
+     846  J7 k: ... and the move back is listed
+   12256  J7 k: own piece on the square one turn earlier
+     846  J7 k: square one turn earlier is empty
+   10983  J7 q: ... and it is the same kind of piece (its copy)
+    1322  J7 q: ... and the move back is listed
+   10983  J7 q: own piece on the square one turn earlier
+    1322  J7 q: square one turn earlier is empty
+   25071  J7 r: ... and it is the same kind of piece (its copy)
+    1147  J7 r: ... and the move back is listed
+   25071  J7 r: own piece on the square one turn earlier
+    1147  J7 r: square one turn earlier is empty
+     806  J8 b: a board beyond a missing one could be reached
+     866  J8 n: ... and the move is listed
+     866  J8 n: jump over a missing board to an existing one
+    1394  J8 q: a board beyond a missing one could be reached
+      88  J8 r: a board beyond a missing one could be reached
+    5651  positions

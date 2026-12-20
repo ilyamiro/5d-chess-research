@@ -1,0 +1,57 @@
+method,games,piece,in_bishops,low,high,source
+"Regression on finished games, one timeline",Kairos games used for Table 14,N,0.7976147736691365,0.6739010303021111,0.9356733944352997,regression_results.json allTZ_L1
+"Regression on finished games, one timeline",Kairos games used for Table 14,R,0.5094482057965152,0.296025476725809,0.7177295480800762,regression_results.json allTZ_L1
+"Regression on finished games, one timeline",Kairos games used for Table 14,Q,2.835713572802555,2.2516107677338626,3.54585168303131,regression_results.json allTZ_L1
+"Regression on finished games, one timeline",Kairos games used for Table 14,P,0.37722940810016303,0.28346919318577773,0.4888384691460082,regression_results.json allTZ_L1
+"Regression on finished games, one timeline",Kairos games not used before,P,0.31,0.23,0.4,holdout/report.txt
+"Regression on finished games, one timeline",Kairos games not used before,N,0.92,0.8,1.05,holdout/report.txt
+"Regression on finished games, one timeline",Kairos games not used before,R,0.65,0.48,0.82,holdout/report.txt
+"Regression on finished games, one timeline",Kairos games not used before,Q,2.69,2.09,3.39,holdout/report.txt
+Missing from the start,"Kairos A, 1,000 positions",R,0.49,0.4,0.59,odds_main/report_A.txt
+Missing from the start,"Kairos A, 1,000 positions",N,0.95,0.84,1.07,odds_main/report_A.txt
+Missing from the start,"Kairos A, 1,000 positions",Q,4.29,3.88,4.77,odds_main/report_A.txt
+Missing from the start,"Kairos B, 10,000 positions (main)",R,0.56,0.51,0.62,odds_main/report_B.txt
+Missing from the start,"Kairos B, 10,000 positions (main)",N,0.94,0.88,1.02,odds_main/report_B.txt
+Missing from the start,"Kairos B, 10,000 positions (main)",Q,3.51,3.26,3.79,odds_main/report_B.txt
+Missing from the start,"Kairos C, 10,000, no network",R,0.59,0.54,0.64,odds_main/report_C.txt
+Missing from the start,"Kairos C, 10,000, no network",N,0.77,0.72,0.83,odds_main/report_C.txt
+Missing from the start,"Kairos C, 10,000, no network",Q,2.27,2.12,2.43,odds_main/report_C.txt
+Missing from the start,"Kairos D, 100,000 positions",R,0.63,0.54,0.73,odds_main/report_D.txt
+Missing from the start,"Kairos D, 100,000 positions",N,0.96,0.85,1.09,odds_main/report_D.txt
+Missing from the start,"Kairos D, 100,000 positions",Q,3.85,3.22,4.54,odds_main/report_D.txt
+Missing from the start,"Kairos E, equal piece values",R,0.77,0.7,0.84,odds_more/report_E.txt
+Missing from the start,"Kairos E, equal piece values",N,0.95,0.88,1.03,odds_more/report_E.txt
+Missing from the start,"Kairos E, equal piece values",Q,2.96,2.75,3.18,odds_more/report_E.txt
+Missing from the start,"Kairos X, values of normal chess",R,0.74,0.68,0.81,odds_more/report_X.txt
+Missing from the start,"Kairos X, values of normal chess",N,0.94,0.87,1.02,odds_more/report_X.txt
+Missing from the start,"Kairos X, values of normal chess",Q,2.84,2.64,3.06,odds_more/report_X.txt
+Missing from the start,"ftxi F2, 1 s (main)",R,0.65,0.49,0.84,odds_main/report_F2_F2b.txt
+Missing from the start,"ftxi F2, 1 s (main)",N,0.5,0.35,0.67,odds_main/report_F2_F2b.txt
+Missing from the start,"ftxi F2, 1 s (main)",Q,3.05,2.61,3.62,odds_main/report_F2_F2b.txt
+Missing from the start,"ftxi F3, 1 s, faster copy",R,0.74,0.58,0.92,odds_main/report_F3.txt
+Missing from the start,"ftxi F3, 1 s, faster copy",N,0.79,0.63,0.98,odds_main/report_F3.txt
+Missing from the start,"ftxi F3, 1 s, faster copy",Q,2.97,2.55,3.49,odds_main/report_F3.txt
+Taken in the middle of the game,"1 timeline (Kairos, 10,000 positions)",R,0.62,0.55,0.68,odds_more/report_M.txt
+Taken in the middle of the game,"1 timeline (Kairos, 10,000 positions)",N,0.94,0.86,1.02,odds_more/report_M.txt
+Taken in the middle of the game,"1 timeline (Kairos, 10,000 positions)",Q,2.82,2.58,3.09,odds_more/report_M.txt
+Taken in the middle of the game,"1 timeline (Kairos, 10,000 positions)",P,0.23,0.16,0.29,odds_more/report_M.txt
+Taken in the middle of the game,"2 timelines (Kairos, 10,000 positions)",R,0.4,0.25,0.55,odds_more/report_M.txt
+Taken in the middle of the game,"2 timelines (Kairos, 10,000 positions)",N,0.87,0.7,1.08,odds_more/report_M.txt
+Taken in the middle of the game,"2 timelines (Kairos, 10,000 positions)",Q,3.21,2.71,3.9,odds_more/report_M.txt
+Taken in the middle of the game,"2 timelines (Kairos, 10,000 positions)",P,0.05,-0.13,0.2,odds_more/report_M.txt
+Taken in the middle of the game,"3 or more (Kairos, 10,000 positions)",R,0.54,0.33,0.76,odds_more/report_M.txt
+Taken in the middle of the game,"3 or more (Kairos, 10,000 positions)",N,1.23,0.97,1.61,odds_more/report_M.txt
+Taken in the middle of the game,"3 or more (Kairos, 10,000 positions)",Q,3.77,3.02,4.99,odds_more/report_M.txt
+Taken in the middle of the game,"3 or more (Kairos, 10,000 positions)",P,0.31,0.07,0.53,odds_more/report_M.txt
+Taken in the middle of the game,"1 timeline (Kairos, 100,000 positions)",R,0.64,0.53,0.77,odds_more/report_M2.txt
+Taken in the middle of the game,"1 timeline (Kairos, 100,000 positions)",N,1.09,0.94,1.28,odds_more/report_M2.txt
+Taken in the middle of the game,"1 timeline (Kairos, 100,000 positions)",Q,2.81,2.26,3.45,odds_more/report_M2.txt
+Taken in the middle of the game,"1 timeline (Kairos, 100,000 positions)",P,0.14,0.01,0.25,odds_more/report_M2.txt
+Taken in the middle of the game,"2 timelines (Kairos, 100,000 positions)",R,0.34,0.02,0.64,odds_more/report_M2.txt
+Taken in the middle of the game,"2 timelines (Kairos, 100,000 positions)",N,1.26,0.9,1.83,odds_more/report_M2.txt
+Taken in the middle of the game,"2 timelines (Kairos, 100,000 positions)",Q,3.32,2.44,4.91,odds_more/report_M2.txt
+Taken in the middle of the game,"2 timelines (Kairos, 100,000 positions)",P,0.24,-0.07,0.51,odds_more/report_M2.txt
+Taken in the middle of the game,"3 or more (Kairos, 100,000 positions)",R,0.62,0.18,1.28,odds_more/report_M2.txt
+Taken in the middle of the game,"3 or more (Kairos, 100,000 positions)",N,1.48,0.89,2.79,odds_more/report_M2.txt
+Taken in the middle of the game,"3 or more (Kairos, 100,000 positions)",Q,4.64,3.06,9.15,odds_more/report_M2.txt
+Taken in the middle of the game,"3 or more (Kairos, 100,000 positions)",P,-0.08,-0.83,0.34,odds_more/report_M2.txt

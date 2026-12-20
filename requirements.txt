@@ -1,0 +1,12 @@
+numpy
+scipy
+pandas
+pyarrow
+statsmodels
+scikit-learn
+matplotlib
+seaborn
+pytest
+pybind11
+python-docx
+tqdm

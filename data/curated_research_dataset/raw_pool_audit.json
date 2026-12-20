@@ -1,0 +1,312 @@
+{
+  "raw_pool": {
+    "shards_scanned": 75,
+    "raw_games": 616444,
+    "clean_games": 615141,
+    "fault_games": 83,
+    "eligible_before_dedup": 586699,
+    "unique_clean_after_dedup": 446743,
+    "duplicates_removed": 139956,
+    "total_fairy_unique_clean": 7233,
+    "by_era": {
+      "ablation_or_5d_exp": {
+        "shards": 14,
+        "raw_games": 107188,
+        "clean_games": 106999,
+        "fault_games": 16,
+        "mean_depth": 7.77,
+        "mean_engine_actions": 45.4,
+        "variants": {
+          "Standard - Reversed White": 4314,
+          "Standard - Turn Zero": 81264,
+          "Standard - Reversed Royalty": 9722,
+          "Standard - Two Timelines": 5986,
+          "Standard - Default": 3372,
+          "Fairy - Global": 546,
+          "Fairy - Royal Queen & Common King": 1984
+        },
+        "reasons": {
+          "checkmate": 106850,
+          "action limit": 173,
+          "time forfeit": 4,
+          "exiled kings": 78,
+          "stalemate": 71,
+          "nobestmove with legal actions": 12
+        },
+        "results": {
+          "1-0": 57713,
+          "0-1": 49231,
+          "1/2-1/2": 244
+        },
+        "tl_bins": {
+          "L>=8": 9356,
+          "L=5-7": 27216,
+          "L=1": 3133,
+          "L=3-4": 47685,
+          "L=2": 19782
+        }
+      },
+      "peak_balanced": {
+        "shards": 35,
+        "raw_games": 187018,
+        "clean_games": 186484,
+        "fault_games": 0,
+        "mean_depth": 8.45,
+        "mean_engine_actions": 50.8,
+        "variants": {
+          "Standard - Reversed White": 5548,
+          "Standard - Reversed Royalty": 14828,
+          "Standard - Turn Zero": 152414,
+          "Standard - Two Timelines": 8782,
+          "Standard - Default": 3572,
+          "Fairy - Global": 1024,
+          "Fairy - Royal Queen & Common King": 850
+        },
+        "reasons": {
+          "checkmate": 186124,
+          "stalemate": 88,
+          "exiled kings": 272,
+          "action limit": 534
+        },
+        "results": {
+          "0-1": 84371,
+          "1-0": 102025,
+          "1/2-1/2": 622
+        },
+        "tl_bins": {
+          "L=5-7": 59468,
+          "L=2": 25637,
+          "L=3-4": 77318,
+          "L=1": 4395,
+          "L>=8": 20200
+        }
+      },
+      "era3_nnue_mid": {
+        "shards": 9,
+        "raw_games": 59068,
+        "clean_games": 58967,
+        "fault_games": 15,
+        "mean_depth": 6.49,
+        "mean_engine_actions": 42.6,
+        "variants": {
+          "Standard - Reversed White": 2208,
+          "Standard - Turn Zero": 44924,
+          "Standard - Reversed Royalty": 5492,
+          "Standard - Two Timelines": 3762,
+          "Standard - Default": 1752,
+          "Fairy - Global": 286,
+          "Fairy - Royal Queen & Common King": 644
+        },
+        "reasons": {
+          "checkmate": 58871,
+          "action limit": 86,
+          "stalemate": 60,
+          "time forfeit": 13,
+          "exiled kings": 36,
+          "nobestmove with legal actions": 2
+        },
+        "results": {
+          "0-1": 27297,
+          "1-0": 31625,
+          "1/2-1/2": 146
+        },
+        "tl_bins": {
+          "L=5-7": 17433,
+          "L>=8": 7506,
+          "L=3-4": 24148,
+          "L=2": 8290,
+          "L=1": 1676
+        }
+      },
+      "era2_hce_evalnet": {
+        "shards": 10,
+        "raw_games": 177130,
+        "clean_games": 176699,
+        "fault_games": 51,
+        "mean_depth": 6.4,
+        "mean_engine_actions": 46.4,
+        "variants": {
+          "Standard - Reversed White": 6276,
+          "Standard - Turn Zero": 139282,
+          "Standard - Reversed Royalty": 14560,
+          "Standard - Two Timelines": 8442,
+          "Standard - Default": 4940,
+          "Fairy - Royal Queen & Common King": 2810,
+          "Fairy - Global": 820
+        },
+        "reasons": {
+          "checkmate": 176444,
+          "exiled kings": 117,
+          "action limit": 380,
+          "stalemate": 138,
+          "time forfeit": 51
+        },
+        "results": {
+          "0-1": 81271,
+          "1-0": 95341,
+          "1/2-1/2": 518
+        },
+        "tl_bins": {
+          "L>=8": 15592,
+          "L=5-7": 47191,
+          "L=3-4": 77883,
+          "L=2": 28972,
+          "L=1": 7441
+        }
+      },
+      "era1_early_hce": {
+        "shards": 7,
+        "raw_games": 86040,
+        "clean_games": 85992,
+        "fault_games": 1,
+        "mean_depth": null,
+        "mean_engine_actions": 29.0,
+        "variants": {
+          "Standard - Turn Zero": 81844,
+          "Standard - Reversed Royalty": 3812,
+          "Fairy - Global": 384
+        },
+        "reasons": {
+          "checkmate": 85864,
+          "nobestmove with legal actions": 1,
+          "stalemate": 128,
+          "action limit": 47
+        },
+        "results": {
+          "1-0": 43247,
+          "0-1": 42618,
+          "1/2-1/2": 175
+        },
+        "tl_bins": {
+          "L=2": 3396,
+          "L=5-7": 39943,
+          "L=3-4": 29159,
+          "L>=8": 11852,
+          "L=1": 1689
+        }
+      }
+    }
+  },
+  "curated_splits": {
+    "kairos_peak_curated": {
+      "n_games": 25000,
+      "unique_openings": 979,
+      "mean_utility": 76.3,
+      "mean_depth": 9.11,
+      "mean_timelines": 4.52,
+      "mean_engine_actions": 50.3,
+      "variants": {
+        "Standard - Turn Zero": 25000
+      },
+      "tl_bins": {
+        "L=1": 2304,
+        "L=2": 4000,
+        "L=3-4": 7505,
+        "L=5-7": 8004,
+        "L>=8": 3187
+      },
+      "results": {
+        "0-1": 11620,
+        "1-0": 13379,
+        "1/2-1/2": 1
+      },
+      "eras": {
+        "peak_balanced": 25000
+      },
+      "file_size_mb": 10.32
+    },
+    "kairos_variants_and_fairy": {
+      "n_games": 18233,
+      "unique_openings": 4697,
+      "mean_utility": 65.58,
+      "mean_depth": 8.31,
+      "mean_timelines": 5.24,
+      "mean_engine_actions": 45.8,
+      "variants": {
+        "Fairy - Royal Queen & Common King": 4812,
+        "Fairy - Global": 2421,
+        "Standard - Reversed Royalty": 4000,
+        "Standard - Two Timelines": 3000,
+        "Standard - Reversed White": 2000,
+        "Standard - Default": 2000
+      },
+      "tl_bins": {
+        "L>=8": 3183,
+        "L=5-7": 6415,
+        "L=3-4": 5576,
+        "L=2": 2682,
+        "L=1": 377
+      },
+      "results": {
+        "1-0": 9080,
+        "0-1": 9151,
+        "1/2-1/2": 2
+      },
+      "eras": {
+        "peak_balanced": 4274,
+        "era1_early_hce": 884,
+        "ablation_or_5d_exp": 5829,
+        "era3_nnue_mid": 1598,
+        "era2_hce_evalnet": 5648
+      },
+      "file_size_mb": 8.38
+    },
+    "kairos_era_ladder": {
+      "n_games": 16000,
+      "unique_openings": 1059,
+      "mean_utility": 75.61,
+      "mean_depth": 8.1,
+      "mean_timelines": 4.56,
+      "mean_engine_actions": 48.4,
+      "variants": {
+        "Standard - Turn Zero": 16000
+      },
+      "tl_bins": {
+        "L=1": 1847,
+        "L=2": 2560,
+        "L=3-4": 4480,
+        "L=5-7": 4545,
+        "L>=8": 2568
+      },
+      "results": {
+        "1-0": 8052,
+        "0-1": 7939,
+        "1/2-1/2": 9
+      },
+      "eras": {
+        "era1_early_hce": 4000,
+        "era2_hce_evalnet": 4000,
+        "era3_nnue_mid": 4000,
+        "peak_balanced": 4000
+      },
+      "file_size_mb": 6.66
+    },
+    "kairos_ablations": {
+      "n_games": 11939,
+      "unique_openings": 1096,
+      "mean_utility": 72.23,
+      "mean_depth": 9.08,
+      "mean_timelines": 5.24,
+      "mean_engine_actions": 50.6,
+      "variants": {
+        "Standard - Turn Zero": 11939
+      },
+      "tl_bins": {
+        "L=5-7": 7298,
+        "L>=8": 744,
+        "L=3-4": 3683,
+        "L=2": 191,
+        "L=1": 23
+      },
+      "results": {
+        "1-0": 6264,
+        "0-1": 5675
+      },
+      "eras": {
+        "ablation_or_5d_exp": 11939
+      },
+      "file_size_mb": 4.83
+    }
+  },
+  "elapsed_sec": 59.7
+}

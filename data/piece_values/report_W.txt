@@ -1,0 +1,57 @@
+105348 games, endings {'checkmate': 105113, 'exiled kings': 132, 'protocol': 82, 'action limit': 20, 'stalemate': 1}
+
+== Values of the pieces (cost of taking one away, 'must' boards)
+  1 timeline R:  +121.6 Elo [108, 135]  in 2428 positions
+  1 timeline N:  +172.8 Elo [157, 188]  in 2139 positions
+  1 timeline B:  +185.8 Elo [171, 201]  in 2298 positions
+  2 timelines R:   +55.7 Elo [42, 69]  in 2326 positions
+  2 timelines N:  +115.8 Elo [98, 133]  in 1649 positions
+  2 timelines B:  +120.8 Elo [106, 136]  in 2021 positions
+  3 timelines R:   +36.7 Elo [25, 48]  in 2442 positions
+  3 timelines N:   +45.5 Elo [30, 61]  in 1626 positions
+  3 timelines B:   +44.5 Elo [31, 58]  in 1927 positions
+
+== Main tests 1 and 2: on which board (2 and more timelines, R, N and B with equal weight, both groups equal)
+  must:   +69.8 Elo [64, 76]
+  may:   +32.1 Elo [24, 40]
+  wait:   +50.1 Elo [43, 57]
+
+== Main test 3: centre minus rim ('must' boards, within each group and kind, weighted by positions)
+  1 R: centre  +149.9 Elo [20, 280] (27); between  +224.6 Elo [103, 346] (41); rim  +120.0 Elo [106, 134] (2385)
+  1 N: centre  +196.6 Elo [176, 217] (1325); between  +174.0 Elo [136, 212] (381); rim  +122.7 Elo [95, 150] (618)
+  1 B: centre  +230.1 Elo [195, 266] (452); between  +219.9 Elo [190, 250] (689); rim  +158.9 Elo [140, 178] (1365)
+  2 R: centre   +63.9 Elo [-11, 139] (70); between   +59.6 Elo [-6, 125] (122); rim   +55.1 Elo [41, 69] (2134)
+  2 N: centre  +126.1 Elo [102, 150] (876); between  +124.7 Elo [85, 164] (332); rim   +90.2 Elo [56, 125] (441)
+  2 B: centre  +171.3 Elo [138, 204] (477); between  +127.3 Elo [100, 154] (619); rim   +92.6 Elo [71, 115] (925)
+  3 R: centre   +65.5 Elo [-4, 135] (80); between   +53.6 Elo [-3, 110] (95); rim   +35.0 Elo [23, 47] (2267)
+  3 N: centre   +32.4 Elo [11, 54] (813); between  +100.9 Elo [60, 142] (302); rim   +33.7 Elo [10, 57] (511)
+  3 B: centre   +88.8 Elo [51, 127] (351); between   +66.5 Elo [39, 94] (466); rim   +22.4 Elo [5, 40] (1110)
+
+== Main tests (Holm over the three)
+  must minus wait:   +19.7 Elo [12, 27], p 2.6e-07, Holm 2.6e-07
+  must minus may:   +37.8 Elo [29, 46], p 4.5e-19, Holm 1.3e-18
+  centre minus rim:   +52.7 Elo [38, 67], p 1.8e-12, Holm 3.7e-12
+
+== Replication of run M on new games ('must' boards, 2 and more timelines, both groups equal; Holm over the two)
+  Rook minus Bishop:   -36.5 Elo [-50, -23], p 1.6e-07, Holm 3.1e-07
+  Rook minus Knight:   -34.4 Elo [-49, -20], p 3.9e-06, Holm 3.9e-06
+
+== Exploratory: the opponent's half minus one's own half ('must' boards, within each group and kind, weighted by positions)
+  ahead minus home:   +52.9 Elo [34, 71], p 2.5e-08
+
+== Exploratory: by stage (actions played: 8 to 19, 20 to 39, 40 and more; 'must' boards, kinds equal)
+  1 timelines, actions 8-19: mean  +163.2 Elo [151, 175]  (R +114 N +184 B +192)
+  1 timelines, actions 20-39: mean  +151.4 Elo [134, 168]  (R +120 N +155 B +180)
+  1 timelines, actions 40+: mean  +154.7 Elo [111, 198]  (R +194 N +125 B +145)
+  2 timelines, actions 8-19: mean   +42.2 Elo [11, 74]  (R +2 N +88 B +36)
+  2 timelines, actions 20-39: mean   +83.2 Elo [69, 98]  (R +27 N +110 B +112)
+  2 timelines, actions 40+: mean  +112.7 Elo [101, 125]  (R +77 N +125 B +136)
+  3 timelines, actions 8-19: mean   +20.3 Elo [-35, 75]  (R -26 N +28 B +58)
+  3 timelines, actions 20-39: mean   +22.2 Elo [6, 38]  (R +25 N +35 B +7)
+  3 timelines, actions 40+: mean   +49.9 Elo [41, 59]  (R +41 N +51 B +57)
+  1 timeline, actions 40+ detail:
+    R:  +194.1 Elo [141, 247] in 189 positions
+    N:  +124.6 Elo [49, 200] in 108 positions
+    B:  +145.2 Elo [77, 213] in 116 positions
+    R - B:   +48.9 Elo [-27, 124], p 0.204
+    R - N:   +69.5 Elo [-12, 151], p 0.0954

@@ -1,0 +1,59 @@
+why1: 77624 games, endings {'checkmate': 77429, 'exiled kings': 138, 'protocol': 55, 'stalemate': 1, 'action limit': 1}, protocol errors 0.07%
+why2: 154102 games, endings {'checkmate': 153704, 'protocol': 94, 'exiled kings': 296, 'action limit': 3, 'stalemate': 5}, protocol errors 0.06%
+why3: 59110 games, endings {'checkmate': 58925, 'exiled kings': 126, 'action limit': 37, 'protocol': 22}, protocol errors 0.04%
+why4: 120132 games, endings {'checkmate': 120027, 'protocol': 104, 'exiled kings': 1}, protocol errors 0.09%
+101606 games, endings {'checkmate': 101417, 'exiled kings': 119, 'protocol': 49, 'action limit': 19, 'stalemate': 2}
+105348 games, endings {'checkmate': 105113, 'exiled kings': 132, 'protocol': 82, 'action limit': 20, 'stalemate': 1}
+
+Mean cost of a Rook, a Knight and a Bishop (equal weight), Elo, positions
+  Y1 M          +67.6 Elo [57, 78]  (1970 positions; R 33.4  N 75.5  B 94.0)
+  Y1 W          +88.4 Elo [81, 96]  (5760 positions; R 61.7  N 95.1  B 108.3)
+  run M          +55.2 Elo [43, 67]  (1970 positions; R 14.0  N 68.4  B 83.3)
+  run W         +100.6 Elo [92, 110]  (5760 positions; R 58.3  N 121.2  B 122.1)
+  Y2 old        +78.6 Elo [73, 84]  (10741 positions; R 46.7  N 92.3  B 96.7)
+  Y2 holdout    +80.7 Elo [75, 86]  (10901 positions; R 55.0  N 91.8  B 95.2)
+  Y2 all        +79.6 Elo [76, 83]  (21642 positions; R 50.9  N 92.0  B 96.0)
+  Y2 must       +70.7 Elo [62, 79]  (4834 positions; R 54.6  N 68.4  B 89.0)
+  Y2 not        +81.6 Elo [77, 86]  (16808 positions; R 49.9  N 97.1  B 97.6)
+  Y2 full       +73.4 Elo [69, 78]  (11599 positions; R 37.3  N 95.2  B 87.5)
+  Y2 part      +109.5 Elo [100, 119]  (5209 positions; R 79.9  N 113.7  B 135.0)
+  Y3 old       +154.6 Elo [145, 164]  (3878 positions; R 115.9  N 159.2  B 188.6)
+  Y3 holdout   +155.3 Elo [145, 165]  (3694 positions; R 122.3  N 166.4  B 177.3)
+  Y3 all       +154.9 Elo [148, 162]  (7572 positions; R 119.0  N 162.7  B 183.0)
+  Y4 old        +39.9 Elo [35, 45]  (8758 positions; R 21.0  N 54.0  B 44.8)
+  Y4 holdout    +48.8 Elo [43, 55]  (7791 positions; R 28.7  N 62.3  B 55.4)
+  Y4 all        +44.1 Elo [40, 48]  (16549 positions; R 24.6  N 57.9  B 49.7)
+
+Main tests (Holm over the three)
+  1. Y1, W's positions minus M's:   +20.8 Elo [8, 33], p 0.0014, Holm 0.0042
+  2. M's positions, Y1 minus run M:   +12.4 Elo [1, 24], p 0.033, Holm 0.066
+  3. Y2, holdout minus old:    +2.1 Elo [-6, 10], p 0.59, Holm 0.59
+
+Secondary tests (Holm over the two)
+  4. Y2, other timeline must minus not:   -10.9 Elo [-21, -1], p 0.028, Holm 0.028
+  5. Y2, other not must, full board minus not:   -36.2 Elo [-47, -26], p 1.5e-11, Holm 2.9e-11
+
+Also secondary
+  W's positions, Y1 minus run W:   -12.2 Elo [-20, -4], p 0.0035
+  run W minus run M on the same positions as Y1:   +45.3 Elo [30, 60], p 3e-09
+  Y3, holdout minus old:    +0.7 Elo [-13, 14], p 0.91
+  Y4, holdout minus old:    +8.9 Elo [1, 17], p 0.025
+  Y2 as a share of Y3, old: 0.51 [0.46, 0.56]
+  Y4 as a share of Y3, old: 0.26 [0.22, 0.30]
+  Y2 as a share of Y3, holdout: 0.52 [0.47, 0.57]
+  Y4 as a share of Y3, holdout: 0.31 [0.27, 0.36]
+  Y2 as a share of Y3, all: 0.51 [0.48, 0.55]
+  Y4 as a share of Y3, all: 0.28 [0.26, 0.31]
+
+Rook and Knight in Bishops, both pools
+  Y2: Rook 0.53 [0.49, 0.57], Knight 0.96 [0.90, 1.02]
+  Y3: Rook 0.65 [0.61, 0.69], Knight 0.89 [0.84, 0.94]
+  Y4: Rook 0.49 [0.42, 0.58], Knight 1.16 [1.05, 1.30]
+
+Exploratory: the rules of runs M and W inside each pool of Y2
+  old M rule:   +70.2 Elo [64, 77] (7068 positions)
+  old W rule:   +78.5 Elo [73, 85] (8310 positions)
+  old, W rule minus M rule:    +8.3 Elo [5, 12], p 4.4e-06
+  holdout M rule:   +73.0 Elo [67, 79] (6642 positions)
+  holdout W rule:   +84.5 Elo [79, 91] (8498 positions)
+  holdout, W rule minus M rule:   +11.5 Elo [8, 15], p 4.8e-10

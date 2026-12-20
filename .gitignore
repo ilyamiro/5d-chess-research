@@ -1,0 +1,47 @@
+# Python caches and environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.venv-*/
+
+# Compiled binaries
+*.so
+*.o
+
+# LaTeX build artifacts
+paper_lncs/*.aux
+paper_lncs/*.log
+paper_lncs/*.out
+paper_lncs/*.bbl
+paper_lncs/*.blg
+paper_lncs/*.fls
+paper_lncs/*.fdb_latexmk
+paper_lncs/*.synctex.gz
+
+# Large experiment data (hosted in GitHub Release v1.0)
+*.jsonl.gz
+*.parquet
+data/odds_main/book.g.gz
+data/odds_more/*.g.gz
+data/odds_swap/*.g.gz
+data/odds_dpawn/*.g.gz
+data/engine_tests/*.g.gz
+data/piece_values/*.g.gz
+data/why/*.g.gz
+data/odds_pilot/*.g
+data/odds_pilot/*.jsonl
+data/curated_research_dataset/curated_ai_manifest.csv
+
+# Excluded third-party / external data
+data/discord_downloads/
+data/human_corpus/
+data/hf_kairos_games/
+data/nnue_recs/
+data/t0database_5dpgn/
+data/tournament_sheets/
+data/live_sheets/
+data/github_sources/
+repos/
+papers/
+literature/

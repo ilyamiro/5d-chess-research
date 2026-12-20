@@ -1,0 +1,49 @@
+20358 games, endings {'checkmate': 20084, 'exiled kings': 54, 'protocol': 218, 'action limit': 2}
+
+-- group, then actions left in the source game
+  (1, '<= 14')                 base n=   18  R+N+B mean  +218.0 Elo [74, 362]   R   114  N   427  B   114
+  (1, '<= 25')                 base n=  128  R+N+B mean  +214.6 Elo [141, 288]   R   107  N   302  B   234
+  (1, '<= 40')                 base n=  352  R+N+B mean  +265.6 Elo [218, 313]   R   178  N   315  B   305
+  (1, '> 40')                  base n=  323  R+N+B mean  +262.4 Elo [213, 312]   R   220  N   287  B   280
+  (2, '<= 14')                 base n=  187  R+N+B mean   +84.0 Elo [30, 138]   R    28  N   126  B    98
+  (2, '<= 25')                 base n=  380  R+N+B mean   +95.4 Elo [59, 132]   R    44  N   141  B   101
+  (2, '<= 40')                 base n=  195  R+N+B mean   +80.2 Elo [31, 130]   R    30  N    93  B   117
+  (2, '> 40')                  base n=   48  R+N+B mean    -1.3 Elo [-111, 109]   R   -35  N    61  B   -29
+  (3, '<= 14')                 base n=  429  R+N+B mean   +46.9 Elo [24, 70]   R    25  N    81  B    35
+  (3, '<= 25')                 base n=  269  R+N+B mean   +61.7 Elo [23, 100]   R    38  N    71  B    76
+  (3, '<= 40')                 base n=   86  R+N+B mean   +53.6 Elo [-21, 129]   R    51  N    62  B    48
+  (3, '> 40')                  base n=    6  R+N+B mean   -68.1 Elo [-316, 180]   R  -102  N  -102  B     0
+
+-- group, then action number
+  (1, '<= 12')                 base n=  318  R+N+B mean  +254.4 Elo [203, 306]   R   179  N   331  B   253
+  (1, '<= 20')                 base n=  267  R+N+B mean  +267.0 Elo [217, 317]   R   198  N   275  B   328
+  (1, '<= 35')                 base n=  188  R+N+B mean  +244.3 Elo [177, 311]   R   154  N   323  B   256
+  (1, '<= 50')                 base n=   48  R+N+B mean  +229.4 Elo [116, 342]   R   176  N   225  B   287
+  (2, '<= 12')                 base n=   18  R+N+B mean  +109.0 Elo [-73, 291]   R   228  N   110  B   -12
+  (2, '<= 20')                 base n=   56  R+N+B mean   +74.6 Elo [-26, 176]   R    71  N    57  B    96
+  (2, '<= 35')                 base n=  295  R+N+B mean  +103.1 Elo [59, 147]   R    72  N   141  B    96
+  (2, '<= 50')                 base n=  313  R+N+B mean   +58.6 Elo [19, 98]   R   -21  N   112  B    85
+  (2, '> 50')                  base n=  128  R+N+B mean  +106.3 Elo [43, 169]   R    44  N   132  B   143
+  (3, '<= 20')                 base n=    7  R+N+B mean   -57.4 Elo [-209, 94]   R    29  N  -172  B   -29
+  (3, '<= 35')                 base n=  196  R+N+B mean   +71.2 Elo [26, 117]   R    48  N   102  B    64
+  (3, '<= 50')                 base n=  318  R+N+B mean   +49.4 Elo [19, 80]   R    27  N    74  B    47
+  (3, '> 50')                  base n=  269  R+N+B mean   +41.5 Elo [11, 72]   R    22  N    59  B    44
+
+-- 3+ group: timelines, then actions left
+  (3, '<= 14')                 base n=  234  R+N+B mean   +61.0 Elo [31, 91]   R    29  N   110  B    44
+  (3, '<= 25')                 base n=  201  R+N+B mean   +83.0 Elo [37, 129]   R    53  N    93  B   103
+  (3, '> 25')                  base n=   68  R+N+B mean   +58.5 Elo [-31, 149]   R    22  N    52  B   102
+  (4, '<= 14')                 base n=   97  R+N+B mean   +52.1 Elo [4, 100]   R    35  N    96  B    25
+  (4, '<= 25')                 base n=   45  R+N+B mean    +5.3 Elo [-98, 108]   R     0  N    33  B   -17
+  (4, '> 25')                  base n=   20  R+N+B mean   +10.2 Elo [-136, 157]   R    66  N    33  B   -69
+  (5, '<= 14')                 base n=   40  R+N+B mean   +22.8 Elo [-35, 81]   R     0  N    51  B    17
+  (5, '<= 25')                 base n=    2  R+N+B mean    +0.0 Elo [-0, 0]   R     0  N     0  B     0
+  (5, '> 25')                  base n=    2  R+N+B mean   +93.2 Elo [-43, 229]   R   280  N   280  B  -280
+  (6, '<= 14')                 base n=   58  R+N+B mean    +7.4 Elo [-61, 76]   R    14  N   -22  B    30
+  (6, '<= 25')                 base n=   21  R+N+B mean   -26.8 Elo [-83, 30]   R   -55  N   -55  B    29
+  (6, '> 25')                  base n=    2  R+N+B mean   -29.6 Elo [-45, -14]   R     0  N   -89  B     0
+
+-- 3+ group by timelines
+  3                            base n=  503  R+N+B mean   +68.9 Elo [43, 95]   R    37  N    95  B    74
+  4                            base n=  162  R+N+B mean   +34.8 Elo [-8, 78]   R    32  N    71  B     2
+  5                            base n=  125  R+N+B mean    +8.0 Elo [-31, 47]   R     5  N     1  B    18

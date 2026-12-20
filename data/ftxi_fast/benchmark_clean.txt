@@ -1,0 +1,19 @@
+pgo-data-fast
+  waiting for an idle machine (60 s)
+  waiting for an idle machine (120 s)
+orig         cpu  19.71s wall  19.84s twin 0.01s other-on-core +0.12s machine 0.06 cores 3074 MHz ok
+v7_order     cpu  12.77s wall  12.84s twin 0.01s other-on-core +0.06s machine 0.04 cores 3283 MHz ok
+v7_pgo       cpu  11.63s wall  11.72s twin 0.00s other-on-core +0.08s machine 0.05 cores 3303 MHz ok
+v7_pgo       cpu  11.46s wall  11.55s twin 0.00s other-on-core +0.08s machine 0.04 cores 3323 MHz ok
+v7_order     cpu  12.38s wall  12.44s twin 0.03s other-on-core +0.06s machine 0.05 cores 3355 MHz ok
+orig         cpu  18.01s wall  18.11s twin 0.00s other-on-core +0.09s machine 0.05 cores 3384 MHz ok
+orig         cpu  17.95s wall  18.05s twin 0.00s other-on-core +0.10s machine 0.04 cores 3405 MHz ok
+v7_order     cpu  12.09s wall  12.16s twin 0.00s other-on-core +0.07s machine 0.04 cores 3444 MHz ok
+v7_pgo       cpu  11.18s wall  11.25s twin 0.00s other-on-core +0.07s machine 0.05 cores 3416 MHz ok
+v7_pgo       cpu  11.15s wall  11.20s twin 0.01s other-on-core +0.05s machine 0.05 cores 3427 MHz ok
+v7_order     cpu  11.99s wall  12.06s twin 0.00s other-on-core +0.06s machine 0.04 cores 3444 MHz ok
+orig         cpu  17.75s wall  17.85s twin 0.00s other-on-core +0.10s machine 0.05 cores 3415 MHz ok
+orig         median cpu  17.98s  range 17.75-19.71  speed x1.000  (x0.912 to x1.013 vs base median)
+v7_order     median cpu  12.24s  range 11.99-12.77  speed x1.469  (x1.408 to x1.500 vs base median)
+v7_pgo       median cpu  11.32s  range 11.15-11.63  speed x1.588  (x1.546 to x1.613 vs base median)
+[exited with code 0]

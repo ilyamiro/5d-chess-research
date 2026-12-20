@@ -1,0 +1,35 @@
+46000 games, 63 repeated, endings {'checkmate': 45869, 'action limit': 128, 'stalemate': 3}
+nothing missing: White scores 0.478 in 2000 games
+Ra  games  4000 openings 1000+1000  without it: White 0.489 Black 0.549  cost  -13.3 Elo [-24, -3]
+Rh  games  4000 openings 1000+1000  without it: White 0.470 Black 0.528  cost    0.7 Elo [-10, 11]
+Nb  games  4000 openings 1000+1000  without it: White 0.486 Black 0.538  cost   -8.6 Elo [-19, 2]
+Ng  games  4000 openings 1000+1000  without it: White 0.500 Black 0.535  cost  -12.4 Elo [-23, -2]
+Bc  games  4000 openings 1000+1000  without it: White 0.486 Black 0.553  cost  -13.4 Elo [-24, -3]
+Bf  games  4000 openings 1000+1000  without it: White 0.489 Black 0.548  cost  -12.9 Elo [-24, -2]
+Q   games  4000 openings 1000+1000  without it: White 0.360 Black 0.380  cost   92.3 Elo [81, 104]
+Pa  games  4000 openings 1000+1000  without it: White 0.467 Black 0.547  cost   -4.7 Elo [-15, 6]
+Pd  games  4000 openings 1000+1000  without it: White 0.411 Black 0.465  cost   43.3 Elo [32, 54]
+Pf  games  4000 openings 1000+1000  without it: White 0.366 Black 0.413  cost   78.1 Elo [67, 89]
+Ph  games  4000 openings 1000+1000  without it: White 0.492 Black 0.527  cost   -6.5 Elo [-17, 4]
+Rook   average   -6.3 Elo [-13, 1] = 0.48 Bishops [-0.07, 1.46]
+Bishop average  -13.2 Elo [-21, -6]
+Knight average  -10.5 Elo [-18, -3] = 0.80 Bishops [0.22, 2.15]
+Queen  average   92.3 Elo [81, 104] = -7.01 Bishops [-16.59, -4.34]
+Main tests (Holm over the two)
+  Rooks - Bishops: +6.8 Elo [-3, 17], p 0.19, Holm 0.38
+  Rooks - Knights: +4.2 Elo [-6, 14], p 0.42, Holm 0.42
+Exploratory
+  Ra - Rh: -14.0 Elo [-29, 1], p 0.067
+  Nb - Ng: +3.8 Elo [-11, 19], p 0.62
+  Bc - Bf: -0.5 Elo [-15, 14], p 0.94
+  Ra - Bc: +0.1 Elo [-15, 15], p 0.99
+  Ra - Bf: -0.4 Elo [-15, 15], p 0.95
+  Rh - Bc: +14.1 Elo [-0, 28], p 0.054
+  Rh - Bf: +13.6 Elo [-0, 28], p 0.058
+  Ra - Nb: -4.7 Elo [-20, 10], p 0.53
+  Ra - Ng: -0.9 Elo [-16, 14], p 0.9
+  Rh - Nb: +9.3 Elo [-5, 24], p 0.21
+  Rh - Ng: +13.1 Elo [-1, 28], p 0.077
+  Pf - Pa: +82.8 Elo [68, 98], p 1.2e-26
+  Pf - Pd: +34.8 Elo [19, 50], p 1.2e-05
+  Pf - Ph: +84.6 Elo [69, 100], p 9e-26

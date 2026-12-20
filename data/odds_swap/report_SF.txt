@@ -1,0 +1,27 @@
+33998 games, endings {'checkmate': 33983, 'stalemate': 2, 'nobestmove with legal actions': 5, 'exiled kings': 2, 'illegal action': 1, 'action limit': 4, 'protocol': 1}
+
+nothing swapped: White scores 0.490 in 1999
+
+Gain of the side with the swapped piece (positive = the new piece is worth more there)
+  B on a1:   +37.3 Elo [27, 48]   as White 0.552 in 2000   as Black 0.555 in 2000
+  B on h1:    +3.1 Elo [-7, 14]   as White 0.496 in 2000   as Black 0.513 in 2000
+  R on c1:   -27.1 Elo [-38, -17]   as White 0.450 in 2000   as Black 0.472 in 1999
+  R on f1:    -4.2 Elo [-15, 6]   as White 0.496 in 2000   as Black 0.492 in 2000
+  N on a1:   -10.2 Elo [-21, 1]   as White 0.484 in 2000   as Black 0.487 in 2000
+  N on h1:   -10.4 Elo [-21, 1]   as White 0.481 in 1997   as Black 0.488 in 1998
+  R on b1:    +0.3 Elo [-11, 11]   as White 0.501 in 2000   as Black 0.500 in 1999
+  R on g1:    +2.7 Elo [-8, 13]   as White 0.496 in 1999   as Black 0.511 in 2000
+
+Main tests (Holm over the two)
+  Rook minus Bishop:   -17.9 Elo [-23, -13], p 4.8e-11, Holm 9.6e-11
+  Rook minus Knight:    +5.9 Elo [1, 11], p 0.029, Holm 0.029
+
+Exploratory: each direction and each colour on its own
+  Rook minus Bishop, the minor piece on the Rook's square:   -20.2 Elo [-28, -13]
+  Rook minus Bishop, the Rook on the minor piece's square (castling as normal):   -15.6 Elo [-23, -8]
+  Rook minus Bishop, as White:   -17.7 Elo [-25, -10]
+  Rook minus Bishop, as Black:   -18.1 Elo [-26, -11]
+  Rook minus Knight, the minor piece on the Rook's square:   +10.3 Elo [3, 18]
+  Rook minus Knight, the Rook on the minor piece's square (castling as normal):    +1.5 Elo [-6, 9]
+  Rook minus Knight, as White:    +5.6 Elo [-2, 13]
+  Rook minus Knight, as Black:    +6.3 Elo [-1, 14]

@@ -1,0 +1,41 @@
+why1: 77624 games, endings {'checkmate': 77429, 'exiled kings': 138, 'protocol': 55, 'stalemate': 1, 'action limit': 1}, protocol errors 0.07%
+101606 games, endings {'checkmate': 101417, 'exiled kings': 119, 'protocol': 49, 'action limit': 19, 'stalemate': 2}
+105348 games, endings {'checkmate': 105113, 'exiled kings': 132, 'protocol': 82, 'action limit': 20, 'stalemate': 1}
+why1: 77624 games, endings {'checkmate': 77429, 'exiled kings': 138, 'protocol': 55, 'stalemate': 1, 'action limit': 1}, protocol errors 0.07%
+101606 games, endings {'checkmate': 101404, 'exiled kings': 131, 'action limit': 17, 'protocol': 54}
+101606 games, endings {'checkmate': 101385, 'exiled kings': 147, 'action limit': 16, 'protocol': 57, 'stalemate': 1}
+101606 games, endings {'checkmate': 101413, 'exiled kings': 123, 'protocol': 49, 'action limit': 21}
+105348 games, endings {'checkmate': 105135, 'exiled kings': 104, 'protocol': 83, 'action limit': 24, 'stalemate': 2}
+105348 games, endings {'checkmate': 105111, 'protocol': 83, 'exiled kings': 128, 'action limit': 25, 'stalemate': 1}
+105348 games, endings {'checkmate': 105135, 'exiled kings': 99, 'protocol': 89, 'action limit': 22, 'stalemate': 3}
+why1: 77624 games, endings {'checkmate': 77442, 'exiled kings': 124, 'protocol': 57, 'stalemate': 1}, protocol errors 0.07%
+why1: 77624 games, endings {'checkmate': 77458, 'protocol': 39, 'exiled kings': 124, 'action limit': 1, 'stalemate': 2}, protocol errors 0.05%
+
+Mean cost on Y1's two-timeline positions, Elo
+  run                    M:   +55.2 Elo [43, 67]  W:  +100.6 Elo [92, 110]  gap W-M:   +45.3 Elo [30, 60]
+  Y1                     M:   +67.6 Elo [57, 78]  W:   +88.4 Elo [81, 96]  gap W-M:   +20.8 Elo [8, 33]
+  ZM1                    M:   +60.6 Elo [49, 73]
+  ZM2                    M:   +67.7 Elo [56, 80]
+  ZM3                    M:   +69.5 Elo [58, 81]
+  ZW1                    W:   +89.3 Elo [80, 98]
+  ZW2                    W:   +90.2 Elo [81, 99]
+  ZW3                    W:   +91.8 Elo [83, 101]
+  ZY1                    M:   +65.5 Elo [55, 76]  W:   +88.8 Elo [81, 96]  gap W-M:   +23.2 Elo [11, 36]
+  ZY2                    M:   +62.5 Elo [52, 72]  W:   +90.4 Elo [83, 98]  gap W-M:   +28.0 Elo [16, 40]
+  exact                  M:   +65.9 Elo [57, 75]  W:   +90.4 Elo [83, 98]  gap W-M:   +24.5 Elo [13, 36]
+  Y1 setup               M:   +64.0 Elo [55, 73]  W:   +89.6 Elo [83, 96]  gap W-M:   +25.6 Elo [14, 37]
+  exact, waves 1 and 2   M:   +64.2 Elo [54, 74]  W:   +89.7 Elo [82, 97]  gap W-M:   +25.6 Elo [13, 38]
+
+Main test: gap, exact minus Y1 setup:    -1.1 Elo [-10, 8], p 0.8
+Secondary tests (Holm over the three)
+  1. W's positions, exact minus Y1 setup:    +0.8 Elo [-4, 6], p 0.76, Holm 1
+  2. M's positions, exact minus Y1 setup:    +1.9 Elo [-5, 9], p 0.59, Holm 1
+  3. Repeats of one setup agree: chi2 2.95 on 6, p 0.81, Holm 1  (M ZM1/ZM2/ZM3: chi2 1.98 on 2; W ZW1/ZW2/ZW3: chi2 0.31 on 2; M ZY1/ZY2: chi2 0.43 on 1; W ZY1/ZY2: chi2 0.23 on 1)
+
+Reported without a test
+  M's positions, exact minus run M:   +10.7 Elo [0, 21], p 0.047
+  W's positions, exact minus run W:   -10.1 Elo [-18, -2], p 0.0094
+  gap, exact minus the original runs:   -20.8 Elo [-34, -8], p 0.0018
+  M's positions, Y1 setup minus Y1:    -3.6 Elo [-12, 4], p 0.38
+  W's positions, Y1 setup minus Y1:    +1.2 Elo [-5, 7], p 0.67
+  gap, exact waves 1 and 2 minus Y1 setup:    -0.1 Elo [-10, 10], p 0.99

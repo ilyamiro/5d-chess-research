@@ -1,0 +1,23 @@
+why1: 77624 games, endings {'checkmate': 77429, 'exiled kings': 138, 'protocol': 55, 'stalemate': 1, 'action limit': 1}, protocol errors 0.07%
+101606 games, endings {'checkmate': 101417, 'exiled kings': 119, 'protocol': 49, 'action limit': 19, 'stalemate': 2}
+105348 games, endings {'checkmate': 105113, 'exiled kings': 132, 'protocol': 82, 'action limit': 20, 'stalemate': 1}
+
+Y1 by run, board and other timeline (mean cost, positions)
+  M full             +70.6 Elo [59, 82] (1564)
+  M full must        +56.1 Elo [34, 78] (406)
+  M may              +59.2 Elo [42, 77] (674)
+  M wait             +80.8 Elo [65, 97] (890)
+  W full             +79.8 Elo [71, 88] (3997)
+  W may              +80.0 Elo [66, 94] (1659)
+  W part            +106.6 Elo [90, 123] (1763)
+  W wait             +83.3 Elo [72, 95] (2338)
+
+Y1: W minus M, full boards, other timeline not one that must be moved on
+  other may:   +20.8 Elo [-2, 43] (W 1659, M 674)
+  other wait:    +2.5 Elo [-17, 22] (W 2338, M 890)
+  both:   +10.3 Elo [-5, 25], p 0.17
+
+run: W minus M, full boards, other timeline not one that must be moved on
+  other may:   +27.9 Elo [1, 55] (W 1659, M 674)
+  other wait:   +30.6 Elo [8, 53] (W 2338, M 890)
+  both:   +29.4 Elo [12, 47], p 0.00093

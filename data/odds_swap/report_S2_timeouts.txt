@@ -1,0 +1,62 @@
+== each timeout counted as a loss
+34000 games, endings {'checkmate': 33328, 'timeout loss': 515, 'exiled kings': 88, 'action limit': 69}
+
+nothing swapped: White scores 0.471 in 2000
+
+Gain of the side with the swapped piece (positive = the new piece is worth more there)
+  B on a1:  +161.9 Elo [149, 174]   as White 0.721 in 2000   as Black 0.714 in 2000
+  B on h1:   -41.7 Elo [-53, -30]   as White 0.454 in 2000   as Black 0.427 in 2000
+  R on c1:  -156.8 Elo [-169, -145]   as White 0.292 in 2000   as Black 0.285 in 2000
+  R on f1:   -80.6 Elo [-92, -69]   as White 0.426 in 2000   as Black 0.348 in 2000
+  N on a1:   -14.8 Elo [-25, -4]   as White 0.480 in 2000   as Black 0.478 in 2000
+  N on h1:   +44.1 Elo [33, 55]   as White 0.574 in 2000   as Black 0.552 in 2000
+  R on b1:   -61.3 Elo [-72, -51]   as White 0.410 in 2000   as Black 0.416 in 2000
+  R on g1:  -149.7 Elo [-162, -137]   as White 0.321 in 2000   as Black 0.274 in 2000
+
+Main tests (Holm over the two)
+  Rook minus Bishop:   -89.4 Elo [-95, -83], p 4.5e-186, Holm 9e-186
+  Rook minus Knight:   -60.1 Elo [-66, -54], p 1.7e-93, Holm 1.7e-93
+
+Exploratory: each direction and each colour on its own
+  Rook minus Bishop, the minor piece on the Rook's square:   -60.1 Elo [-68, -52]
+  Rook minus Bishop, the Rook on the minor piece's square (castling as normal):  -118.7 Elo [-127, -110]
+  Rook minus Bishop, as White:   -84.4 Elo [-93, -76]
+  Rook minus Bishop, as Black:   -94.4 Elo [-102, -86]
+  Rook minus Knight, the minor piece on the Rook's square:   -14.7 Elo [-22, -7]
+  Rook minus Knight, the Rook on the minor piece's square (castling as normal):  -105.5 Elo [-114, -97]
+  Rook minus Knight, as White:   -57.8 Elo [-66, -50]
+  Rook minus Knight, as Black:   -62.4 Elo [-71, -54]
+Run B minus run A (negative = the Rook's gap is larger in B)
+  Rook minus Bishop: A   -59.7 Elo [-66, -54], B   -89.4 Elo [-95, -83], B - A   -29.7 Elo [-38, -22], p 2.7e-13
+  Rook minus Knight: A   -48.9 Elo [-55, -43], B   -60.1 Elo [-66, -54], B - A   -11.2 Elo [-19, -3], p 0.0061
+== each timeout counted as a draw
+34000 games, endings {'checkmate': 33328, 'timeout draw': 515, 'exiled kings': 88, 'action limit': 69}
+
+nothing swapped: White scores 0.474 in 2000
+
+Gain of the side with the swapped piece (positive = the new piece is worth more there)
+  B on a1:  +161.2 Elo [149, 174]   as White 0.721 in 2000   as Black 0.712 in 2000
+  B on h1:   -41.5 Elo [-53, -30]   as White 0.454 in 2000   as Black 0.428 in 2000
+  R on c1:  -156.2 Elo [-168, -144]   as White 0.295 in 2000   as Black 0.284 in 2000
+  R on f1:   -81.5 Elo [-93, -70]   as White 0.425 in 2000   as Black 0.346 in 2000
+  N on a1:   -14.9 Elo [-25, -5]   as White 0.480 in 2000   as Black 0.477 in 2000
+  N on h1:   +44.3 Elo [33, 55]   as White 0.575 in 2000   as Black 0.551 in 2000
+  R on b1:   -61.1 Elo [-72, -51]   as White 0.410 in 2000   as Black 0.416 in 2000
+  R on g1:  -148.1 Elo [-160, -136]   as White 0.324 in 2000   as Black 0.275 in 2000
+
+Main tests (Holm over the two)
+  Rook minus Bishop:   -89.4 Elo [-95, -83], p 7.9e-189, Holm 1.6e-188
+  Rook minus Knight:   -59.6 Elo [-65, -54], p 1.6e-94, Holm 1.6e-94
+
+Exploratory: each direction and each colour on its own
+  Rook minus Bishop, the minor piece on the Rook's square:   -59.9 Elo [-68, -52]
+  Rook minus Bishop, the Rook on the minor piece's square (castling as normal):  -118.9 Elo [-127, -111]
+  Rook minus Bishop, as White:   -84.2 Elo [-93, -76]
+  Rook minus Bishop, as Black:   -94.5 Elo [-102, -87]
+  Rook minus Knight, the minor piece on the Rook's square:   -14.7 Elo [-22, -7]
+  Rook minus Knight, the Rook on the minor piece's square (castling as normal):  -104.6 Elo [-113, -96]
+  Rook minus Knight, as White:   -57.4 Elo [-65, -49]
+  Rook minus Knight, as Black:   -61.9 Elo [-70, -53]
+Run B minus run A (negative = the Rook's gap is larger in B)
+  Rook minus Bishop: A   -59.7 Elo [-66, -54], B   -89.4 Elo [-95, -83], B - A   -29.7 Elo [-38, -22], p 2.2e-13
+  Rook minus Knight: A   -48.9 Elo [-55, -43], B   -59.6 Elo [-65, -54], B - A   -10.8 Elo [-19, -3], p 0.0082

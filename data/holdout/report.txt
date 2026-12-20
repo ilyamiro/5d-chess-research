@@ -1,0 +1,23 @@
+
+== NEW games, Table 14's model: 46,530 games, 1,086,242 positions, 1,141 openings
+  P  +0.1030 (0.0129)   /B 0.31 [0.23, 0.40]
+  N  +0.3041 (0.0250)   /B 0.92 [0.80, 1.05]
+  B  +0.3323 (0.0296)   /B 1.00 [1.00, 1.00]
+  R  +0.2149 (0.0319)   /B 0.65 [0.48, 0.82]
+  Q  +0.8945 (0.1044)   /B 2.69 [2.09, 3.39]
+
+Main tests (Holm over the two)
+  Rook minus Bishop: -0.1174 (0.0312), p 0.00017, Holm 0.00035
+  Rook minus Knight: -0.0891 (0.0304), p 0.0033, Holm 0.0033
+
+Planned comparison, new minus old (one joint fit, clustered by opening; Holm over five)
+  P: +0.0045 (0.0115), p 0.7, Holm 0.7
+  N: +0.0958 (0.0219), p 1.2e-05, Holm 6e-05
+  B: +0.0712 (0.0256), p 0.0054, Holm 0.022
+  R: +0.0819 (0.0326), p 0.012, Holm 0.036
+  Q: +0.1540 (0.0718), p 0.032, Holm 0.064
+
+Exploratory, by part of the new games
+  kairos_ablations     10,984 games  R/B 0.45  N/B 0.99  Q/B 3.13  R-B -0.154  R-N -0.151
+  kairos_era_ladder    11,873 games  R/B 0.68  N/B 0.73  Q/B 2.64  R-B -0.103  R-N -0.018
+  kairos_peak_curated  23,673 games  R/B 0.70  N/B 0.95  Q/B 2.56  R-B -0.112  R-N -0.093
