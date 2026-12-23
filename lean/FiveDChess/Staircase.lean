@@ -543,7 +543,7 @@ theorem staircaseCountGe_prefix (T L d k : Nat) :
         exact ⟨fun hc => absurd hc hm, fun hlt => by omega⟩
 
 /-- Exact `jumpHits(dt, dl)` on any one-sided staircase for `dt ∈ {-2, -1, 0}` and `dl ∈ {-2, -1, 0, 1, 2}`:
-    automatically yields exact `Nat` saturating-subtraction bounds (proving `REVIEW_2.md` §3.5 universally!). -/
+    automatically yields exact `Nat` saturating-subtraction bounds (proving the edge cases universally!). -/
 theorem oneSided_jumpHits_back (T L d n : Nat) (hL : 1 ≤ L) (hvalid : 1 + (L - 1) * d ≤ T)
     (hn : 2 ≤ n) (dt_mag : Nat) (dl : Int) :
     let P := oneSidedStaircase T L d n hL hvalid hn
@@ -751,7 +751,7 @@ theorem oneSided_king_mobility (T L d n : Nat) (hL : 1 ≤ L) (hvalid : 1 + (L -
   grind
 
 /-- **Paper Section 6.2 — Universal One-Sided Staircase Knight Mobility**
-    (machine-checks the exact `L2, L3` formula including all edge-case floors `REVIEW_2.md` §3.5!). -/
+    (machine-checks the exact `L2, L3` formula including all edge-case floors!). -/
 theorem oneSided_knight_mobility (T L d n : Nat) (hL : 1 ≤ L) (hvalid : 1 + (L - 1) * d ≤ T)
     (hn : 2 ≤ n) :
     let L2 := staircaseCountGe T L d 2
