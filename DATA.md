@@ -4,7 +4,7 @@ This document lists every dataset used in the paper, where it is hosted, what is
 
 ## 1. Preregistered protocol fingerprints (in git)
 
-All `PROTOCOL*.md` files are stored byte-for-byte as committed before their respective games were run:
+All `PROTOCOL*.md` files are stored byte-for-byte as written before their games were run or, for `data/holdout`, chosen. The fingerprint of the holdout plan was recorded only in private notes at the time, so its date can't be checked from outside:
 
 | Protocol file | SHA-256 |
 |:--|:--|

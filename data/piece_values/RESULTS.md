@@ -35,3 +35,7 @@ By the plan: a piece is worth more on a board where its owner must move now, and
 ## Limits
 
 One engine against itself at 10,000 positions per move. A board or square isn't assigned at random, only the piece is removed at random.
+
+## Note added on 24 December 2026
+
+The comparison with an average per board depends on the scale. These costs come from average scores, and positions with more timelines are more decided before anything is removed. With a starting advantage for every position of run Y the shares are 0.64 to 0.84 with two timelines and 0.48 to 0.68 with three or more (exploratory, `scripts/starting_advantage.py`, `data/why/report_starting_advantage.txt`).

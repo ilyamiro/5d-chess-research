@@ -28,7 +28,7 @@ NAMES = {"N": "Knight", "B": "Bishop", "R": "Rook"}
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "text.color": INK, "axes.labelcolor": INK2,
                      "xtick.color": INK2, "ytick.color": INK2, "axes.edgecolor": BASE, "axes.spines.top": False,
                      "axes.spines.right": False, "axes.titlesize": 10, "axes.titlelocation": "left",
-                     "savefig.dpi": 300, "savefig.bbox": "tight"})
+                     "savefig.dpi": 300, "savefig.bbox": "tight", "savefig.pad_inches": .03})
 
 
 def save(fig, name):
@@ -110,28 +110,30 @@ def shares_y():
 
 
 def fig_timelines():
+    """Drawn at the width it has in the short paper, so that its text stays readable."""
     w, n3 = shares_w()  # n3: mean of 1/active timelines in run W's last group
+    own = json.loads((ROOT / "data/why/starting_advantage.json").read_text())["all games"]  # starting_advantage.py
     runs = (("Run W, new games", w, BLUE, "o"), ("Run M", shares_mid("M"), ORANGE, "s"),
-            ("Run M2, ten times more search", shares_mid("M2"), AQUA, "D"),
-            ("Run Y, both pools, one rule", shares_y(), YELLOW, "^"))
-    fig, ax = plt.subplots(figsize=(6.2, 3.4))
+            ("Run M2, ten times the search", shares_mid("M2"), AQUA, "D"),
+            ("Run Y, one rule", shares_y(), YELLOW, "^"),
+            ("Run Y, own starting advantage", own, INK, "v"))
+    fig, ax = plt.subplots(figsize=(2.8, 1.7))
     ax.plot([0, 1, 2], [1, 1 / 2, n3], color=INK2, lw=1.2, ls=":", zorder=1,
             label=f"Average per board (1, 0.5, {n3:.2f})")
     for j, (lab, s, c, m) in enumerate(runs):
-        x = [i + (j - 1.5) * .09 for i in range(3)]
+        x = [i + (j - 2) * .09 for i in range(3)]
         for xi, (v, lo, hi) in zip(x, s):
-            ax.plot([xi, xi], [lo, hi], color=c, lw=2, zorder=2)
-        ax.plot(x, [v for v, _, _ in s], color=c, lw=2, marker=m, ms=8, mec="white", mew=1.5, label=lab, zorder=3)
-    ax.set_xticks(range(3), ["1", "2", "3 or more"])
+            ax.plot([xi, xi], [lo, hi], color=c, lw=1.5, zorder=2)
+        ax.plot(x, [v for v, _, _ in s], color=c, lw=1.2, marker=m, ms=5.5, mec="white", mew=.8, label=lab, zorder=3)
+    ax.set_xticks(range(3), ["1", "2", "3 or more"], fontsize=8)
     ax.set_xlim(-.3, 2.4)
     ax.set_ylim(0, 1.12)
-    ax.set_xlabel("Active timelines")
-    ax.set_ylabel("Cost as a share of the cost\nwith one timeline")
-    ax.set_title("A piece taken from one board, with more timelines")
+    ax.set_xlabel("Active timelines", fontsize=8)
+    ax.set_ylabel("Cost as a share of the cost\nwith one timeline", fontsize=8)
     ax.grid(axis="y", color=GRID, lw=.8)
     ax.set_axisbelow(True)
-    ax.tick_params(length=0)
-    ax.legend(frameon=False, loc="upper right")
+    ax.tick_params(length=0, labelsize=8)
+    ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(1.02, 1), fontsize=7.5, borderaxespad=0)
     save(fig, "fig_where_timelines.png")
 
 

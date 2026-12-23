@@ -42,3 +42,7 @@ Plan `PROTOCOL_Z.md` (SHA-256 7f129b2e…). All eight runs succeeded; 776,110 ga
 - Secondary (Holm 1 each): W side +0.8 (p 0.76), M side +1.9 (p 0.59), replicate agreement chi2 2.95 on 6 (p 0.81).
 - Replays: M 60.6 / 67.7 / 69.5 (run M 55.2); W 89.3 / 90.2 / 91.8 (run W 100.6); ZY gaps 23.2 and 28.0 (Y1 20.8).
 - Decision by the plan: chance. The original runs M and W were each off in the direction that widened the gap; no replay reproduces them, and the intervals are right.
+
+## Note added on 24 December 2026
+
+The comparison with an average per board depends on the scale. These costs come from average scores, and positions with more timelines are more decided before anything is removed. With a starting advantage for every position of run Y the shares are 0.64 to 0.84 with two timelines and 0.48 to 0.68 with three or more (exploratory, `scripts/starting_advantage.py`, `data/why/report_starting_advantage.txt`).

@@ -20,7 +20,7 @@ NAMES = {"P": "Pawn", "N": "Knight", "B": "Bishop", "R": "Rook", "Q": "Queen"}
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "text.color": INK, "axes.labelcolor": INK2,
                      "xtick.color": INK2, "ytick.color": INK2, "axes.edgecolor": BASE, "axes.spines.top": False,
                      "axes.spines.right": False, "axes.titlesize": 10, "axes.titlelocation": "left",
-                     "savefig.dpi": 300, "savefig.bbox": "tight"})
+                     "savefig.dpi": 300, "savefig.bbox": "tight", "savefig.pad_inches": .03})
 
 
 def save(fig, name):
@@ -57,24 +57,25 @@ def fig_2d():
 
 
 def fig_own_past():
-    """Schematic: a Rook that stays on its square meets its own copy one turn back."""
-    fig, axs = plt.subplots(1, 2, figsize=(8, 2.3))
+    """Schematic: a Rook that stays on its square meets its own copy one turn back.
+    Drawn at the width it has in the short paper, like fig_reduction, so that its text stays readable."""
+    fig, axs = plt.subplots(1, 2, figsize=(4.8, 1.35))
     for ax, moved in zip(axs, (False, True)):
-        for t in range(5):
+        for t in range(4):
             x0 = t * 5.2
             for i in range(4):
                 for j in range(4):
                     ax.add_patch(plt.Rectangle((x0 + i, j), 1, 1, fc="#f3f3f3" if (i + j) % 2 else "#ffffff", ec="none"))
-            ax.add_patch(plt.Rectangle((x0, 0), 4, 4, fc="none", ec=BLUE if t == 4 else BASE, lw=2 if t == 4 else 1))
-            rx, ry = (0, 3) if (t < 4 and moved) else (2, 1)
-            ax.text(x0 + rx + .5, ry + .45, "\u265c", fontsize=16, ha="center", va="center",
-                    color=INK if t == 4 else "#8a8a8a", zorder=4)
-            ax.text(x0 + 2, -.7, "now" if t == 4 else f"{4 - t} turn{'s' if t < 3 else ''} back", ha="center", color=INK2, fontsize=8)
-        end = 5.2 * 3 + 3.25 if not moved else 2.5
-        ax.annotate("", xy=(end, 1.5), xytext=(4 * 5.2 + 2.0, 1.5), arrowprops=dict(arrowstyle="-|>", color=ORANGE, lw=2), zorder=3)
-        ax.set_title("(b) The Rook has just arrived: all 4 boards are open" if moved else
-                     "(a) The Rook stood still: its own copy is in the way")
-        ax.set_xlim(-.3, 25.2)
+            ax.add_patch(plt.Rectangle((x0, 0), 4, 4, fc="none", ec=BLUE if t == 3 else BASE, lw=1.5 if t == 3 else 1))
+            rx, ry = (0, 3) if (t < 3 and moved) else (2, 1)
+            ax.text(x0 + rx + .5, ry + .45, "\u265c", fontsize=11, ha="center", va="center",
+                    color=INK if t == 3 else "#8a8a8a", zorder=4)
+            ax.text(x0 + 2, -.9, "now" if t == 3 else f"{3 - t} back", ha="center", color=INK2, fontsize=7)
+        end = 5.2 * 2 + 3.25 if not moved else 2.5
+        ax.annotate("", xy=(end, 1.5), xytext=(3 * 5.2 + 2.0, 1.5), arrowprops=dict(arrowstyle="-|>", color=ORANGE, lw=1.5), zorder=3)
+        ax.set_title("(b) Just arrived: the past is open" if moved else
+                     "(a) Stood still: its own copy blocks it", fontsize=7.5)
+        ax.set_xlim(-.3, 20)
         ax.set_ylim(-1.3, 4.3)
         ax.set_aspect("equal")
         ax.axis("off")
@@ -88,7 +89,7 @@ def mob(name, by):
 
 
 def fig_reduction():
-    fig, axs = plt.subplots(1, 2, figsize=(8, 3.0), sharex=True, sharey=True)
+    fig, axs = plt.subplots(1, 2, figsize=(4.8, 2.1), sharex=True, sharey=True)
     order = ["Q", "B", "N", "R"]
     for ax, (name, ttl) in zip(axs, (("human", "(a) Human games"), ("kairos", "(b) Kairos engine games"))):
         s = mob(name, "piece")
@@ -98,24 +99,24 @@ def fig_reduction():
             o = r.occ / r.n
             a = e - (r.own_past_lost / r.n if p in "RQ" else 0)
             ax.plot([o, e], [i, i], color=BASE, lw=2, zorder=1)
-            ax.scatter(e, i, s=60, color=BLUE, zorder=3, ec="white", lw=1.5)
+            ax.scatter(e, i, s=30, color=BLUE, zorder=3, ec="white", lw=1)
             if p in "RQ":
-                ax.scatter(a, i, s=60, color=AQUA, zorder=3, ec="white", lw=1.5, marker="D")
-                ax.text(a, i + .22, f"{a:.1f}", ha="right" if e - a < 5 else "center", fontsize=8)
-            ax.scatter(o, i, s=60, color=ORANGE, zorder=3, ec="white", lw=1.5, marker="s")
-            ax.text(e, i + .22, f"{e:.1f}", ha="center", fontsize=8)
-            ax.text(o, i + .22, f"{o:.1f}", ha="center", fontsize=8)
-        ax.set_yticks(range(4), [NAMES[p] for p in reversed(order)])
-        ax.set_ylim(-.5, 3.6)
+                ax.scatter(a, i, s=30, color=AQUA, zorder=3, ec="white", lw=1, marker="D")
+                ax.text(a, i - .2, f"{a:.1f}", ha="center", va="top", fontsize=7)
+            ax.scatter(o, i, s=30, color=ORANGE, zorder=3, ec="white", lw=1, marker="s")
+            ax.text(e, i + .2, f"{e:.1f}", ha="center", fontsize=7)
+            ax.text(o, i - .2, f"{o:.1f}", ha="center", va="top", fontsize=7)
+        ax.set_yticks(range(4), [NAMES[p] for p in reversed(order)], fontsize=8)
+        ax.set_ylim(-.7, 3.6)
         ax.set_xlim(0, 64)
         ax.grid(axis="x", color=GRID, lw=.8)
         ax.set_axisbelow(True)
-        ax.tick_params(length=0)
-        ax.set_title(ttl)
-        ax.set_xlabel("Average number of moves")
-    h = [plt.Line2D([], [], marker=m, color="none", mfc=c, mec="white", ms=8) for m, c in (("o", BLUE), ("D", AQUA), ("s", ORANGE))]
-    fig.legend(h, ["Empty boards", "After its own past copies block it", "Real boards with all pieces"],
-               ncol=3, loc="lower center", frameon=False, bbox_to_anchor=(.5, -.07))
+        ax.tick_params(length=0, labelsize=7.5)
+        ax.set_title(ttl, fontsize=8)
+        ax.set_xlabel("Average number of moves", fontsize=7.5)
+    h = [plt.Line2D([], [], marker=m, color="none", mfc=c, mec="white", ms=6) for m, c in (("o", BLUE), ("D", AQUA), ("s", ORANGE))]
+    fig.legend(h, ["Empty boards", "After its own past copies block it", "Real boards"],
+               ncol=3, fontsize=7.5, columnspacing=1.2, handletextpad=.2, loc="lower center", frameon=False, bbox_to_anchor=(.5, -.07))
     fig.tight_layout()
     save(fig, "fig_mobility_reduction.png")
 

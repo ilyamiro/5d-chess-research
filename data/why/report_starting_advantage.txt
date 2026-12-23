@@ -1,0 +1,30 @@
+105348 games, endings {'checkmate': 105113, 'exiled kings': 132, 'protocol': 82, 'action limit': 20, 'stalemate': 1}
+Two games from the same untouched position
+  1     7572 positions, same result 59.0%, identical 1.9%, same result without identical pairs 58.2%
+  2    21645 positions, same result 73.4%, identical 11.2%, same result without identical pairs 70.0%
+  3+   16552 positions, same result 82.3%, identical 22.4%, same result without identical pairs 77.2%
+
+Mean cost of a Rook, Knight and Bishop in Elo with 1, 2 and 3+ timelines, then the shares of the first for 2 and 3+
+all games
+  log-odds of the average score (the paper)     155     80     44   0.51 [0.49, 0.55]   0.28 [0.26, 0.31]   R/B 0.65 0.53 0.49
+  own starting advantage                        177    121     93   0.69 [0.65, 0.74]   0.53 [0.47, 0.57]   R/B 0.65 0.54 0.51
+  the piece's effect varies as well             210    177    143   0.84   0.68   R/B 0.66 0.55 0.50
+  spread of the starting advantage: 1: 0.83, 2: 1.77, 3+: 2.99
+  shares the paper's measure would show if a piece cost the same within every position: 2: 0.75, 3+: 0.53
+identical games once
+  log-odds of the average score (the paper)     155     77     44   0.49 [0.46, 0.52]   0.28 [0.26, 0.31]   R/B 0.65 0.52 0.50
+  own starting advantage                        176    113     85   0.64 [0.59, 0.68]   0.48 [0.44, 0.53]   R/B 0.65 0.53 0.49
+  the piece's effect varies as well             204    149    112   0.73   0.55   R/B 0.66 0.55 0.50
+  spread of the starting advantage: 1: 0.79, 2: 1.60, 3+: 2.55
+  shares the paper's measure would show if a piece cost the same within every position: 2: 0.78, 3+: 0.59
+
+Run W, both boards in the same positions, mean cost of the piece taken (Rook, Knight or Bishop)
+  2 timelines, must against may: 2671 positions, 96 against 67 Elo, difference 29 [13, 43]
+  2 timelines, must against wait: 3325 positions, 98 against 70 Elo, difference 28 [16, 40]
+  3+ timelines, must against may: 5276 positions, 42 against 4 Elo, difference 39 [31, 46]
+  3+ timelines, must against wait: 5393 positions, 43 against 17 Elo, difference 27 [18, 34]
+
+Run W, Knights and Bishops on 'must' boards, cost in the centre, between and on the rim
+  1 timelines: average score 205, 204, 148, own starting advantage 230, 228, 176 (spread 0.84)
+  2 timelines: average score 142, 127, 92, own starting advantage 218, 196, 139 (spread 1.83)
+  3+ timelines: average score 49, 80, 26, own starting advantage 112, 148, 49 (spread 2.74)
