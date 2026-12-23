@@ -130,10 +130,6 @@ python3 scripts/piece_value_table.py
 - **5dcol**: [`ForkKILLET/5dcol`](https://github.com/ForkKILLET/5dcol), commit `58448ba`.
 - **5dc_database**: [`SuZero-5DChess/5dc_database`](https://github.com/SuZero-5DChess/5dc_database), commit `8606f67`.
 
-## Use of AI tools
-
-Much of the experiment code, the analysis scripts and the drafting of the text was done with an AI assistant (Claude, Anthropic), which was also used to review the paper and package this repository. I designed the study, directed all experiments, and checked the results and final text, taking full responsibility for the content.
-
 ## License and citation
 
 - Original code (`src/`, `scripts/`, `tests/`, patches, Rust book builders): **MIT License**.

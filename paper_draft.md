@@ -1696,10 +1696,6 @@ I thank Jesse Sissala (FirePlank), mauer01 and fantasie of the 5D Chess Discord 
 
 The code, the plans, the reports and the engine games are at https://github.com/ilyamiro/5d-chess-research. The records of the human games belong to the players and aren't published there, only the counts of pieces and moves that I made from them. The published Kairos games are in Sissala (2026b).
 
-# Use of AI tools
-
-Much of the experiment code, the analysis scripts and the drafting of the text was done with an AI assistant (Claude, Anthropic), which was also used to review the paper. I designed the study, directed all experiments and checked the results and the final text, and I take full responsibility for the content.
-
 # References
 
 - Barr, J., & Rao, S. (2007). The n-Queens problem in higher dimensions. *arXiv:0712.2309*.
