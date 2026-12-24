@@ -9,7 +9,7 @@ date: "December 2026"
 
 In normal chess everyone roughly agrees that a Knight is worth 3 Pawns, a Rook 5 and a Queen 9. In 5D Chess with Multiverse Time Travel, where a piece can also move to the past or to another timeline, neither players nor engines agree. I count how many moves every piece has on empty boards and derive exact formulas for multiverses of any shape. A Rook that stayed on its square blocks its own way back in time, so with 2 to 13 equally long timelines of at least three turns it always has fewer moves than a Knight. On the real boards of 3,911 human games a Rook keeps only 13% of its empty-board moves and a Knight 60%.
 
-To find out what the pieces are worth, I let engines play about 1.3 million games, not counting one run that only replayed earlier ones, most of them with one piece missing that nobody chose to lose. For the engine Kairos a missing Rook costs 0.56 of a missing Bishop and less than a missing Knight. The Rook stays below the Bishop when Kairos is given equal piece values or those of normal chess, and for a second engine, ftxi, that uses no piece values. The Rook below the Knight holds only for Kairos. When a piece is taken from one of several boards in the middle of a game, it costs less the more timelines there are, although how fast its weight falls depends on how it is measured. A side without its d-Pawn even plays better, largely because the open lines allow an early attack through time. The main limits are that most results come from one engine, and that I haven't played the same experiment in normal chess.
+To find out what the pieces are worth, I let engines play about 1.3 million games, not counting one run that only replayed earlier ones, most of them with one piece missing that nobody chose to lose. For the engine Kairos a missing Rook costs 0.56 of a missing Bishop and less than a missing Knight. The Rook stays below the Bishop when Kairos is given equal piece values or those of normal chess, and for a second engine, ftxi, that uses no piece values. The Rook below the Knight holds only for Kairos. When a piece is taken from one of several boards in the middle of a game, it costs less the more timelines there are, although how fast its weight falls depends on how it is measured. A side without its d-Pawn even plays better, largely because the open lines allow an early attack through time. In normal chess the same experiments, about 310,000 games of Stockfish, give the usual order, with a Rook worth more than a Bishop, so the way I measure isn't what makes the Rook cheap. The main limit is that most results come from one engine.
 
 # 1. Introduction
 
@@ -1195,7 +1195,7 @@ The games were played at four levels.
 - **C** also has 10,000, but the neural network of Kairos is switched off and only its older, hand-written evaluation is left.
 - **D** has 100,000.
 
-A, B and C have 46,000 games each and D has 11,500. Almost all games end in checkmate. A few end in a stalemate in which all Kings of one side stand on inactive timelines, which Kairos scores as a loss for that side, as tournaments do ("exiled kings", 0.1% of the games at level B).
+Each level has 46,000 games. D was played in two parts, 11,500 games first and the other 34,500 a week later with the same engine, with a plan of its own. Almost all games end in checkmate. A few end in a stalemate in which all Kings of one side stand on inactive timelines, which Kairos scores as a loss for that side, as tournaments do ("exiled kings", 0.1% of the games at level B).
 
 ## 17.3 From a score to a cost
 
@@ -1215,12 +1215,12 @@ So starting without the h-Rook is like playing against an opponent who is 136 El
 
 | | A (1,000) | **B (10,000)** | C (no network) | D (100,000) |
 |:--|:--:|:--:|:--:|:--:|
-| Rook | 48 | **95** | 119 | 136 |
-| Knight | 92 | **160** | 157 | 208 |
-| Bishop | 98 | **170** | 202 | 217 |
-| Queen | 418 | **595** | 458 | 834 |
-| Rook minus Bishop | −50 (−61 to −38) | **−74 (−86 to −62)** | −83 (−96 to −70) | −81 (−106 to −56) |
-| Rook minus Knight | −45 (−56 to −33) | **−65 (−77 to −53)** | −37 (−50 to −25) | −72 (−98 to −47) |
+| Rook | 48 | **95** | 119 | 137 |
+| Knight | 92 | **160** | 157 | 200 |
+| Bishop | 98 | **170** | 202 | 214 |
+| Queen | 418 | **595** | 458 | 803 |
+| Rook minus Bishop | −50 (−61 to −38) | **−74 (−86 to −62)** | −83 (−96 to −70) | −77 (−89 to −64) |
+| Rook minus Knight | −45 (−56 to −33) | **−65 (−77 to −53)** | −37 (−50 to −25) | −63 (−75 to −50) |
 
 Both main tests come out clearly. At level B the Rook costs 74 Elo less than the Bishop and 65 Elo less than the Knight, and chance can't explain differences of 12 and 11 standard errors. The other three levels show the same order. This also settles the part that was still open in Section 16.2, where the Rook was only *probably* below the Knight. For Kairos, and for pieces that are missing from the start, it is.
 
@@ -1230,17 +1230,17 @@ The unit needs a change here. In Section 16 I divided everything by the Pawn, as
 
 | | A | **B** | C | D | Regression, one timeline |
 |:--|:--:|:--:|:--:|:--:|:--:|
-| Rook | 0.49 (0.40 to 0.59) | **0.56 (0.51 to 0.62)** | 0.59 (0.54 to 0.64) | 0.63 (0.54 to 0.73) | 0.51 (0.30 to 0.72) |
-| Knight | 0.95 (0.84 to 1.07) | **0.94 (0.88 to 1.02)** | 0.77 (0.72 to 0.83) | 0.96 (0.85 to 1.09) | 0.80 (0.67 to 0.94) |
-| Queen | 4.29 (3.88 to 4.77) | **3.51 (3.26 to 3.79)** | 2.27 (2.12 to 2.43) | 3.85 (3.22 to 4.54) | 2.84 (2.25 to 3.55) |
+| Rook | 0.49 (0.40 to 0.59) | **0.56 (0.51 to 0.62)** | 0.59 (0.54 to 0.64) | 0.64 (0.60 to 0.69) | 0.51 (0.30 to 0.72) |
+| Knight | 0.95 (0.84 to 1.07) | **0.94 (0.88 to 1.02)** | 0.77 (0.72 to 0.83) | 0.93 (0.88 to 1.00) | 0.80 (0.67 to 0.94) |
+| Queen | 4.29 (3.88 to 4.77) | **3.51 (3.26 to 3.79)** | 2.27 (2.12 to 2.43) | 3.75 (3.44 to 4.08) | 2.84 (2.25 to 3.55) |
 
 For the Rook the two methods agree, 0.56 and 0.51 of a Bishop. I find this convincing, since they have so little in common. One looks at positions from finished games that the engine reached by its own choices, and the other takes a piece away by force and waits for the result. The regression was therefore right about the Rook on one timeline, in spite of its problem with sacrifices.
 
-The closest numbers for normal chess go the other way. From games in which the engine Leela gave material odds to strong players, Kaufman (2025) puts the odds of a Knight at about 3 times those of the f-Pawn, a Bishop at 3.5, a Rook at 4 and a Queen at 8. A Rook given as odds is then worth about 1.14 Bishops, twice as much as in these games, even though Leela's rook odds also take the cheaper Rook from a1. Those games had other engines, opponents and openings, though, so I can't say how much of the difference comes from 5D Chess (Section 20).
+The closest numbers for normal chess go the other way. From games in which the engine Leela gave material odds to strong players, Kaufman (2025) puts the odds of a Knight at about 3 times those of the f-Pawn, a Bishop at 3.5, a Rook at 4 and a Queen at 8. A Rook given as odds is then worth about 1.14 Bishops, twice as much as in these games, even though Leela's rook odds also take the cheaper Rook from a1. Those games had other engines, opponents and openings, though, so I played the same experiment in normal chess myself (Section 17.11).
 
-The Knight comes out higher than in the regression. With the network it's practically equal to a Bishop, and only the hand-written evaluation gives it 0.77. And the Queen goes from 2.3 to 4.3 Bishops, so for her I wouldn't trust anything more precise than "more than two". At level D the side without her wins only 2 of 494 games as White (0.4% raw, 0.5% after the continuity correction) and 6 of 495 as Black (1.2% raw, 1.3% corrected), where the continuity correction alone shifts her cost from 860 to 834 Elo (3.96 to 3.85 Bishops), so her 3.85 there is the least certain number in the table.
+The Knight comes out higher than in the regression. With the network it's practically equal to a Bishop, and only the hand-written evaluation gives it 0.77. And the Queen goes from 2.3 to 4.3 Bishops, so for her I wouldn't trust anything more precise than "more than two". At level D the side without her wins only 20 of 1,972 games as White and 17 of 1,954 as Black, about 1% each, so her 3.75 there rests on very few games.
 
-The slow levels also answer a question about speed. The author of Kairos writes that fast games undervalue material, and in Elo this is true, because every kind of piece costs more when the engine thinks longer. The same was seen in normal chess, where new piece values for Stockfish were worse in fast games and better in slow ones (Stockfish Developers, 2018). A missing piece also costs more in normal chess when the engine searches more. For Stockfish a missing Knight cost 538 Elo at 10,000 positions per move and 984 at 160,000 (Laskos, 2016). But the Rook doesn't catch up with the Bishop in Elo. Measured in Bishops it goes from 0.49 to 0.56 and 0.63. The intervals overlap, but the second engine shows the same rise from one level to the next (Section 17.7). The games of a Rook against a Bishop below measure the difference much more precisely, though, and at the stronger level they show the gap growing, even when it is measured in Bishops. So the values change with the strength of play, but I can't say in which direction for the Rook. A ratio between two pieces is then a value at a given strength of play and not a constant of the game. I haven't found a study of normal chess that checked this with one engine at several strengths, so it may be true there as well.
+The slow levels also answer a question about speed. The author of Kairos writes that fast games undervalue material, and in Elo this is true, because every kind of piece costs more when the engine thinks longer. The same was seen in normal chess, where new piece values for Stockfish were worse in fast games and better in slow ones (Stockfish Developers, 2018). A missing piece also costs more in normal chess when the engine searches more. For Stockfish a missing Knight cost 538 Elo at 10,000 positions per move and 984 at 160,000 (Laskos, 2016). But the Rook doesn't catch up with the Bishop in Elo. Measured in Bishops it does get closer, from 0.49 to 0.56 and 0.64. The step from level B to level D was the main test of the second part of level D, and it's 0.08 (0.01 to 0.15, $p = 0.03$). The second engine shows the same rise from one level to the next (Section 17.7). The games of a Rook against a Bishop below go the other way, though. At the stronger level they show the gap growing, even when it is measured in Bishops. So the values change with the strength of play, and for the Rook the direction depends on how I measure. A ratio between two pieces is then a value at a given strength of play and not a constant of the game. I haven't found a study of normal chess that checked this with one engine at several strengths, so it may be true there as well.
 
 A ratio of two missing pieces still compares two large losses, each measured on its own. So I also let Kairos play games in which one side has a Bishop or a Knight where its Rook should be, or a Rook in place of its Bishop or Knight, while the other side is normal (run S, 34,000 games at 10,000 positions per move, with the openings of level B). Both sides then have the same number of pieces, and the scores stay close to 50%. The plan with its two main tests was written before the games.
 
@@ -1263,30 +1263,30 @@ Both main tests pass clearly. In a game with the same number of pieces on both s
 
 The square matters a lot, though. A Rook on the square of a minor piece loses 91 Elo against the Bishop and 84 against the Knight, while a minor piece in a corner gains only 29 and 14. A Rook on c1 or g1 is shut in behind its own pieces, and a Bishop in a corner needs a Pawn move before it can do anything, so neither direction is a clean comparison, and the main tests use the mean of both. The only start where the Rook clearly does better is the Bishop on h1. That side can't castle short any more, since the new piece has no right to castle, and the h-Rook was already the most expensive Rook in Table 24.
 
-I then played the same 34,000 games twice more, each with its own plan written before the games. In run S2 Kairos searched 100,000 positions per move, as at level D, and in run SF ftxi played at one second per move, as at level F3. I expected the gap to shrink at the stronger level, since the ratio of missing pieces had risen, but it grew. The Rook is now worth 91 Elo less than the Bishop and 62 less than the Knight, which is 31 and 13 Elo more than in run S. Both differences pass the planned comparison, with $p < 10^{-13}$ and $p = 0.002$ after the correction, in one fit where an opening counts as one cluster in both runs. Every cost grows in Elo when the engine searches more, so I also divided each gap by the cost of a missing Bishop at the same strength, 170 Elo at level B and 217 at level D. Then the gap to the Knight stays at 0.29 of a Bishop, but the gap to the Bishop grows from 0.35 to 0.42 of a Bishop. This last step is exploratory, and its intervals overlap slightly (0.31 to 0.39 and 0.37 to 0.47). So in one game the Rook doesn't get closer to the minor pieces with stronger play by either measure, while its ratio of missing pieces rose from 0.56 to 0.63. The ratio at level D comes from only 11,500 games, and its interval reaches from 0.54 to 0.73, so here I trust the balanced games more.
+I then played the same 34,000 games twice more, each with its own plan written before the games. In run S2 Kairos searched 100,000 positions per move, as at level D, and in run SF ftxi played at one second per move, as at level F3. I expected the gap to shrink at the stronger level, since the ratio of missing pieces had risen, but it grew. The Rook is now worth 91 Elo less than the Bishop and 62 less than the Knight, which is 31 and 13 Elo more than in run S. Both differences pass the planned comparison, with $p < 10^{-13}$ and $p = 0.002$ after the correction, in one fit where an opening counts as one cluster in both runs. Every cost grows in Elo when the engine searches more, so I also divided each gap by the cost of a missing Bishop at the same strength, 170 Elo at level B and 214 at level D. Then the gap to the Knight stays at 0.29 of a Bishop, but the gap to the Bishop grows from 0.35 to 0.42 of a Bishop. This last step is exploratory, and its intervals just touch (0.31 to 0.39 and 0.39 to 0.46). So in one game the Rook doesn't get closer to the minor pieces with stronger play by either measure, while its ratio of missing pieces rose from 0.56 to 0.64. With only the first quarter of level D I could still blame chance for this. With all of it I can't, so the two kinds of games seem to measure different things (Section 21.2).
 
 ftxi again gives smaller gaps. The Rook is worth 18 Elo less than the Bishop, so that order holds for ftxi in a balanced game as well. But it's worth 6 Elo *more* than the Knight ($p = 0.03$), the only main test in this paper in which the Rook comes out clearly above a minor piece. This confirms what the missing pieces of ftxi suggested, that the order of the Rook and the Knight depends on the engine. For ftxi the square matters much less, too. A Rook shut in on c1 or g1 loses 27 Elo or nothing at all, against 108 to 159 Elo for Kairos, so the large losses of a shut-in Rook belong mostly to Kairos.
 
 ## 17.5 The two Rooks aren't the same piece
 
-![**Figure 12.** The cost of every single piece (except the Queen, at 595 and 834 Elo) at 10,000 positions per move (blue) and at 100,000 (orange). The lines are 95% intervals. Left of zero, a side plays better *without* the piece.](figures/fig_missing_piece.png)
+![**Figure 12.** The cost of every single piece (except the Queen, at 595 and 803 Elo) at 10,000 positions per move (blue) and at 100,000 (orange). The lines are 95% intervals. Left of zero, a side plays better *without* the piece.](figures/fig_missing_piece.png)
 
 **Table 24.** The cost of every single piece, in Elo. The letters are the files where the pieces start.
 
 | Missing piece | A | **B** | C | D |
 |:--|:--:|:--:|:--:|:--:|
-| Rook a | 40 | **54 (43 to 65)** | 110 | 62 (41 to 84) |
-| Rook h | 56 | **136 (124 to 148)** | 128 | 210 (184 to 236) |
-| Knight b | 70 | **120 (108 to 132)** | 122 | 119 (96 to 142) |
-| Knight g | 115 | **200 (187 to 212)** | 192 | 298 (264 to 332) |
-| Bishop c | 89 | **155 (142 to 167)** | 203 | 161 (136 to 185) |
-| Bishop f | 106 | **185 (172 to 197)** | 201 | 273 (243 to 303) |
-| Pawn a | −22 | **−34 (−45 to −23)** | −33 | −39 (−60 to −18) |
-| Pawn d | −54 | **−120 (−133 to −107)** | −92 | −191 (−220 to −161) |
-| Pawn f | 39 | **84 (73 to 96)** | 34 | 86 (62 to 110) |
-| Pawn h | −7 | **−6 (−16 to 5)** | −22 | −11 (−32 to 11) |
+| Rook a | 40 | **54 (43 to 65)** | 110 | 61 (50 to 72) |
+| Rook h | 56 | **136 (124 to 148)** | 128 | 214 (201 to 227) |
+| Knight b | 70 | **120 (108 to 132)** | 122 | 125 (113 to 137) |
+| Knight g | 115 | **200 (187 to 212)** | 192 | 275 (260 to 290) |
+| Bishop c | 89 | **155 (142 to 167)** | 203 | 166 (154 to 179) |
+| Bishop f | 106 | **185 (172 to 197)** | 201 | 262 (248 to 276) |
+| Pawn a | −22 | **−34 (−45 to −23)** | −33 | −70 (−80 to −59) |
+| Pawn d | −54 | **−120 (−133 to −107)** | −92 | −183 (−197 to −169) |
+| Pawn f | 39 | **84 (73 to 96)** | 34 | 101 (89 to 112) |
+| Pawn h | −7 | **−6 (−16 to 5)** | −22 | −12 (−23 to −2) |
 
-The average hides a big difference. The a-Rook costs only 54 Elo, and the h-Rook costs 136, which is more than twice as much. At the slowest level it's 62 against 210. The h-Rook then costs even more than the Knight and the Bishop from the other side of the board. So "a Rook is worth half a Bishop" is true for the average, but it describes neither of the two Rooks well.
+The average hides a big difference. The a-Rook costs only 54 Elo, and the h-Rook costs 136, which is more than twice as much. At the slowest level it's 61 against 214. The h-Rook then costs even more than the Knight and the Bishop from the other side of the board. So "a Rook is worth half a Bishop" is true for the average, but it describes neither of the two Rooks well.
 
 The Knights and the Bishops show the same pattern. The pieces that start on the King's side (f, g and h) cost more than those that start on the Queen's side, and the gap grows when the engine thinks longer. If I only compare pieces from the same side, the Rook is the cheapest of the three on both sides and at all four levels.
 
@@ -1318,7 +1318,7 @@ It isn't an effect of the colours either. Table 26 shows the scores of both colo
 |:--|:--:|:--:|:--:|:--:|:--:|
 | Kairos, B | 47.6% | 70.6% | 62.4% | 37.4% | 38.7% |
 | Kairos, C (no network) | 49.6% | 67.9% | 57.7% | 43.2% | 47.0% |
-| Kairos, D (100,000) | 50.1% | 80.3% | 68.7% | 38.0% | 37.7% |
+| Kairos, D (100,000) | 48.3% | 79.2% | 68.3% | 36.5% | 35.3% |
 | Kairos, E (equal values) | 50.5% | 61.2% | 54.4% | 32.2% | 29.4% |
 | Kairos, X (values of normal chess) | 50.2% | 61.2% | 54.3% | 33.8% | 32.8% |
 | ftxi, F2 | 49.0% | 36.1% | 42.1% | 43.8% | 42.6% |
@@ -1338,21 +1338,21 @@ Table 27 shows how often a side without its d-Pawn takes on f7 (f2 for Black) by
 |:--|:--:|:--:|:--:|:--:|:--:|
 | Kairos, B | White | 38% | 98% | 54% | 48% |
 | Kairos, B | Black | 17% | 94% | 56% | 52% |
-| Kairos, D | White | 42% | 100% | 66% | 50% |
-| Kairos, D | Black | 11% | 100% | 65% | 50% |
+| Kairos, D | White | 40% | 99% | 66% | 48% |
+| Kairos, D | Black | 13% | 98% | 64% | 52% |
 | Run P, weaker side | White | 33% | 93% | 21% | 7% |
 | Run P, weaker side | Black | 8% | 75% | 17% | 6% |
 | Kairos, 50 positions (DK) | White | 30% | 89% | 40% | 47% |
 | Kairos against ftxi (DX) | White | 23% | 89% | 57% | 74% |
 | ftxi, F3 | White | 0% | | 39% | 50% |
 
-Table 27 also shows that even when the capture doesn't happen in the first three moves, the side without its d-Pawn still scores 66% and 65% at level D (54% and 56% at level B), and at level DD it scores 69% with either colour. That is well above the 47% to 53% that the same colour scores with nothing missing. Some of these games still see a time-travel capture on f7 or f2 later on. Counting such a capture at any turn raises the share from 42% to 59% for White and from 11% to 35% for Black at level D (winning 97% and 92% of them), and to 60% and 40% at level DD (winning 97% and 96%). The same capture also happens in about a fifth of the games with nothing missing, though, so not every late one is the attack I described above. In the remaining games that never make that capture, the side without its d-Pawn still scores 57% and 56% at level D (60% and 58% at DD), so the threat of the attack and the open Queen and Bishop lines add a substantial advantage on their own.
+Table 27 also shows that even when the capture doesn't happen in the first three moves, the side without its d-Pawn still scores 66% and 64% at level D (54% and 56% at level B), and at level DD it scores 69% with either colour. That is well above the 47% to 53% that the same colour scores with nothing missing. Some of these games still see a time-travel capture on f7 or f2 later on. Counting such a capture at any turn raises the share from 40% to 57% for White and from 13% to 35% for Black at level D (winning 96% and 92% of them), and to 60% and 40% at level DD (winning 97% and 96%). The same capture also happens in about a fifth of the games with nothing missing, though, so not every late one is the attack I described above. In the remaining games that never make that capture, the side without its d-Pawn still scores 57% and 56% at level D (60% and 58% at DD), so the threat of the attack and the open Queen and Bishop lines add a substantial advantage on their own.
 
 I searched six positions of level D just before the capture, with 20 million positions each. In three of them Kairos finds a forced mate, in 5, in 5 and in 1. In one more it scores White as clearly winning, in one as a little better, and one search didn't finish in the time I gave it. A forced mate found by the search doesn't depend on the evaluation, and an exact search of every defence, without any pruning, confirms the last two moves of the first one. In both mates in 5 the line is the capture, the King takes back, and the Queen gives check from d5. So in these positions the missing d-Pawn gives a win by force.
 
 ftxi never plays this attack, in none of its 12,000 games without the d-Pawn, and since the open lines also expose its own King, it loses more than it gains. I tested the rest with a plan written before five new runs of 10,000 games each and three of 2,500 with ten and a hundred times the search (Appendix B). Without Kairos's mobility terms, which value open lines the most and count the missing Pawn as a gain of about three Pawns in the first position, the d-Pawn still costs $-122$ Elo ($-135$ to $-108$), and $-175$ ($-204$ to $-147$) when that version searches ten times as much. With the mobility terms and the same larger search it costs $-165$ ($-194$ to $-136$), only 11 Elo less ($-39$ to $+18$), so the result doesn't come from what Kairos believes about open lines. One test of the plan, which compared games where only the side without the Pawn had the mobility terms with games where only its opponent had them, pointed by the plan's rule to the side with the Pawn. I set that reading aside after the games, because the attack was played and won equally often either way, and I explain why in Appendix B. Against ftxi, Kairos at only 50 positions per move still plays the attack in 23% of its White games and wins 89% of them. But in its other games ftxi attacks the King on e1 along the diagonal from a5, which the d-Pawn normally closes, and Kairos then loses a missing d-Pawn like a missing f-Pawn, $+109$ and $+101$ Elo. ftxi without its d-Pawn against Kairos has the normal sign as well ($+79$).
 
-So a missing d-Pawn opens lines for both sides. Whether it helps depends on whether the player finds the attack on f7, which needs a search that sees a combination through time, and on whether the opponent can punish the open King. Kairos finds the attack more often as it searches more, and the d-Pawn's cost goes from $-54$ Elo at 1,000 positions per move to $-120$ at 10,000, $-191$ at 100,000 and $-219$ ($-253$ to $-185$) at 1,000,000, where the side without it plays the attack in 43% of its White games and wins every one of them. At that level an engine timed out in 416 of the 2,500 games, fewer of them in the games without the d-Pawn, since the attack ends games early. Counting every one of them as a loss for the side without the d-Pawn still leaves $-145$ Elo. I can't show that perfect play agrees, since there is no stronger engine to check it, but the result belongs to the starting position and not to Kairos's evaluation.
+So a missing d-Pawn opens lines for both sides. Whether it helps depends on whether the player finds the attack on f7, which needs a search that sees a combination through time, and on whether the opponent can punish the open King. Kairos finds the attack more often as it searches more, and the d-Pawn's cost goes from $-54$ Elo at 1,000 positions per move to $-120$ at 10,000, $-183$ at 100,000 and $-219$ ($-253$ to $-185$) at 1,000,000, where the side without it plays the attack in 43% of its White games and wins every one of them. At that level an engine timed out in 416 of the 2,500 games, fewer of them in the games without the d-Pawn, since the attack ends games early. Counting every one of them as a loss for the side without the d-Pawn still leaves $-145$ Elo. I can't show that perfect play agrees, since there is no stronger engine to check it, but the result belongs to the starting position and not to Kairos's evaluation.
 
 What it does prove is that the Pawn can't be the unit. Depending on the file, its cost goes from $-120$ to $+84$ Elo, and a value that is divided by it can come out as almost anything.
 
@@ -1443,11 +1443,58 @@ One more result is exploratory. Without its timeline weight Kairos also creates 
 
 There are limits here too. With the network, 75% of the evaluation is untouched by the switches. Without it, a small correcting network still reads the number of timelines, so the first switch doesn't remove every timeline term. Averaging covers only the boards that can move, and all of these games are Kairos against itself at one strength.
 
+## 17.11 The same experiment in normal chess
+
+All of this could still come from my method. A side without its Rook starts with a random opening, plays against a copy of itself, and Rooks develop late in normal chess too. If Rooks look cheap whenever I measure like this, the result says nothing about 5D Chess. So I repeated three of the experiments in normal chess with the engine Stockfish (Stockfish Developers, 2026), again with a plan written before the games that count.
+
+- **N**, a piece missing from the start, with the same 22 cases and the control (46,000 games per level).
+- **NS**, a Rook against a Bishop or a Knight in one game, as in run S (34,000 games per level).
+- **NM**, a piece taken in the middle of the game, as in run M with one timeline, from 2,000 positions (23,390 games per level).
+
+The openings have four random moves, are close to even and leave the square of the piece alone, as before. The number of positions per move also varies by 15%. Each run was played at 100, 1,000 and 10,000 positions per move. Stockfish is so strong that at 10,000 a side that starts without a Rook, a Knight or a Bishop scores less than 0.1%, and near zero a few games decide the cost, so pieces can't be compared there. A small pilot had shown this, and the plan therefore made 100 positions the main level for N and NM. In NS both sides have the same number of pieces, so its main level is 10,000, the same as in run S.
+
+**Table 30.** The same experiments in 5D Chess (Kairos) and in normal chess (Stockfish), with 95% intervals. The first four columns are in Bishops, the last two in Elo. NS is the difference between a Rook and the other piece in one game.
+
+| | Rook, missing | Knight, missing | Rook, mid-game | Knight, mid-game | Rook minus Bishop, one game | Rook minus Knight, one game |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|
+| 5D Chess, 10,000 positions | 0.56 (0.51 to 0.62) | 0.94 (0.88 to 1.02) | 0.62 (0.55 to 0.68) | 0.94 (0.86 to 1.02) | −60 (−66 to −54) | −49 (−55 to −43) |
+| Normal chess, 100 positions | **1.17 (1.12 to 1.23)** | 0.90 (0.86 to 0.94) | **1.24 (1.15 to 1.33)** | 0.89 (0.83 to 0.96) | +64 (59 to 69) | +92 (86 to 97) |
+| Normal chess, 1,000 positions | 1.19 (1.13 to 1.24) | 0.87 (0.83 to 0.91) | 1.21 (1.12 to 1.30) | 0.86 (0.81 to 0.93) | +146 (140 to 151) | +209 (203 to 215) |
+| Normal chess, 10,000 positions | too close to 0% | too close to 0% | too close to 0% | too close to 0% | **+270 (263 to 276)** | +444 (435 to 453) |
+
+In normal chess the order is the usual one. A Rook costs more than a Bishop and more than a Knight, whether it's missing from the start, taken in the middle of the game or put against the other piece in one game. All six main tests pass, the weakest with $p < 10^{-8}$ after Holm's correction. In 5D Chess the same tests have the opposite sign. At 10,000 positions the runs with a missing piece say very little, as expected. The Rook costs 138 Elo more than the Bishop from the start (23 to 253) and 94 less in the middle of the game (300 less to 112 more).
+
+So random openings, an engine that plays itself and Rooks that develop late don't make a Rook cheap on their own.
+
+The clearest comparison is the last one, since both runs had 10,000 positions per move and the scores don't come near 0%. With the same number of pieces on both sides, a Rook is worth 60 Elo less than a Bishop in 5D Chess and 270 more in normal chess. It also doesn't depend on castling, because a Rook on the square of a Bishop, which leaves castling as it was, still gains 206 Elo.
+
+The sizes need some care. A Rook at 1.17 to 1.24 of a Bishop is close to the 1.14 of Kaufman's odds games, but far below the usual $\frac{5}{3}$, and the Queen gets only 1.46 to 1.84 instead of 3. These sides score between 0.2% and 8%, and I think that the log-odds squeeze the large pieces together there. So the method finds the order in normal chess and not the usual sizes, and a value in Bishops shouldn't be compared directly with the 1, 3, 3, 5, 9 of the books. At level B in 5D Chess the sides without a Rook, a Knight or a Bishop score between 24% and 42%, so the squeeze should be weaker there, but I can't rule it out.
+
+There is one more limit. The two games were played by two engines. Stockfish learned what pieces are worth in normal chess, and Kairos learned it in 5D Chess, so a part of the difference could belong to the engines. Two results speak against this being all of it, since Kairos with the values of normal chess still plays worse without a Bishop than without a Rook, and so does ftxi, which has no piece values (Section 17.7).
+
+## 17.12 Do the measured values make Kairos stronger?
+
+If my values describe the pieces well, an engine could use them. I took Kairos as in run X, without its networks and without any term about a single kind of piece, and gave one side a new list of piece values. The other side had 1, 3, 3, 5 and 9. In every list the Pawn is 1 and the Knight, the Bishop and the Rook add up to 11, so only the way they share the value changes. Each list played 4,000 games at 10,000 positions per move, and the two main tests, for the values from results and from moves on real boards, were fixed before.
+
+**Table 31.** Kairos with a list of piece values against Kairos with 1, 3, 3, 5 and 9, in Elo with 95% intervals.
+
+| Where the values come from | Knight | Bishop | Rook | Queen | Elo |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| **Results, a missing piece at level B** | 4.14 | 4.40 | 2.46 | 15.44 | **−1 (−11 to 10)** |
+| **Moves on real boards** | 4.87 | 4.06 | 2.07 | 10.88 | **+1 (−10 to 12)** |
+| Forum post | 4.23 | 4.23 | 2.54 | 12.69 | +24 (14 to 34) |
+| Kairos's own fitted values | 2.76 | 5.12 | 3.12 | 8.13 | +12 (2 to 23) |
+| Results, with the Queen at 9 | 4.14 | 4.40 | 2.46 | 9 | +15 (5 to 25) |
+
+Neither of my lists plays better than the values of normal chess. So the cost of a missing piece isn't a number that can simply be put into an engine. What a piece costs over a whole game and what an engine should think about it at every move are two different questions, and the other weights of Kairos were fitted together with its own values.
+
+The other three lists are exploratory. All of them gain a little, the most the one from a forum post. My values from results do better with a Queen at 9 than at 15.44, by about 16 Elo, so the expensive Queen may be what spoils them. All five lists put the Rook below the Bishop, so these games can't show that a cheap Rook is what helps, and a new run would have to confirm the gains.
+
 # 18. Geometry against reality
 
 I can finally put everything next to each other. To avoid the problem with the Pawn as a unit, I express everything in Bishops.
 
-**Table 30.** All of the values in this paper compared with a Bishop.
+**Table 32.** All of the values in this paper compared with a Bishop.
 
 | Where the number comes from | Knight | Rook | Queen |
 |:------------------------------|:--:|:--:|:--:|
@@ -1484,7 +1531,7 @@ I can finally put everything next to each other. To avoid the problem with the P
 
 Let me go through it from the bottom up.
 
-The Rook is the clearest case. In every method that uses the results of engine games it's worth clearly less than a Bishop (Table 30). On real boards it also has about half as many moves as a Bishop, 0.46 in human games and 0.51 in Kairos games. On empty boards of the same shapes it would have 1.12 times as many. So it's neither the geometry of the board nor the extra dimensions as such that make the Rook weak. It's the fact that everything stands in its way, and about 40% of that is the Rook itself, one turn earlier. The regression also gives the Rook 0.51 of a Bishop, the same as its moves in Kairos games. That exact match is certainly partly luck, because its interval goes from 0.30 to 0.72, but the two numbers come from completely different calculations. One never looks at who won, and the other never looks at a single move. This is only true for the average Rook though, and the moves can't explain why the h-Rook is worth so much more than the a-Rook.
+The Rook is the clearest case. In every method that uses the results of engine games it's worth clearly less than a Bishop (Table 32). On real boards it also has about half as many moves as a Bishop, 0.46 in human games and 0.51 in Kairos games. On empty boards of the same shapes it would have 1.12 times as many. So it's neither the geometry of the board nor the extra dimensions as such that make the Rook weak. It's the fact that everything stands in its way, and about 40% of that is the Rook itself, one turn earlier. The regression also gives the Rook 0.51 of a Bishop, the same as its moves in Kairos games. That exact match is certainly partly luck, because its interval goes from 0.30 to 0.72, but the two numbers come from completely different calculations. One never looks at who won, and the other never looks at a single move. This is only true for the average Rook though, and the moves can't explain why the h-Rook is worth so much more than the a-Rook.
 
 For the Queen, empty boards, real boards and the regression all agree that it's worth somewhere between 2.5 and 3 Bishops, and the same holds in normal chess. Starting without it costs between 2.3 and 4.3, depending on the level, and losing it in the middle of the game 2.8 to 3.4, so that part is less certain. The two engines have 1.6 to 1.7, which looks low compared with everything else in the table.
 
@@ -1492,7 +1539,7 @@ The Knight is the piece for which mobility works the worst. On real boards the K
 
 I could check this idea. I took the 6,000 positions of Section 17.8, from the middle of different Kairos games, where the player to move has a Rook, a Knight and a Bishop on the same board, and I counted how many of their moves lead to a check, and how many attack two pieces at once that aren't Pawns.
 
-**Table 31.** What one piece can do on average. "Safe" means that no piece on the new board attacks it there.
+**Table 33.** What one piece can do on average. "Safe" means that no piece on the new board attacks it there.
 
 | Timelines | Piece | Moves | Moves with check | Safe ones | Moves that attack two pieces | Safe ones |
 |:--|:--|:--:|:--:|:--:|:--:|:--:|
@@ -1526,21 +1573,21 @@ Over all methods that measure results in engine games with one timeline, the Roo
 
 ## 19.2 The strength of play
 
-**Table 32.** The same pieces at different strengths of play, in Bishops with 95% intervals, and the difference in Elo when one side has a Rook in place of a Bishop or a Knight (Section 17.4).
+**Table 34.** The same pieces at different strengths of play, in Bishops with 95% intervals, and the difference in Elo when one side has a Rook in place of a Bishop or a Knight (Section 17.4).
 
 | Engine and search per move | Rook | Knight | Queen | Rook minus Bishop, one game | Rook minus Knight, one game |
 |:--|:--:|:--:|:--:|:--:|:--:|
 | *Missing from the start* | | | | | |
 | Kairos, 1,000 positions (A) | 0.49 (0.40 to 0.59) | 0.95 (0.84 to 1.07) | 4.29 (3.88 to 4.77) | | |
 | Kairos, 10,000 positions (B) | 0.56 (0.51 to 0.62) | 0.94 (0.88 to 1.02) | 3.51 (3.26 to 3.79) | −60 (−66 to −54) | −49 (−55 to −43) |
-| Kairos, 100,000 positions (D) | 0.63 (0.54 to 0.73) | 0.96 (0.85 to 1.09) | 3.85 (3.22 to 4.54) | −91 (−97 to −85) | −62 (−68 to −56) |
+| Kairos, 100,000 positions (D) | 0.64 (0.60 to 0.69) | 0.93 (0.88 to 1.00) | 3.75 (3.44 to 4.08) | −91 (−97 to −85) | −62 (−68 to −56) |
 | ftxi, 1 second (F2) | 0.65 (0.49 to 0.84) | 0.50 (0.35 to 0.67) | 3.05 (2.61 to 3.62) | | |
 | ftxi, 1 second, faster copy (F3) | 0.74 (0.58 to 0.92) | 0.79 (0.63 to 0.98) | 2.97 (2.55 to 3.49) | −18 (−23 to −13) | +6 (1 to 11) |
 | *Taken in the middle of the game, one timeline* | | | | | |
 | Kairos, 10,000 positions (M) | 0.62 (0.55 to 0.68) | 0.94 (0.86 to 1.02) | 2.82 (2.58 to 3.09) | | |
 | Kairos, 100,000 positions (M2) | 0.64 (0.53 to 0.77) | 1.09 (0.94 to 1.28) | 2.81 (2.26 to 3.45) | | |
 
-With more search (Table 32) the Rook's share of a missing Bishop rises a little for both engines, while in a balanced game Kairos's Rook falls further behind (Section 17.4). In the middle of the game ten times more search changes the Rook by only 0.02 and moves the Knight from 0.94 to 1.09. The Knight stays close to one Bishop for Kairos at every level, and the Queen moves around without a clear direction. So no strength changes the order of the Rook and the Bishop, and none of Kairos's levels changes the order of the Rook and the Knight. The sizes change, though, by up to a third, so every number in this paper is a value at one strength of play.
+With more search (Table 34) the Rook's share of a missing Bishop rises for both engines, from 0.49 to 0.64 for Kairos, while in a balanced game Kairos's Rook falls further behind (Section 17.4). In the middle of the game ten times more search changes the Rook by only 0.02 and moves the Knight from 0.94 to 1.09. The Knight stays close to one Bishop for Kairos at every level, and the Queen moves around without a clear direction. So no strength changes the order of the Rook and the Bishop, and none of Kairos's levels changes the order of the Rook and the Knight. The sizes change, though, by up to a third, so every number in this paper is a value at one strength of play.
 
 ## 19.3 The number of timelines
 
@@ -1556,7 +1603,7 @@ The rest was chance. When I played M's and W's own positions again on the same n
 
 So the first step has one size once the positions are chosen by one rule. In the new positions of run Y a piece cost 155 Elo with one timeline, 80 with two and 44 with three or more. That is 0.51 of the first with two timelines (0.48 to 0.55) and 0.28 with three or more (0.26 to 0.31), where one over the number of timelines gives 0.5 and 0.29. The two pools of games agree with one timeline and with two (1 and 2 Elo apart), and with three or more the new games give a piece 9 Elo more (1 to 17). These shares are measured on average scores. With a starting advantage for every position they are 0.64 to 0.84 and 0.48 to 0.68 (Section 17.9), so the cost falls in every version, but its speed depends on the scale.
 
-**Table 33.** The Rook and the Knight in Bishops, taken from the last board of a timeline that their owner must move on, with 95% intervals.
+**Table 35.** The Rook and the Knight in Bishops, taken from the last board of a timeline that their owner must move on, with 95% intervals.
 
 | Timelines | Rook, run M | Rook, run W | Knight, run M | Knight, run W |
 |:--|:--:|:--:|:--:|:--:|
@@ -1564,7 +1611,7 @@ So the first step has one size once the positions are chosen by one rule. In the
 | 2 | 0.18 (0.01 to 0.33) | 0.46 (0.34 to 0.60) | 0.83 (0.66 to 1.03) | 0.96 (0.78 to 1.17) |
 | 3 or more | 0.46 (0.25 to 0.67) | 0.82 (0.52 to 1.31) | 1.05 (0.81 to 1.37) | 1.02 (0.63 to 1.64) |
 
-The order of the pieces held on the new games. With two or more timelines, the Rook costs 37 Elo less than the Bishop (23 to 50) and 34 less than the Knight (20 to 49). These were the two tests of run M that I had fixed to be repeated before the games, and both pass ($p = 3.1 \times 10^{-7}$ and $3.9 \times 10^{-6}$ after Holm's correction). With one timeline the two runs agree almost exactly (Table 33), and with more timelines run W gives the Rook more, though its intervals are wide. The Knight comes out close to one Bishop everywhere. In run Y, with one rule for every number of timelines, the Rook is 0.65 of a Bishop with one timeline (0.61 to 0.69), 0.53 with two (0.49 to 0.57) and 0.49 with three or more (0.42 to 0.58), and the Knight 0.89, 0.96 and 1.16.
+The order of the pieces held on the new games. With two or more timelines, the Rook costs 37 Elo less than the Bishop (23 to 50) and 34 less than the Knight (20 to 49). These were the two tests of run M that I had fixed to be repeated before the games, and both pass ($p = 3.1 \times 10^{-7}$ and $3.9 \times 10^{-6}$ after Holm's correction). With one timeline the two runs agree almost exactly (Table 35), and with more timelines run W gives the Rook more, though its intervals are wide. The Knight comes out close to one Bishop everywhere. In run Y, with one rule for every number of timelines, the Rook is 0.65 of a Bishop with one timeline (0.61 to 0.69), 0.53 with two (0.49 to 0.57) and 0.49 with three or more (0.42 to 0.58), and the Knight 0.89, 0.96 and 1.16.
 
 ## 19.4 The board it stands on
 
@@ -1582,7 +1629,7 @@ So a piece doesn't have one value even on a given turn. Its board can matter as 
 
 The third test asked whether a piece in the centre (the 16 squares from c3 to f6) is worth more than one on the rim (the 28 squares on the edge), on boards that must be moved on. Rooks are almost never in the centre, so I compared the two within each piece and number of timelines and weighted each comparison by the number of positions behind it. I fixed this weighting before the games, after testing the script on invented results had shown that equal weights let a handful of central Rooks decide the test. A piece in the centre costs 53 Elo more than one on the rim (38 to 67, $p = 3.7 \times 10^{-12}$ after the correction), so the centre matters in 5D Chess as it does in normal chess. The Knight and the Bishop also cost more in the centre than on the rim, for every number of timelines, when each position has its own starting advantage as in Section 17.9.
 
-**Table 34.** Run W, the cost in Elo of a piece taken from a board that must be moved on, by its square, with 95% intervals, each followed by the number of positions.
+**Table 36.** Run W, the cost in Elo of a piece taken from a board that must be moved on, by its square, with 95% intervals, each followed by the number of positions.
 
 | Timelines | Piece | Centre | Between | Rim |
 |:--|:--|:--:|:--:|:--:|
@@ -1596,7 +1643,7 @@ The third test asked whether a piece in the centre (the 16 squares from c3 to f6
 | | Knight | 32 (11 to 54), 813 | 101 (60 to 142), 302 | 34 (10 to 57), 511 |
 | | Bishop | 89 (51 to 127), 351 | 67 (39 to 94), 466 | 22 (5 to 40), 1,110 |
 
-Table 34 also shows where the pieces stand. With one timeline, 97% of the Rooks are on the rim, while most Knights are in the centre. This is the Rook's problem from Section 14 seen from another side, as a Rook that stands where it started has nothing to do. The Knight and the Bishop gain about the same from the centre with one timeline, and the Bishop gains the most with more. The one odd row is the Knight with three or more timelines, which costs the least in the centre. I have no reason to expect this, and with nine rows some of them will be odd by chance.
+Table 36 also shows where the pieces stand. With one timeline, 97% of the Rooks are on the rim, while most Knights are in the centre. This is the Rook's problem from Section 14 seen from another side, as a Rook that stands where it started has nothing to do. The Knight and the Bishop gain about the same from the centre with one timeline, and the Bishop gains the most with more. The one odd row is the Knight with three or more timelines, which costs the least in the centre. I have no reason to expect this, and with nine rows some of them will be odd by chance.
 
 A piece in the opponent's half of the board also costs 53 Elo more than one in its own half (34 to 71), compared in the same way. This was exploratory, and it overlaps with the centre, since a piece that has left its own half has usually left the rim too.
 
@@ -1608,7 +1655,7 @@ With one timeline, the cost of a piece hardly depends on how far the game is. In
 
 The answer to the question of the title has several parts.
 
-The most certain one is the order. A Rook is worth less than a Bishop in every method that uses real boards and enough games to tell, at every strength, with every number of timelines and on the new games, and it's worth less than a Knight in every method with Kairos. If one number is needed for each piece, it's the one in Section 19.1. For the Rook and the Knight it also fits the middle of the game with one timeline, where runs M and W give similar values (Table 33).
+The most certain one is the order. A Rook is worth less than a Bishop in every method that uses real boards and enough games to tell, at every strength, with every number of timelines and on the new games, and it's worth less than a Knight in every method with Kairos. If one number is needed for each piece, it's the one in Section 19.1. For the Rook and the Knight it also fits the middle of the game with one timeline, where runs M and W give similar values (Table 35).
 
 The sizes depend on four things. They depend on the strength of play, by up to a third (Section 19.2). They fall with the number of timelines, to a half with two and to 0.28 with three or more on the scale of average scores, and more slowly when each position has its own starting advantage (Section 19.3). They depend on the board, as a piece on a board that must be moved on is worth about twice as much as one on a board that may be (Section 19.4). And they depend on the square, as a piece in the centre costs 53 Elo more than one on the rim (Section 19.5).
 
@@ -1624,9 +1671,9 @@ The second is that the values in Section 16 describe games and don't prove anyth
 
 The third is that I chose to focus on one timeline partly after I had seen the results, as I wrote in Section 16.2. I have since repeated that fit once on games it had never seen, with the tests fixed in advance, and the order of the pieces held, though the sizes moved. The main tests of every run in Section 17 and of runs W, Y and Z in Section 19 were fixed before the games were played, so they don't have this problem, but everything else in that section is exploratory. That includes the check by the stage of the game in Section 17.9 and the counts of moves in Section 17.8, which I did after I had seen the results.
 
-The fourth is that I have no normal-chess control. No game of normal chess was played the same way, with random openings, the same search budgets and the same analysis, so the comparison with normal chess rests on convention and on Kaufman's odds games, which had other engines, opponents and openings. Rooks develop late in normal chess too, so a Rook that is missing from the first move might also look cheap there. The games show that the Rook is cheap in this setup, and not how much of that comes from 5D Chess.
+The fourth is that my comparison with normal chess uses two engines. The same experiments in normal chess give the usual order of the pieces (Section 17.11), so the method alone doesn't make the Rook cheap. But they were played by Stockfish and not by Kairos, at other scores and mostly with fewer positions per move, so I can say that the sign is different and not exactly how much of the size comes from 5D Chess.
 
-The games with a missing piece have their own limits. The piece is missing from the first move, so it's the value for the whole game and not for the moment when a piece is usually lost. The openings are random and not what a good player would choose. Elo points also don't add up perfectly, so "0.56 of a Bishop" compares two costs, and it doesn't mean that two Rooks can be given for one Bishop. At the slowest level, 189 of the 11,500 games (1.6%) had to be left out because the engine stopped answering. If I count all of them against my result, the Rook still costs 56 Elo less than the Bishop and 47 less than the Knight. In run S2, 515 of the 34,000 games (1.5%) were left out because an engine didn't answer in time, most of them with a Rook on g1. Counting each of them as a loss for the side that timed out, or as a draw, changes the main tests and the comparison with run S by 2.3 Elo or less, and all of them still pass. The engines also get a fixed number of positions per move, so a side with fewer pieces, which has fewer moves, might look deeper. The games record the depth of every search. At level B over the first ten moves of each side, the side without a Rook, Knight, Bishop or Queen searched 0.06 to 0.11 plies *less* deep than its opponent. Over the whole game, the depth is practically equal for a missing Rook, Knight or Bishop ($+0.01$ to $+0.02$ plies per game), while a side without its Queen searches $0.16$ to $0.19$ plies *deeper* than its opponent. So fixed search budgets don't favour the Rook, Knight or Bishop against each other, though they slightly soften the Queen's cost over the full game.
+The games with a missing piece have their own limits. The piece is missing from the first move, so it's the value for the whole game and not for the moment when a piece is usually lost. The openings are random and not what a good player would choose. Elo points also don't add up perfectly, so "0.56 of a Bishop" compares two costs, and it doesn't mean that two Rooks can be given for one Bishop. At the slowest level, 819 of the 46,000 games (1.8%) had to be left out because the engine stopped answering. If I count all of them against my result, the Rook still costs 54 Elo less than the Bishop and 33 less than the Knight, and its value rises to 0.73 of a Bishop. In run S2, 515 of the 34,000 games (1.5%) were left out because an engine didn't answer in time, most of them with a Rook on g1. Counting each of them as a loss for the side that timed out, or as a draw, changes the main tests and the comparison with run S by 2.3 Elo or less, and all of them still pass. The engines also get a fixed number of positions per move, so a side with fewer pieces, which has fewer moves, might look deeper. The games record the depth of every search. At level B over the first ten moves of each side, the side without a Rook, Knight, Bishop or Queen searched 0.06 to 0.11 plies *less* deep than its opponent. Over the whole game, the depth is practically equal for a missing Rook, Knight or Bishop ($+0.01$ to $+0.02$ plies per game), while a side without its Queen searches $0.16$ to $0.19$ plies *deeper* than its opponent. So fixed search budgets don't favour the Rook, Knight or Bishop against each other, though they slightly soften the Queen's cost over the full game.
 
 The positions in the middle of the game come from Kairos's own games, and in runs M and M2 the piece was always taken from a board that its owner must move on. Run W took pieces from the other boards too, but at one strength only, and a board or a square isn't given to a piece at random (Section 19.7). Run Y, which settled the size of the first step, also used one strength. At M2, 1.1% of the games ended in an error of the engine and were left out.
 
@@ -1648,7 +1695,7 @@ Section 16.6 now uses only the past, but it still can't tell a timeline that is 
 
 ## 21.2 Rook against Bishop at higher strength
 
-With ten times more search, Kairos's ratio of missing pieces moved the Rook towards the Bishop, but in a balanced game its gap to the Bishop grew, even in Bishops (Section 17.4). The ratio at level D rests on only 11,500 games, so the first step is to play the rest of level D's 46,000 games. If the two still disagree, they measure different things. A piece missing from the first move changes the whole game, while a piece on a different square may matter most in the opening, where a shut-in Rook is worst.
+With ten times more search, Kairos's ratio of missing pieces moves the Rook towards the Bishop, from 0.56 to 0.64, but in a balanced game its gap to the Bishop grows, even in Bishops (Section 17.4). Now that all 46,000 games of level D are played, chance is no longer a good explanation for either. The two probably measure different things. A piece missing from the first move changes the whole game, while a piece on a different square may matter most in the opening, where a shut-in Rook is worst. To separate them, a Rook and a Bishop should be exchanged in the middle of real games, where neither starts shut in, at both strengths.
 
 ## 21.3 The d-Pawn with perfect play
 
@@ -1664,11 +1711,11 @@ Run W answered the coarse version of the fifth question from the introduction, w
 
 ## 21.6 Does it make an engine stronger?
 
-The last test is practical. Kairos can be given different piece values, and then the versions play against each other. I'd compare the normal chess values, the forum values, the engine's own, the ones from mobility on real boards and the ones from results. If the last two don't play better than 1, 3, 3, 5 and 9, then something in this paper is wrong, or at least not useful.
+Section 17.12 gave a first answer. Kairos doesn't play better with the values from this paper than with 1, 3, 3, 5 and 9. That test changed only the piece values and left the other weights as they were, and it used an engine without its networks. A fair test would fit all the other weights again around each list. The forum values, which gained 24 Elo, should also be played again on new openings, since I only looked at them on the side.
 
-## 21.7 The same experiment in normal chess
+## 21.7 One engine for both games
 
-This is the most useful next step for the main result. The same pieces can be removed in normal chess, with four random moves at the start, a normal engine such as Stockfish at the same search budgets, and the same analysis. If the Rook costs well over a Bishop there, its low value belongs to 5D Chess. If it's cheap there too, part of the result comes from the way I measure.
+Section 17.11 compares Kairos in 5D Chess with Stockfish in normal chess. A cleaner comparison would use one engine for both games, for example one that plays random games to the end like ftxi, so that it brings no opinion about the pieces to either of them. It would also need scores of the same size in both games, because a cost near 0% or 100% can't be compared with one near 40%.
 
 # 22. Conclusion
 
@@ -1678,7 +1725,7 @@ For empty boards the geometry is solved, in the sense that I can write down the 
 
 In real games the Rook stands still 95% of the time, and it has fewer than three moves on human boards. Its own past takes about 40% of what it loses, and other pieces take the rest. The results of engine games agree with this. The Rook is worth much less than a Bishop there, and with one timeline it recovers only slowly later in the game. On one timeline, though, the geometry of time can't be the whole reason, since even a Rook that stood still has more moves than a Knight there. In the middle game, at 10,000 positions per move, its cost follows its moves on its own board, while its moves to other boards add nothing, with one timeline or with several. Most Rooks can't move to another board at all, though, and with ten times the search such moves may start to count once the game has branched. So on one timeline the Rook is cheap mainly because it's still shut in, and in the few games that stay on one timeline past the 40th action it may even catch up. Once the game has branched, self-blocking and the crowded past keep the Rook off the other boards, and it stays the cheapest piece.
 
-The games without a piece say the same, and they are the strongest evidence that I have, because nobody chose to lose anything. A missing Rook costs 0.56 of a missing Bishop for Kairos, and between 0.65 and 0.77 when Kairos is told that all pieces are equal or that the Rook is the better one, or when a second engine without any piece values plays. Taken away in the middle of real games, the Rook is again the cheapest piece. And in a game where both sides have the same number of pieces, a Rook is worth 60 Elo less than a Bishop and 49 less than a Knight for Kairos, and 91 and 62 when it searches ten times more. ftxi puts the Rook below the Bishop in such games too, but 6 Elo above the Knight, so being below the Knight holds only for Kairos. The values aren't constants either. They change with the strength of play, and for the Rook against the Bishop the two kinds of games don't even agree on the direction. The question was also a bit too simple in another way. For Kairos the Rook next to the King costs more than twice as much as the other one, and a Pawn can be worth half a Bishop or less than nothing, depending on its file. The gap next to the King belongs mostly to Kairos, while a Pawn worth less than nothing comes largely from an attack through time on f7 that the missing d-Pawn opens, together with the open lines behind it.
+The games without a piece say the same, and they are the strongest evidence that I have, because nobody chose to lose anything. They also don't make a Rook cheap by themselves. In normal chess the same experiments give the usual order, and in a game with equal numbers of pieces a Rook is worth 270 Elo more than a Bishop there and 60 less in 5D Chess. A missing Rook costs 0.56 of a missing Bishop for Kairos, and between 0.65 and 0.77 when Kairos is told that all pieces are equal or that the Rook is the better one, or when a second engine without any piece values plays. Taken away in the middle of real games, the Rook is again the cheapest piece. And in a game where both sides have the same number of pieces, a Rook is worth 60 Elo less than a Bishop and 49 less than a Knight for Kairos, and 91 and 62 when it searches ten times more. ftxi puts the Rook below the Bishop in such games too, but 6 Elo above the Knight, so being below the Knight holds only for Kairos. The values aren't constants either. They change with the strength of play, and for the Rook against the Bishop the two kinds of games don't even agree on the direction. The question was also a bit too simple in another way. For Kairos the Rook next to the King costs more than twice as much as the other one, and a Pawn can be worth half a Bishop or less than nothing, depending on its file. The gap next to the King belongs mostly to Kairos, while a Pawn worth less than nothing comes largely from an attack through time on f7 that the missing d-Pawn opens, together with the open lines behind it.
 
 With several timelines, the results stopped giving sensible values, and I think that this is the more important lesson. A player who is winning gives up pieces, and a player who is losing runs into the past and leaves timelines behind. If we only look at who won, a sacrificed Queen looks useless and a timeline advantage looks priceless, and at least a large part of both is an echo of an attack that was already decided. Both engines fitted their values to the results of their own games, so this could be one reason why they disagree.
 
@@ -1686,7 +1733,7 @@ Taking pieces away in the middle of the game separates the echo from the real ef
 
 The last experiment asked where a piece is worth most. On games that no experiment had used, a piece costs about twice as much on a board where its owner must move as on one where they only may, and a piece in the centre costs more than one on the rim, as in normal chess. So the value of a piece depends on its board and its square as well as on its kind and the number of timelines, and the Rook stayed below the Bishop and the Knight there too.
 
-What is needed now is the same experiment in normal chess, a value for a timeline, from starting positions in which one side already has an extra one, a closer look at why the Rook falls further behind the Bishop in a balanced game when the engine searches more, and an engine whose weights are fitted with material averaged, to test Fractal's way of counting properly.
+What is needed now is a value for a timeline, from starting positions in which one side already has an extra one, a closer look at why the Rook falls further behind the Bishop in a balanced game when the engine searches more, and an engine whose weights are fitted with material averaged, to test Fractal's way of counting properly.
 
 # Acknowledgements
 
@@ -1730,6 +1777,7 @@ The code, the plans, the reports and the engine games are at https://github.com/
 - Silicon-Spider (2026). *Fractal* [Computer software], commit fa46067. https://github.com/Silicon-Spider/Fractal
 - Sissala, J. [FirePlank] (2026a). *Kairos (5d-chess-engine)* [Computer software], commit dc02a64. https://github.com/FirePlank/5d-chess-engine
 - Sissala, J. [FirePlank] (2026b). *Kairos 5D Chess games* [Data set], by FirePlank (https://github.com/FirePlank/5d-chess-engine). https://huggingface.co/datasets/PlankfullFire/kairos-5d-chess-games. Licence CC BY 4.0.
+- Stockfish Developers (2026). *Stockfish 18* and *Stockfish 19* [Computer software]. https://github.com/official-stockfish/Stockfish
 - Stockfish Developers (2018). *Pawn and piece values tuned at LTC* (commit cd732c08) [Computer software]. https://github.com/official-stockfish/Stockfish/commit/cd732c080b256b5cef64ad0ca2077c413788795f
 - Strah Hren, V. M. (2026). *Chess engine implementation for the chess variant 5D Chess with Multiverse Time Travel* [Bachelor's thesis, University of Ljubljana]. http://hdl.handle.net/20.500.12556/RUL-187598
 - SuZero-5DChess (n.d.). *5dc_database* [Data set], commit 8606f67. https://github.com/SuZero-5DChess/5dc_database
@@ -1770,7 +1818,9 @@ The code, the plans, the reports and the engine games are at https://github.com/
 
 **Statistics.** Intervals for the values with one timeline were calculated a second time by drawing random samples, 2,000 resamples of games for the human data and 300 resamples of openings for the strongest Kairos versions (smaller because each Kairos fit runs over hundreds of thousands of positions). The human intervals came out nearly the same. For Kairos this gave 1.6 to 3.3 for the Knight and 0.9 to 2.6 for the Rook, compared with 1.6 to 3.3 and 0.8 to 2.7 from Fieller's method (strongest versions). The Rook was below the Knight in 95% of those samples and below the Bishop in all of them.
 
-**Missing pieces.** All 23,000 openings were checked with the rules of Kairos, so that they are legal without the piece and no King is in check. The plan with the two main tests was written before the games, and its fingerprint (SHA-256) is stored on GitHub together with the first run. While I was working, the engine got 15 new updates, but the programs built before and after them were identical. The edited positions behind Tables 29 and 31 were compared with the originals, and in 327,490 changed boards exactly one piece was missing every time, and always the right one. The plan for runs M, E, X and K was one file written before any of their games, and the plans for ftxi (F2 and F3) were written before any of their scores were seen. For F3, the job on GitHub compared the faster copy of ftxi with the original on 101 fixed positions before any game, and every move, score and count of random games was the same. Note that `scripts/odds_more.py` (used for the later runs) omits the small finite-cluster factor $\sqrt{K / (K - 1)}$ present in `scripts/odds_main.py`, which changes standard errors by less than 0.1% on the main cells and by about 2% only in the smallest exploratory cells of Table 34 (such as the 27 central Rooks).
+**Missing pieces.** All 23,000 openings were checked with the rules of Kairos, so that they are legal without the piece and no King is in check. The plan with the two main tests was written before the games, and its fingerprint (SHA-256) is stored on GitHub together with the first run. While I was working, the engine got 15 new updates, but the programs built before and after them were identical. The edited positions behind Tables 29 and 33 were compared with the originals, and in 327,490 changed boards exactly one piece was missing every time, and always the right one. The plan for runs M, E, X and K was one file written before any of their games, and the plans for ftxi (F2 and F3) were written before any of their scores were seen. For F3, the job on GitHub compared the faster copy of ftxi with the original on 101 fixed positions before any game, and every move, score and count of random games was the same. Note that `scripts/odds_more.py` (used for the later runs) omits the small finite-cluster factor $\sqrt{K / (K - 1)}$ present in `scripts/odds_main.py`, which changes standard errors by less than 0.1% on the main cells and by about 2% only in the smallest exploratory cells of Table 36 (such as the 27 central Rooks).
+
+**The second part of level D.** The plan (`data/odds_main/PROTOCOL_D2.md`) was written after the first 11,500 games were known and before the other 34,500, and its fingerprint is in the commit message. The new games used the engine source, network and book of the first part and only openings that it hadn't reached. On their own they repeat both main tests, the Rook 75 Elo below the Bishop (61 to 90) and 60 below the Knight (45 to 74), with the Rook at 0.65 of a Bishop (0.59 to 0.70).
 
 **Two rules.** The rules of Sections 2 and 11.1 were checked on the moves that Kairos lists. The 5,651 positions come from 150 random games of 40 actions that prefer moves through time, and for every Rook, Queen, King, Bishop and Knight that can move, a script compares the listed moves with the two rules. There was no exception (`data/rules_check/j7_j8.txt`). I then played the same 150 games in two programs that implement the rules independently and compared their complete lists of moves with Kairos's, 987,461 moves in all (`data/rules_check/outside_programs.md`). 5d-chess-js lists exactly the same moves in all 5,651 positions. 5dcol differs in 23 positions by 24 moves, none of them to another board. Fourteen are castlings on boards where one side has two Kings, because 5dcol keeps one right to castle per side and board instead of a mark on each piece, and ten are captures en passant after a Pawn had moved only one square, which 5dcol allows by mistake. So all three programs agree on both rules. Last, I replayed the human games of Section 13.1 (`scripts/human_j7_j8.py`, `data/rules_check/human_games_j7.md`). In 3,957 games that the replayer could start (3,910 replayed in full and 47 that stopped partway when it couldn't apply a move), none of the 6,889 moves of a Rook, Bishop, Queen or Princess to another board passes another piece, its own earlier copy or a missing board. Before each move I also counted the chances. A straight move back in time that the rule allows came up 27,910 times and was played 764 times (2.7%). A move that would pass the piece's own earlier copy came up 40,813 times and was never played, where the same rate would give about 1,100. This also holds in the personal archive of Section 13.1 on its own (26,855 chances, none taken), which reached me without being filtered by any engine.
 
@@ -1802,6 +1852,10 @@ The fitted spread $\sigma$ grows from 0.83 with one timeline to 1.77 and 2.99. O
 
 **Engine tests.** The plan (`data/engine_tests/PROTOCOL.md`) was written before the counted games, and its fingerprint is in the commit messages of the four runs. The two switches are read from the environment, and when they aren't set the code takes the same path as before. A wrong value stops the engine, so a typing error can't pass silently. On a position with several timelines, a search of depth 1 changed as expected with each switch. Before the plan I played 46 test games on my own computer to test the switches and the scripts, and I saw their scores. None of them count. Of the 16,000 games, 15 were left out because an engine didn't answer in time. In those test games the stronger engine searched to a depth of 8.5 on average and the weaker one to 5.7.
 
+**Normal chess.** The plan for runs N, NS and NM (`data/normal_chess/PROTOCOL.md`) was written before any game that counts, and its fingerprint is in the commit messages on GitHub. A pilot of 2,164 games on my own computer, whose results I looked at, was used only to choose the levels. The analysis is the code of the 5D Chess runs with the starting positions of normal chess. Stockfish 19 refuses positions with more pieces than promotions allow, such as three Bishops next to eight Pawns, so it stopped in every game of NS with a changed piece. I hadn't tested this before. NS was therefore played with Stockfish 18, which has no such rule, and the change was written down and its fingerprint pushed before those games (`data/normal_chess/PROTOCOL_NS18.md`). By then I knew the results of N and NM. N and NM use Stockfish 19. The runs have no engine errors apart from these. With nothing missing, White scores 48% to 52% at every level. A game ends as a draw after 400 half-moves, which happened in 0.1% of the games or fewer.
+
+**Piece values in play.** The plan (`data/engine_tests/PROTOCOL_V.md`) was written before the games, and its fingerprint is in the commit messages of the five runs. The switch for the piece values accepts any list, and with 1, 3, 3, 5 and 9 it gave exactly the same searches as run X's engine on 12 positions. Of the 20,000 games, 13 were left out because an engine didn't answer in time.
+
 # Appendix C. How to repeat this
 
 All of the numbers come from scripts in the project folder, and they run in this order.
@@ -1821,5 +1875,6 @@ All of the numbers come from scripts in the project folder, and they run in this
 13. `scripts/engine_tests.py` builds the openings of Section 17.10, prints its results and counts the timelines by replaying the games, from the games in `data/engine_tests`, where the patch for Kairos is as well.
 14. `scripts/piece_values.py` builds the positions of run W (with the builder `data/piece_values/odds_where.rs`, also on the branch `odds`) and prints its tests and its secondary and exploratory numbers, from the games in `data/piece_values`. `scripts/piece_value_table.py` collects the values of every method from their reports for Section 19, and `scripts/generate_piece_value_figures.py` draws Figures 14 and 15.
 15. `scripts/why_runs.py` builds the books of run Y (with the builder `data/why/odds_why.rs`, also on the branch `odds`), prints its tests with `report` and the exploratory comparison on the same night with `explore`, from the games in `data/why`, and the tests of run Z with `replay`, from the games in `data/why/Z`. `scripts/starting_advantage.py` prints the check of Section 17.9 and the comparison of boards within the same positions (Section 19.4), saved in `data/why/report_starting_advantage.txt`, and has to run before Figure 14 is drawn.
-16. `tests/test_analytics.py` checks the formulas of Sections 4 to 12.
-17. `lean/` holds the Lean 4 proofs of the same formulas, and `cd lean && nix-shell -p lean4 --run "lake build"` checks all of them in under a minute.
+16. `scripts/normal_chess.py` builds the openings and positions of runs N, NS and NM, plays the games with Stockfish and prints the numbers of Section 17.11, from the games in `data/normal_chess`. `scripts/engine_tests.py report` prints Section 17.12 from runs VR, VM, VF, VK and VQ in `data/engine_tests`, and `scripts/level_ratio.py` compares the Rook at levels B and D (Section 17.4).
+17. `tests/test_analytics.py` checks the formulas of Sections 4 to 12.
+18. `lean/` holds the Lean 4 proofs of the same formulas, and `cd lean && nix-shell -p lean4 --run "lake build"` checks all of them in under a minute.

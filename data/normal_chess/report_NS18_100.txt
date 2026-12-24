@@ -1,0 +1,36 @@
+34000 games, endings {'fifty moves': 2549, 'checkmate': 29963, 'repetition': 850, 'insufficient_material': 560, 'stalemate': 39, 'length': 39}
+
+nothing swapped: White scores 0.482 in 2000
+
+Gain of the side with the swapped piece (positive = the new piece is worth more there)
+  B on a1:   -70.9 Elo [-81, -61]   as White 0.407 in 2000   as Black 0.392 in 2000
+  B on h1:   -92.1 Elo [-103, -81]   as White 0.381 in 2000   as Black 0.360 in 2000
+  R on c1:   +46.6 Elo [37, 57]   as White 0.561 in 2000   as Black 0.572 in 2000
+  R on f1:   +47.8 Elo [38, 58]   as White 0.563 in 2000   as Black 0.573 in 2000
+  N on a1:  -113.9 Elo [-125, -103]   as White 0.349 in 2000   as Black 0.334 in 2000
+  N on h1:  -120.8 Elo [-131, -110]   as White 0.332 in 2000   as Black 0.334 in 2000
+  R on b1:   +72.5 Elo [62, 83]   as White 0.604 in 2000   as Black 0.602 in 2000
+  R on g1:   +59.2 Elo [49, 70]   as White 0.572 in 2000   as Black 0.597 in 2000
+
+Main tests (Holm over the two)
+  Rook minus Bishop:   +64.3 Elo [59, 69], p 1.8e-137, Holm 1.8e-137
+  Rook minus Knight:   +91.6 Elo [86, 97], p 6e-266, Holm 1.2e-265
+
+Exploratory: each direction and each colour on its own
+  Rook minus Bishop, the minor piece on the Rook's square:   +81.5 Elo [74, 89]
+  Rook minus Bishop, the Rook on the minor piece's square (castling as normal):   +47.2 Elo [40, 54]
+  Rook minus Bishop, as White:   +59.0 Elo [52, 66]
+  Rook minus Bishop, as Black:   +69.7 Elo [63, 77]
+  Rook minus Knight, the minor piece on the Rook's square:  +117.4 Elo [110, 125]
+  Rook minus Knight, the Rook on the minor piece's square (castling as normal):   +65.8 Elo [59, 73]
+  Rook minus Knight, as White:   +88.4 Elo [81, 96]
+  Rook minus Knight, as Black:   +94.8 Elo [87, 102]
+B on h1    4000 games, 12.1% drawn, 128 plies, depth 3.4
+B on a1    4000 games, 11.9% drawn, 124 plies, depth 3.4
+none       2000 games, 12.3% drawn, 128 plies, depth 3.4
+R on g1    4000 games, 12.1% drawn, 119 plies, depth 3.4
+R on b1    4000 games, 11.6% drawn, 121 plies, depth 3.4
+N on h1    4000 games, 10.8% drawn, 123 plies, depth 3.5
+N on a1    4000 games, 11.6% drawn, 125 plies, depth 3.5
+R on f1    4000 games, 12.6% drawn, 127 plies, depth 3.4
+R on c1    4000 games, 12.0% drawn, 125 plies, depth 3.4

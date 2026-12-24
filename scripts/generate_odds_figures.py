@@ -22,7 +22,7 @@ def costs(level):
 
 def fig_missing_piece():
     fig, ax = plt.subplots(figsize=(6.5, 3.9))
-    for level, color, dy, label in (("B", BLUE, -.16, "10,000 per move"), ("D", ORANGE, .16, "100,000 per move")):
+    for level, color, dy, label in (("B", BLUE, -.16, "10,000 per move"), ("D_D2", ORANGE, .16, "100,000 per move")):
         c = costs(level)
         for i, p in enumerate(NAMES):
             e, lo, hi = c[p]

@@ -55,8 +55,8 @@ def table():
     old, new = regression()
     rows.append(("Regression on finished games, one timeline", "Kairos games used for Table 14", old, "regression_results.json allTZ_L1"))
     rows.append(("Regression on finished games, one timeline", "Kairos games not used before", new, "holdout/report.txt"))
-    for lvl, what in (("A", "1,000 positions"), ("B", "10,000 positions (main)"), ("C", "10,000, no network"), ("D", "100,000 positions")):
-        rows.append(("Missing from the start", f"Kairos {lvl}, {what}", average(D / f"odds_main/report_{lvl}.txt"), f"odds_main/report_{lvl}.txt"))
+    for lvl, what in (("A", "1,000 positions"), ("B", "10,000 positions (main)"), ("C", "10,000, no network"), ("D_D2", "100,000 positions")):
+        rows.append(("Missing from the start", f"Kairos {lvl[0]}, {what}", average(D / f"odds_main/report_{lvl}.txt"), f"odds_main/report_{lvl}.txt"))
     for run, what in (("E", "equal piece values"), ("X", "values of normal chess")):
         rows.append(("Missing from the start", f"Kairos {run}, {what}", average(D / f"odds_more/report_{run}.txt"), f"odds_more/report_{run}.txt"))
     for f, what in (("F2_F2b", "ftxi F2, 1 s (main)"), ("F3", "ftxi F3, 1 s, faster copy")):

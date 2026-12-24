@@ -1,0 +1,8 @@
+NEW is Kairos with the switch, BASE is Kairos as it is; Elo of NEW against BASE, clustered by opening.
+VR: 3998 games, 2000 openings, NEW 1992 wins 4 draws 2002 losses, score 0.4987 (0.0078), Elo -0.9 [-11.4, +9.7], p 0.87, Holm p 1, left out {'protocol: BASE timed out waiting for bestmove': 2}
+VM: 3998 games, 2000 openings, NEW 2004 wins 2 draws 1992 losses, score 0.5015 (0.0077), Elo +1.0 [-9.5, +11.6], p 0.85, Holm p 1, left out {'protocol: BASE timed out waiting for bestmove': 1, 'protocol: NEW timed out waiting for bestmove': 1}
+exploratory
+NEW is Kairos with the switch, BASE is Kairos as it is; Elo of NEW against BASE, clustered by opening.
+VF: 3997 games, 2000 openings, NEW 2133 wins 5 draws 1859 losses, score 0.5343 (0.0076), Elo +23.9 [+13.5, +34.3], p 6.4e-06, Holm p 1.9e-05, left out {'protocol: BASE timed out waiting for bestmove': 3}
+VK: 3997 games, 2000 openings, NEW 2066 wins 5 draws 1926 losses, score 0.5175 (0.0076), Elo +12.2 [+1.8, +22.6], p 0.022, Holm p 0.022, left out {'protocol: NEW timed out waiting for bestmove': 3}
+VQ: 3997 games, 2000 openings, NEW 2083 wins 3 draws 1911 losses, score 0.5215 (0.0076), Elo +15.0 [+4.6, +25.4], p 0.0048, Holm p 0.0095, left out {'protocol: BASE timed out waiting for bestmove': 2, 'protocol: NEW timed out waiting for bestmove': 1}

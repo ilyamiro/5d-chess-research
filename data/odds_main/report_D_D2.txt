@@ -1,0 +1,35 @@
+46000 games, 276 repeated, endings {'checkmate': 45003, 'protocol': 819, 'exiled kings': 141, 'action limit': 37}
+nothing missing: White scores 0.483 in 1972 games
+Ra  games  3920 openings 997+997  without it: White 0.405 Black 0.422  cost   60.8 Elo [50, 72]
+Rh  games  3911 openings 993+998  without it: White 0.227 Black 0.225  cost  214.1 Elo [201, 227]
+Nb  games  3953 openings 998+999  without it: White 0.313 Black 0.342  cost  125.2 Elo [113, 137]
+Ng  games  3819 openings 994+983  without it: White 0.175 Black 0.166  cost  275.0 Elo [260, 290]
+Bc  games  3904 openings 999+999  without it: White 0.266 Black 0.290  cost  166.2 Elo [154, 179]
+Bf  games  3914 openings 998+998  without it: White 0.170 Black 0.193  cost  261.9 Elo [248, 276]
+Q   games  3926 openings 999+999  without it: White 0.011 Black 0.009  cost  802.5 Elo [744, 861]
+Pa  games  3985 openings 1000+999  without it: White 0.597 Black 0.600  cost  -69.6 Elo [-80, -59]
+Pd  games  3971 openings 999+1000  without it: White 0.792 Black 0.683  cost -182.8 Elo [-197, -169]
+Pf  games  3931 openings 996+997  without it: White 0.365 Black 0.353  cost  100.8 Elo [89, 112]
+Ph  games  3975 openings 1000+1000  without it: White 0.522 Black 0.514  cost  -12.5 Elo [-23, -2]
+Rook   average  137.4 Elo [129, 146] = 0.64 Bishops [0.60, 0.69]
+Bishop average  214.0 Elo [204, 224]
+Knight average  200.1 Elo [190, 210] = 0.93 Bishops [0.88, 1.00]
+Queen  average  802.5 Elo [744, 861] = 3.75 Bishops [3.44, 4.08]
+Main tests (Holm over the two)
+  Rooks - Bishops: -76.6 Elo [-89, -64], p 4.7e-33, Holm 9.4e-33
+  Rooks - Knights: -62.7 Elo [-75, -50], p 4.2e-22, Holm 4.2e-22
+Exploratory
+  Ra - Rh: -153.3 Elo [-170, -136], p 2.1e-69
+  Nb - Ng: -149.8 Elo [-169, -131], p 7.7e-53
+  Bc - Bf: -95.6 Elo [-115, -77], p 4e-23
+  Ra - Bc: -105.5 Elo [-121, -89], p 4.1e-38
+  Ra - Bf: -201.1 Elo [-219, -183], p 4e-103
+  Rh - Bc: +47.8 Elo [30, 66], p 1.5e-07
+  Rh - Bf: -47.8 Elo [-67, -29], p 1.1e-06
+  Ra - Nb: -64.4 Elo [-80, -48], p 2.7e-15
+  Ra - Ng: -214.2 Elo [-233, -195], p 4.8e-109
+  Rh - Nb: +88.9 Elo [71, 107], p 5.1e-23
+  Rh - Ng: -60.9 Elo [-80, -41], p 9.5e-10
+  Pf - Pa: +170.4 Elo [155, 186], p 9.4e-99
+  Pf - Pd: +283.6 Elo [265, 302], p 1.4e-206
+  Pf - Ph: +113.3 Elo [97, 129], p 2.4e-43

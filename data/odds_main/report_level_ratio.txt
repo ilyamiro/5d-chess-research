@@ -1,0 +1,26 @@
+Levels B and D (D and D2 together)
+level B: Rook in Bishops 0.56 [0.51, 0.62], Knight 0.94 [0.88, 1.02]
+  Rooks - B:   -74.4 Elo [-86, -62], Holm 1.1e-33
+  Rooks - N:   -64.8 Elo [-77, -53], Holm 9.2e-27
+level D: Rook in Bishops 0.64 [0.60, 0.69], Knight 0.93 [0.88, 1.00]
+  Rooks - B:   -76.6 Elo [-89, -64], Holm 8.8e-33
+  Rooks - N:   -62.7 Elo [-75, -50], Holm 4e-22
+Rook in Bishops, D minus B: +0.081 [0.008, 0.154], p 0.029
+
+The same, unfinished games counted against the result
+level B: Rook in Bishops 0.57 [0.51, 0.62], Knight 0.94 [0.87, 1.01]
+  Rooks - B:   -73.4 Elo [-85, -61], Holm 6e-33
+  Rooks - N:   -63.5 Elo [-75, -52], Holm 7.8e-26
+level D: Rook in Bishops 0.73 [0.67, 0.78], Knight 0.89 [0.83, 0.95]
+  Rooks - B:   -53.9 Elo [-66, -42], Holm 1.8e-17
+  Rooks - N:   -32.7 Elo [-45, -20], Holm 1.7e-07
+Rook in Bishops, D minus B: +0.161 [0.084, 0.238], p 4.3e-05
+
+D2 alone
+level B: Rook in Bishops 0.56 [0.51, 0.62], Knight 0.94 [0.88, 1.02]
+  Rooks - B:   -74.4 Elo [-86, -62], Holm 1.1e-33
+  Rooks - N:   -64.8 Elo [-77, -53], Holm 9.2e-27
+level D: Rook in Bishops 0.65 [0.59, 0.70], Knight 0.93 [0.86, 1.00]
+  Rooks - B:   -75.3 Elo [-90, -61], Holm 5.9e-24
+  Rooks - N:   -59.6 Elo [-74, -45], Holm 6.4e-16
+Rook in Bishops, D minus B: +0.086 [0.007, 0.164], p 0.033

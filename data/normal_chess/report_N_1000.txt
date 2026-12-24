@@ -1,0 +1,47 @@
+46000 games, 12 repeated, endings {'checkmate': 41421, 'fifty moves': 1535, 'repetition': 1495, 'insufficient_material': 1489, 'stalemate': 52, 'length': 8}
+nothing missing: White scores 0.500 in 2000 games
+Ra  games  4000 openings 1000+1000  without it: White 0.014 Black 0.017  cost  722.1 Elo [685, 759]
+Rh  games  4000 openings 1000+1000  without it: White 0.014 Black 0.016  cost  728.8 Elo [692, 766]
+Nb  games  4000 openings 1000+1000  without it: White 0.046 Black 0.046  cost  526.3 Elo [503, 550]
+Ng  games  4000 openings 1000+1000  without it: White 0.042 Black 0.044  cost  538.1 Elo [515, 562]
+Bc  games  4000 openings 1000+1000  without it: White 0.031 Black 0.028  cost  608.7 Elo [581, 636]
+Bf  games  4000 openings 1000+1000  without it: White 0.029 Black 0.027  cost  615.6 Elo [587, 644]
+Q   games  4000 openings 1000+1000  without it: White 0.003 Black 0.002  cost 1032.2 Elo [949, 1116]
+Pa  games  4000 openings 1000+1000  without it: White 0.399 Black 0.378  cost   78.7 Elo [69, 88]
+Pd  games  4000 openings 1000+1000  without it: White 0.326 Black 0.303  cost  135.5 Elo [125, 146]
+Pf  games  4000 openings 1000+1000  without it: White 0.254 Black 0.247  cost  190.7 Elo [180, 202]
+Ph  games  4000 openings 1000+1000  without it: White 0.408 Black 0.371  cost   78.2 Elo [69, 88]
+Rook   average  725.4 Elo [699, 752] = 1.19 Bishops [1.13, 1.24]
+Bishop average  612.2 Elo [593, 632]
+Knight average  532.2 Elo [516, 549] = 0.87 Bishops [0.83, 0.91]
+Queen  average 1032.2 Elo [949, 1116] = 1.69 Bishops [1.54, 1.84]
+Main tests (Holm over the two)
+  Rooks - Bishops: +113.3 Elo [80, 146], p 1.3e-11, Holm 1.3e-11
+  Rooks - Knights: +193.2 Elo [162, 224], p 2.7e-34, Holm 5.3e-34
+Exploratory
+  Ra - Rh: -6.7 Elo [-59, 45], p 0.8
+  Nb - Ng: -11.8 Elo [-45, 22], p 0.49
+  Bc - Bf: -6.9 Elo [-47, 33], p 0.73
+  Ra - Bc: +113.3 Elo [66, 161], p 2.7e-06
+  Ra - Bf: +106.4 Elo [60, 153], p 6.5e-06
+  Rh - Bc: +120.1 Elo [74, 166], p 2.5e-07
+  Rh - Bf: +113.2 Elo [67, 160], p 1.8e-06
+  Ra - Nb: +195.7 Elo [152, 240], p 1.8e-18
+  Ra - Ng: +184.0 Elo [139, 229], p 1.2e-15
+  Rh - Nb: +202.5 Elo [160, 245], p 1.5e-20
+  Rh - Ng: +190.7 Elo [147, 235], p 1.5e-17
+  Pf - Pa: +112.0 Elo [98, 127], p 1.2e-51
+  Pf - Pd: +55.3 Elo [40, 70], p 5.2e-13
+  Pf - Ph: +112.5 Elo [98, 127], p 1.8e-51
+Bf         4000 games, 2.7% drawn, 113 plies, depth 11.5
+Pa         4000 games, 24.1% drawn, 142 plies, depth 9.5
+Pf         4000 games, 17.4% drawn, 136 plies, depth 10.0
+Ra         4000 games, 1.7% drawn, 104 plies, depth 11.7
+Nb         4000 games, 3.5% drawn, 115 plies, depth 11.5
+Bc         4000 games, 2.6% drawn, 112 plies, depth 11.5
+Q          4000 games, 0.3% drawn, 94 plies, depth 12.3
+Pd         4000 games, 20.2% drawn, 141 plies, depth 9.7
+Ph         4000 games, 22.7% drawn, 139 plies, depth 9.6
+Rh         4000 games, 1.7% drawn, 102 plies, depth 11.6
+Ng         4000 games, 3.8% drawn, 117 plies, depth 11.4
+none       2000 games, 27.5% drawn, 147 plies, depth 9.2

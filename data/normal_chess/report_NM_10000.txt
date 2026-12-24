@@ -1,0 +1,12 @@
+23390 games, endings {'checkmate': 19234, 'repetition': 2340, 'insufficient_material': 998, 'fifty moves': 650, 'stalemate': 167, 'length': 1}
+nothing missing: side to move scores 0.493 in 4000
+R cost +1124.2 Elo [951, 1297]   without it 0.001 in 4000  in Bishops 0.92 [0.77, 1.10]
+N cost  +680.1 Elo [631, 729]   without it 0.019 in 4000  in Bishops 0.56 [0.48, 0.65]
+B cost +1218.0 Elo [1064, 1372]   without it 0.001 in 4000
+Q cost +1527.3 Elo [1517, 1538]   without it 0.000 in 3394  in Bishops 1.25 [1.11, 1.44]
+P cost  +220.8 Elo [208, 233]   without it 0.214 in 3996  in Bishops 0.18 [0.16, 0.21]
+Main tests (Holm over the two)
+  R - B:   -93.7 Elo [-300, 112], p 0.37, Holm 0.37
+  R - N:  +444.1 Elo [265, 623], p 1.2e-06, Holm 2.4e-06
+Moves on the board before it was taken: R 2.97, N 4.53, B 4.28
+middle    23390 games, 17.8% drawn, 97 plies, depth 20.6

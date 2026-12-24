@@ -13,7 +13,7 @@ Author: Illia Miroshnichenko (`ilyamiro.work@gmail.com`)
 
 1. **Exact empty-board geometry.** Exact closed-form mobility formulas for every piece on rectangular boxes, staircases, and arbitrary multiverse polycubes (`src/analytics/`), verified to $10^{-11}$ against brute-force enumeration (`tests/test_analytics.py`, 34 tests). Because a stationary Rook's own copy stands one turn behind it, it loses the straight-backward turn ray and has fewer moves than a Knight on every balanced box of 2 to 13 equally long timelines of at least three turns.
 2. **Real-board mobility.** Across 3,967 human games and 64,225 games of the engine Kairos (4.1 million positions), a Rook keeps 13% of its empty-board moves in human games (2.9 moves on average), against 60% for a Knight (7.1), 6.4 for a Bishop, and 18.3 for a Queen. The Rook stood still on the previous turn 95% of the time, and its own past copies account for roughly 40% of its lost moves.
-3. **Controlled piece-removal experiments (about 1.3 million engine games, not counting run Z, which only replayed earlier ones).** With one piece removed at the start (runs A–D, E, X, K, F1–F3) or swapped into a balanced start (runs S, S2, SF), a Rook is worth 0.56 of a Bishop at Kairos's main budget (10,000 positions per move) and stays below the Bishop across budgets, without the neural network, when Kairos is given equal or normal-chess piece values, and for a second engine (`ftxi`, MCTS with no piece values). On the normal-chess scale with a Bishop at 3, level B gives roughly 1.7 for a Rook, 2.8 for a Knight, and 10.5 for a Queen.
+3. **Controlled piece-removal experiments (about 1.3 million engine games, not counting run Z, which only replayed earlier ones).** With one piece removed at the start (runs A–D, E, X, K, F1–F3) or swapped into a balanced start (runs S, S2, SF), a Rook is worth 0.56 of a Bishop at Kairos's main budget (10,000 positions per move) and stays below the Bishop across budgets, without the neural network, when Kairos is given equal or normal-chess piece values, and for a second engine (`ftxi`, MCTS with no piece values). The same experiments in normal chess (runs N, NM, NS, about 310,000 games of Stockfish) put the Rook above the Bishop, so the method itself doesn't make Rooks cheap. On the normal-chess scale with a Bishop at 3, level B gives roughly 1.7 for a Rook, 2.8 for a Knight, and 10.5 for a Queen.
 4. **Multi-timeline dilution and board/square effects.** Removing pieces in the middle of real games (runs M, M2, W, Y, Z) shows that a piece on one of $n$ active timelines costs less than a piece on a single board. On average scores the share is 0.51 with two timelines and 0.28 with three or more, close to $1/n$, but this depends on the scale. With a starting advantage for every position it is 0.64 to 0.84 and 0.48 to 0.68 (exploratory, `scripts/starting_advantage.py`). A piece on a board that its owner must move on costs about twice as much as one on a board that its owner only may move on, and a central piece costs 53 Elo more than a rim piece.
 5. **File-dependent Pawns.** Removing the d-Pawn gains 120 Elo at level B (and 219 Elo at 1,000,000 positions per move), largely because the open d-file and c1–h6 diagonal allow an early time-travel attack on f7 that is often a forced mate, ruling out the Pawn as a single unit of value.
 
@@ -31,7 +31,8 @@ data/
   */RESULTS*.md             Experiment result summaries
   */report_*.txt            Saved script reports matching the tables in both papers
   */compare_*.txt           Saved cross-run comparison outputs
-  engine_tests/             Kairos evaluation-switch patch (kairos_switches.patch) and reports
+  engine_tests/             Kairos evaluation-switch patches and reports
+  normal_chess/             The same experiments in normal chess with Stockfish
   ftxi_fast/                ftxi speed patches, equivalence checker, and benchmarks
   odds_dpawn/deep/          Deep-search mate verification inputs and PV logs
   piece_values/             Run W Rust book builder (odds_where.rs), reports, and summary tables
@@ -42,7 +43,7 @@ data/
 
 ## Data availability and exclusions
 
-See [`DATA.md`](DATA.md) for the complete inventory, schemas, and SHA-256 fingerprints of all 14 preregistered plans.
+See [`DATA.md`](DATA.md) for the complete inventory, schemas, and SHA-256 fingerprints of all 18 preregistered plans.
 
 - **Included directly in git:** all preregistered protocols, saved statistical reports, summary JSON/CSV outputs, rules-verification logs, engine patches, Rust book builders, and deep-search mate outputs.
 - **Included in GitHub Release `v1.0`:** all raw game logs (`.jsonl.gz`), opening books (`.g.gz`), position descriptors, curated Kairos splits, and extracted position/mobility feature tables (`.parquet`), split into modular `.tar.gz` archives (~1.0 GB total) with `SHA256SUMS.txt`. See [`releases/tag/v1.0`](https://github.com/ilyamiro/5d-chess-research/releases/tag/v1.0).
@@ -83,7 +84,7 @@ cd lean && nix-shell -p lean4 --run "lake build"
 
 ### 3. Download experiment data from Release `v1.0`
 
-Download the desired `.tar.gz` bundles (or all five) and `SHA256SUMS.txt` from [Release `v1.0`](https://github.com/ilyamiro/5d-chess-research/releases/tag/v1.0), verify checksums, and unpack from the repository root:
+Download the desired `.tar.gz` bundles (or all six) and `SHA256SUMS.txt` from [Release `v1.0`](https://github.com/ilyamiro/5d-chess-research/releases/tag/v1.0), verify checksums, and unpack from the repository root:
 
 ```bash
 sha256sum -c SHA256SUMS.txt
@@ -106,6 +107,8 @@ python3 scripts/piece_values.py report data/piece_values data/piece_values/W.jso
 python3 scripts/why_runs.py report data/why
 python3 scripts/why_runs.py replay data/why
 python3 scripts/engine_tests.py report data/engine_tests
+python3 scripts/normal_chess.py report start data/normal_chess/N_100.jsonl.gz
+python3 scripts/level_ratio.py data/odds_main/B.jsonl.gz -- data/odds_main/D.jsonl.gz data/odds_main/D2.jsonl.gz
 python3 scripts/holdout_check.py fit
 python3 scripts/piece_value_table.py
 ```

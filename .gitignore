@@ -29,6 +29,7 @@ data/odds_dpawn/*.g.gz
 data/engine_tests/*.g.gz
 data/piece_values/*.g.gz
 data/why/*.g.gz
+data/normal_chess/*.g.gz
 data/odds_pilot/*.g
 data/odds_pilot/*.jsonl
 data/curated_research_dataset/curated_ai_manifest.csv

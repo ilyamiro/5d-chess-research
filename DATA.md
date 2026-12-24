@@ -1,6 +1,6 @@
 # Data manifest and provenance
 
-This document lists every dataset used in the paper, where it is hosted, what is excluded, and the SHA-256 fingerprints of all 14 preregistered plans.
+This document lists every dataset used in the paper, where it is hosted, what is excluded, and the SHA-256 fingerprints of all 18 preregistered plans.
 
 ## 1. Preregistered protocol fingerprints (in git)
 
@@ -22,6 +22,10 @@ All `PROTOCOL*.md` files are stored byte-for-byte as written before their games 
 | `data/piece_values/PROTOCOL.md` | `ed1eb573378e0ba0ca09c33dab31115712649b5fc058ca4c02b4cbc8c579d90f` |
 | `data/why/PROTOCOL.md` | `a158ab5c2c9e3d9e54212a396fa7d2a91220711f596ed2451d70b83a64ce203d` |
 | `data/why/PROTOCOL_Z.md` | `7f129b2ed99984e9510f580d7f7cd1ad9bfb8303758192b169fa4320b1b7d99c` |
+| `data/odds_main/PROTOCOL_D2.md` | `5fa4ca316b50450035a362c3da73282707b49e73f935f0db992633e4bb4ca1a5` |
+| `data/engine_tests/PROTOCOL_V.md` | `5f09884572e06eda51fb3ea098c974d866f503888c297fdb34aedc8c91c3f010` |
+| `data/normal_chess/PROTOCOL.md` | `281add2510d5feb8c3b4e37c07e0ee98538477203b8a45bbd2bd6e1adca3312b` |
+| `data/normal_chess/PROTOCOL_NS18.md` | `bbad3293a3770ccebd4a2550b9380a60b9013c48afdb217efeee71d4057686fb` |
 
 ## 2. GitHub Release `v1.0` archives
 
@@ -33,6 +37,7 @@ Large game logs and feature tables are attached to [Release `v1.0`](https://gith
 | `odds_swap_dpawn_engine.tar.gz` | `data/odds_swap/` (`S`, `S2`, `SF`, `swap.g.gz`), `data/odds_dpawn/` (`P`, `DC`, `DN`, `DNX`, `DK`, `DX`, `DN100`, `DC100`, `DD`, `dpawn.g.gz`), `data/engine_tests/` (`T0`, `T0h`, `AV`, `AVh`, `even.g.gz`) | §§17.4, 17.6–17.7, 17.10 | CC BY 4.0 (author) |
 | `piece_values_run_W.tar.gz` | `data/piece_values/` (`W.jsonl.gz`, `where.g.gz`, `where_candidates.jsonl.gz`, `where_positions.jsonl.gz`) | §§19.3–19.7 | CC BY 4.0 (author) |
 | `why_runs_Y_and_Z.tar.gz` | `data/why/` (`Y1`–`Y4`, `why1`–`why4` books and position descriptors, `M_desc`, `W_desc`, `nights/Y1A` & `Y1B`, `Z/ZM1`–`ZM3`, `Z/ZW1`–`ZW3`, `Z/ZY1`–`ZY2`) | §19.3, Appendix B | CC BY 4.0 (author) |
+| `normal_chess_D2_and_values.tar.gz` | `data/normal_chess/` (Stockfish runs `N`, `NM`, `NS18` at 100, 1,000 and 10,000 positions, books and position descriptors), `data/odds_main/D2.jsonl.gz`, `data/engine_tests/` (`VR`, `VM`, `VF`, `VK`, `VQ`) | §§17.4, 17.11, 17.12 | CC BY 4.0 (author) |
 | `kairos_curated_holdout_features.tar.gz` | `data/curated_research_dataset/` (AI splits & AI manifest only; no human manifest), `data/holdout/` (Kairos holdout splits, `manifest.parquet`, `positions.parquet`), `data/position_features/` (`kairos_positions.parquet`, `kairos_mobility.parquet`, and anonymized numeric `human_positions.parquet`, `human_mobility.parquet`) | §§13–16, 18 | CC BY 4.0 (FirePlank attribution for Kairos games; anonymized derived statistics for human parquets) |
 
 ## 3. Public upstream datasets (not duplicated here)
